@@ -1,0 +1,17 @@
+{
+  "name": "피아노 마이크 코치",
+  "short_name": "피아노코치",
+  "description": "두 마디씩 끊어서 악보·손동작·실시간 마이크 음정 인식·음성 피드백으로 배우는 피아노 코치",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F2E9",
+  "theme_color": "#2B2118",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
