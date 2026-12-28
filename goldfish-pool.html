@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#EAF3EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Goldfish Pool">
+<title>🐠 The Goldfish Pool 레슨</title>
+<style>
+  :root {
+    --paper: #F4F8F4;
+    --paper-2: #E7F2EE;
+    --card: #FFFEFA;
+    --card-2: #F1F8F5;
+    --ink: #1C3333;
+    --ink-2: #4B6562;
+    --ink-3: #6F8884;
+    --line: #D2E3DD;
+    --line-2: #E3EEE9;
+    --pond: #2C8C82;
+    --pond-deep: #1E6B64;
+    --pond-soft: #DAF0EA;
+    --fish: #E06A33;
+    --fish-2: #F5A15C;
+    --fish-soft: #FDECE1;
+    --lotus: #C96E90;
+    --lotus-soft: #FAE8EF;
+    --sun: #E9A93A;
+    --sun-soft: #FCF2D8;
+    --water: #3D7DBF;
+    --water-soft: #E2EEF9;
+    --good: #23795F;
+    --good-soft: #DCF2E8;
+    --bad: #B6493D;
+    --bad-soft: #FBE5E1;
+    --shadow: 0 6px 22px rgba(28, 90, 84, 0.10);
+    --shadow-sm: 0 2px 8px rgba(28, 90, 84, 0.07);
+    --radius: 20px;
+    --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --font-title: "Jua", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+    --font-hand: "Gaegu", "Nanum Pen", "Apple SD Gothic Neo", cursive;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #10201F;
+      --paper-2: #142A28;
+      --card: #182D2B;
+      --card-2: #1D3634;
+      --ink: #EEF5F2;
+      --ink-2: #B7CCC7;
+      --ink-3: #8FA8A3;
+      --line: #2A4744;
+      --line-2: #233D3A;
+      --pond: #4FB5A9;
+      --pond-deep: #7AD2C6;
+      --pond-soft: #1C3C39;
+      --fish: #F2854C;
+      --fish-2: #F7A56A;
+      --fish-soft: #3A2820;
+      --lotus: #E391B0;
+      --lotus-soft: #3A2630;
+      --sun: #F0B54B;
+      --sun-soft: #3A3018;
+      --water: #6FA7E0;
+      --water-soft: #1C3049;
+      --good: #6FD0B0;
+      --good-soft: #1A3A32;
+      --bad: #F08A7E;
+      --bad-soft: #3D211E;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(420px 300px at 88% -40px, rgba(245, 161, 92, 0.20), transparent 70%),
+      radial-gradient(480px 340px at -60px 220px, rgba(44, 140, 130, 0.14), transparent 70%),
+      radial-gradient(400px 300px at 110% 70%, rgba(201, 110, 144, 0.10), transparent 70%),
+      var(--paper);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  button { font-family: inherit; color: inherit; }
+  input { font-family: inherit; }
+  a { color: inherit; }
+
+  .app {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 14px 14px calc(44px + env(safe-area-inset-bottom));
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px;
+    padding: 18px 18px 16px;
+    background: linear-gradient(140deg, var(--pond-soft) 0%, var(--card) 62%, var(--fish-soft) 100%);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    right: -40px; top: -50px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, rgba(245, 161, 92, 0.30), rgba(245, 161, 92, 0) 70%);
+    pointer-events: none;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .back-link:active { transform: scale(0.97); }
+  .back-link:hover { border-color: var(--pond); color: var(--pond-deep); }
+  .fact-badge {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--pond-deep);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+  .hero-title-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: clamp(28px, 7.6vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .hero h1 .kr {
+    display: block;
+    font-size: 0.42em;
+    letter-spacing: 0.01em;
+    color: var(--pond-deep);
+    margin-top: 6px;
+  }
+  .hero-fish {
+    width: 104px;
+    height: 62px;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 6px 10px rgba(224, 106, 51, 0.25));
+    animation: swim 5.5s ease-in-out infinite;
+  }
+  @keyframes swim {
+    0%, 100% { transform: translateX(0) rotate(-2deg); }
+    50% { transform: translateX(-8px) rotate(2.5deg); }
+  }
+  .hero-sub {
+    margin: 10px 0 0;
+    font-size: 14.5px;
+    color: var(--ink-2);
+    position: relative;
+    z-index: 1;
+    max-width: 60ch;
+  }
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .chip b { color: var(--pond-deep); }
+  .chip.fish { background: var(--fish-soft); border-color: transparent; color: var(--fish); }
+  .chip.pond { background: var(--pond-soft); border-color: transparent; color: var(--pond-deep); }
+  .chip.sun { background: var(--sun-soft); border-color: transparent; color: #8A5E12; }
+  .chip.water { background: var(--water-soft); border-color: transparent; color: var(--water); }
+  .chip.lotus { background: var(--lotus-soft); border-color: transparent; color: var(--lotus); }
+  @media (prefers-color-scheme: dark) {
+    .chip.sun { color: var(--sun); }
+  }
+
+  /* ── Tabs ── */
+  .tabs-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    margin: 12px -14px 0;
+    padding: 8px 14px;
+    background: var(--paper);
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .tab-btn .tnum {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--line-2);
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--pond-deep);
+    box-shadow: var(--shadow-sm);
+  }
+  .tab-btn[aria-selected="true"] .tnum { background: var(--fish); color: #fff; }
+  .tab-btn:active { transform: scale(0.97); }
+
+  main { margin-top: 12px; }
+  .panel { animation: fadeUp 0.22s ease; }
+  .panel[hidden] { display: none; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 14px;
+    min-width: 0;
+  }
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 12px;
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: 21px;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .card-title .ct-ico { flex: 0 0 auto; width: 26px; height: 26px; }
+  .card-title small {
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .lead { margin: 0 0 12px; font-size: 14.5px; color: var(--ink-2); }
+
+  /* Overview facts */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 640px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .fact {
+    background: var(--card-2);
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .fact .k { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+  .fact .v { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 2px; line-height: 1.35; }
+  .fact .v small { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+
+  /* Dynamic curve */
+  .curve-box { margin: 4px -4px 2px; }
+  svg.dyn { width: 100%; height: auto; display: block; overflow: visible; }
+  .dyn-legend {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .dyn-legend li {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--card-2);
+  }
+  .dyn-legend .m { font-weight: 800; color: var(--ink); white-space: nowrap; min-width: 70px; font-size: 12.5px; }
+  .dyn-legend .d { font-weight: 800; white-space: nowrap; }
+  .dyn-legend .t { color: var(--ink-2); }
+
+  /* Tempo staircase */
+  .stairs {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    margin-top: 4px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .stairs::-webkit-scrollbar { display: none; }
+  .stair {
+    flex: 1 0 88px;
+    min-height: 74px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    padding: 8px 8px 9px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .stair:active { transform: scale(0.96); }
+  .stair .sb { font-family: var(--font-title); font-size: 22px; line-height: 1.1; color: var(--pond-deep); }
+  .stair .sl { font-size: 11.5px; font-weight: 700; color: var(--ink-3); text-align: center; line-height: 1.25; }
+  .stair.on { background: var(--pond-soft); border-color: var(--pond); }
+  .stair.on .sb { color: var(--pond-deep); }
+  .stair.final .sb { color: var(--fish); }
+  .stair.final.on { background: var(--fish-soft); border-color: var(--fish); }
+
+  /* Header row of cards with progress */
+  .card-head-flex {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .card-head-flex .card-title { margin: 0; }
+
+  /* Check lists */
+  .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  label.check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    min-height: 44px;
+    padding: 8px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.12s ease;
+  }
+  label.check-row:hover { background: var(--card-2); }
+  label.check-row input {
+    position: absolute;
+    opacity: 0;
+    width: 1px; height: 1px;
+    pointer-events: none;
+  }
+  .cbox {
+    flex: 0 0 auto;
+    width: 24px; height: 24px;
+    margin-top: 1px;
+    border-radius: 8px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  }
+  .cbox svg { width: 14px; height: 14px; opacity: 0; transform: scale(0.5); transition: opacity 0.15s ease, transform 0.18s cubic-bezier(.3,1.6,.5,1); }
+  label.check-row input:focus-visible + .cbox { outline: 2px solid var(--pond); outline-offset: 2px; }
+  label.check-row input:checked + .cbox {
+    background: var(--pond);
+    border-color: var(--pond);
+  }
+  label.check-row input:checked + .cbox svg { opacity: 1; transform: scale(1); }
+  label.check-row input:checked ~ .ctext { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--line); }
+  .ctext { font-size: 14.5px; color: var(--ink); line-height: 1.45; padding-top: 1px; }
+  .ctext b { color: var(--ink); }
+
+  .progress-line { display: flex; align-items: center; gap: 9px; min-width: 160px; flex: 1; justify-content: flex-end; }
+  .pbar {
+    flex: 1 1 80px;
+    max-width: 150px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--line-2);
+    overflow: hidden;
+  }
+  .pbar > i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--pond), var(--fish-2));
+    transition: width 0.35s ease;
+  }
+  .pbar-txt { font-size: 12.5px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+
+  /* Two week grid */
+  .week-grid { display: grid; gap: 12px; }
+  @media (min-width: 760px) { .week-grid { grid-template-columns: 1fr 1fr; } }
+  .week {
+    background: var(--card-2);
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    padding: 12px 10px 8px;
+    min-width: 0;
+  }
+  .week h3 {
+    margin: 0 6px 4px;
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: 17px;
+    color: var(--pond-deep);
+  }
+  .week h3 span { font-family: var(--font-body); font-size: 12px; font-weight: 700; color: var(--ink-3); margin-left: 6px; }
+  .week .check-row { padding: 6px 6px; }
+
+  /* ── Sections ── */
+  .sec-list { display: grid; gap: 12px; }
+  .sec-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .sec-card.done { border-color: var(--sec, var(--pond)); border-color: color-mix(in srgb, var(--sec, var(--pond)) 55%, var(--line)); }
+  .sec-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 14px;
+    min-height: 64px;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sec-num {
+    flex: 0 0 auto;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-title);
+    font-size: 19px;
+    color: #fff;
+    background: var(--sec, var(--pond));
+    box-shadow: 0 3px 8px color-mix(in srgb, var(--sec, var(--pond)) 40%, transparent);
+  }
+  .sec-head-main { flex: 1 1 auto; min-width: 0; }
+  .sec-title { font-family: var(--font-title); font-size: 18.5px; line-height: 1.2; color: var(--ink); }
+  .sec-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 3px; }
+  .sec-range { font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
+  .dyn-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    background: var(--card-2);
+    border: 1px solid var(--line-2);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .dyn-pill.p { background: var(--pond-soft); border-color: transparent; color: var(--pond-deep); }
+  .dyn-pill.mp { background: var(--water-soft); border-color: transparent; color: var(--water); }
+  .dyn-pill.mf { background: var(--fish-soft); border-color: transparent; color: var(--fish); }
+  .dyn-pill.f { background: var(--fish); border-color: transparent; color: #fff; }
+  .sec-chev {
+    flex: 0 0 auto;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-2);
+    color: var(--ink-2);
+    transition: transform 0.22s ease, background 0.15s ease;
+  }
+  .sec-head[aria-expanded="true"] .sec-chev { transform: rotate(180deg); background: var(--pond-soft); color: var(--pond-deep); }
+  .sec-done-dot { display: none; }
+  .sec-card.done .sec-done-dot { display: inline-flex; }
+
+  .sec-body { padding: 2px 14px 16px; border-top: 1px dashed var(--line); }
+  .sec-body[hidden] { display: none; }
+  .sec-scene {
+    margin: 12px 0 10px;
+    font-size: 14px;
+    color: var(--ink-2);
+    background: var(--card-2);
+    border-radius: 12px;
+    padding: 9px 12px;
+  }
+  .sec-scene b { color: var(--pond-deep); }
+  .sec-grid { display: grid; gap: 12px; }
+  @media (min-width: 720px) { .sec-grid { grid-template-columns: 1.25fr 1fr; align-items: start; } }
+  .sub-h {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+    margin: 12px 0 6px;
+  }
+  .sub-h:first-child { margin-top: 0; }
+  .score-notes { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .score-notes li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .score-notes li::before {
+    content: "";
+    position: absolute;
+    left: 2px; top: 9px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sec, var(--pond));
+  }
+
+  .fin-group { display: grid; gap: 7px; }
+  .fin-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hand-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 7px;
+    min-width: 48px;
+    text-align: center;
+  }
+  .hand-tag.rh { background: var(--fish-soft); color: var(--fish); }
+  .hand-tag.lh { background: var(--pond-soft); color: var(--pond-deep); }
+  .fin-seq { display: inline-flex; align-items: center; gap: 3px; }
+  .fin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1.5px solid var(--sec, var(--pond));
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .fin-arrow { color: var(--ink-3); font-size: 12px; margin: 0 1px; }
+  .fin-note { font-size: 12.5px; color: var(--ink-3); }
+
+  .tip-box {
+    background: var(--card-2);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  .tip-box b { color: var(--ink); }
+
+  .teacher {
+    margin-top: 12px;
+    background: var(--fish-soft);
+    border-radius: 14px;
+    padding: 10px 13px 11px;
+    border: 1.5px dashed var(--fish-2);
+    border-color: color-mix(in srgb, var(--fish) 45%, transparent);
+  }
+  .teacher .t-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--fish);
+    margin-bottom: 3px;
+    letter-spacing: 0.02em;
+  }
+  .teacher .t-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-family: var(--font-hand);
+    font-size: 21px;
+    line-height: 1.35;
+    color: color-mix(in srgb, var(--fish) 82%, var(--ink));
+    font-weight: 700;
+  }
+  .teacher .t-notes span { white-space: nowrap; }
+
+  .sec-tips { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .sec-tips li { display: flex; gap: 8px; font-size: 14px; color: var(--ink-2); line-height: 1.48; }
+  .sec-tips .n {
+    flex: 0 0 auto;
+    width: 20px; height: 20px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--sec, var(--pond));
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sec-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-2);
+  }
+  .sec-actions .check-row { flex: 1 1 170px; padding: 4px 4px; margin-left: -4px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.fish { background: var(--fish); border-color: var(--fish); color: #fff; }
+  .btn.pond { background: var(--pond); border-color: var(--pond); color: #fff; }
+  .btn.soft { background: var(--card-2); }
+  .btn.big { min-height: 52px; font-size: 16px; padding: 0 22px; border-radius: 16px; }
+  .btn.block { width: 100%; }
+  .btn:focus-visible, .tab-btn:focus-visible, .stair:focus-visible, .sec-head:focus-visible, .opt:focus-visible, .preset:focus-visible, .tchip:focus-visible {
+    outline: 2px solid var(--pond); outline-offset: 2px;
+  }
+
+  /* ── Metronome ── */
+  .metro-grid { display: grid; gap: 14px; }
+  @media (min-width: 780px) { .metro-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; } }
+  .bpm-display { text-align: center; padding: 6px 0 2px; }
+  .bpm-num {
+    font-family: var(--font-title);
+    font-size: 72px;
+    line-height: 1;
+    color: var(--pond-deep);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .bpm-num small { font-family: var(--font-body); font-size: 15px; font-weight: 800; color: var(--ink-3); margin-left: 4px; letter-spacing: 0; }
+  .bpm-tag { font-size: 13.5px; font-weight: 800; color: var(--fish); margin-top: 4px; min-height: 20px; }
+  .bpm-sub { font-size: 12.5px; color: var(--ink-3); margin-top: 1px; min-height: 18px; }
+
+  input[type="range"].slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    margin: 4px 0 0;
+    accent-color: var(--fish);
+    cursor: pointer;
+  }
+  input[type="range"].slider::-webkit-slider-runnable-track {
+    height: 10px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--pond-soft), var(--line));
+  }
+  input[type="range"].slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 30px; height: 30px;
+    margin-top: -10px;
+    border-radius: 50%;
+    background: var(--fish);
+    border: 4px solid var(--card);
+    box-shadow: 0 2px 8px rgba(224, 106, 51, 0.4);
+  }
+  input[type="range"].slider::-moz-range-track { height: 10px; border-radius: 99px; background: var(--line); }
+  input[type="range"].slider::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--fish); border: 4px solid var(--card); }
+  .range-labels { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--ink-3); margin: -6px 2px 8px; }
+
+  .presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .preset {
+    min-height: 56px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    padding: 6px 4px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .preset:active { transform: scale(0.96); }
+  .preset b { font-size: 17px; color: var(--ink); line-height: 1.1; }
+  .preset span { font-size: 11px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+  .preset.on { background: var(--fish-soft); border-color: var(--fish); }
+  .preset.on b { color: var(--fish); }
+
+  .beat-area {
+    margin: 14px 0 4px;
+    padding: 14px 10px 12px;
+    border-radius: 18px;
+    background: var(--card-2);
+    border: 1px solid var(--line-2);
+  }
+  .beat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .beat-dot {
+    height: 54px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-title);
+    font-size: 22px;
+    color: var(--ink-3);
+    transition: transform 0.08s ease, background 0.08s ease, color 0.08s ease, border-color 0.08s ease;
+  }
+  .beat-dot.accent { border-color: var(--fish-2); border-color: color-mix(in srgb, var(--fish) 55%, var(--line)); }
+  .beat-dot.accent::after {
+    content: "강";
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 800;
+    margin-left: 3px;
+    color: var(--fish);
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+  .beat-dot.on {
+    background: var(--pond);
+    border-color: var(--pond);
+    color: #fff;
+    transform: translateY(-3px) scale(1.04);
+  }
+  .beat-dot.accent.on { background: var(--fish); border-color: var(--fish); }
+  .beat-dot.accent.on::after { color: #fff; }
+  .sub-row {
+    display: grid;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    gap: 3px;
+    margin-top: 10px;
+  }
+  .sub-row[hidden] { display: none; }
+  .sub-cell {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-3);
+    border-radius: 8px;
+    padding: 5px 0 4px;
+    background: var(--card);
+    border: 1px solid var(--line-2);
+    transition: background 0.06s ease, color 0.06s ease, transform 0.06s ease;
+  }
+  .sub-cell.down { color: var(--ink); font-weight: 800; }
+  .sub-cell.on { background: var(--fish); border-color: var(--fish); color: #fff; transform: scale(1.12); }
+
+  .metro-controls { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .metro-controls .btn { flex: 1 1 120px; }
+  .switch-row { display: grid; gap: 2px; margin-top: 10px; }
+  .switch-row .check-row { padding: 8px 6px; background: var(--card-2); border-radius: 12px; margin-top: 6px; }
+  .audio-warn {
+    display: none;
+    font-size: 13px;
+    color: var(--bad);
+    background: var(--bad-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .audio-warn.show { display: block; }
+
+  /* Timer */
+  .timer-wrap { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+  .ring-box { position: relative; width: 168px; height: 168px; }
+  .ring-box svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: var(--line-2); stroke-width: 9; }
+  .ring-fg { fill: none; stroke: var(--fish); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 0.3s linear; }
+  .ring-txt {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .ring-time { font-family: var(--font-title); font-size: 38px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ring-lbl { font-size: 12px; font-weight: 700; color: var(--ink-3); margin-top: 4px; }
+  .tchips { display: flex; gap: 6px; margin: 12px 0 10px; }
+  .tchip {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    font-size: 14px; font-weight: 800;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .tchip.on { background: var(--pond-soft); border-color: var(--pond); color: var(--pond-deep); }
+  .tctrl { display: flex; gap: 8px; width: 100%; }
+  .tctrl .btn { flex: 1; }
+  .timer-msg { min-height: 22px; margin-top: 10px; font-size: 13.5px; font-weight: 700; color: var(--fish); text-align: center; }
+
+  /* ── Quiz ── */
+  .quiz-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .quiz-count { font-size: 13px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+  .quiz-score { font-size: 13px; font-weight: 800; color: var(--fish); white-space: nowrap; margin-left: auto; }
+  .pbar.wide { max-width: none; flex: 1; height: 8px; }
+  .q-tag {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--pond-soft); color: var(--pond-deep);
+    margin-bottom: 8px;
+  }
+  .q-text { font-size: 18px; font-weight: 800; line-height: 1.45; margin: 0 0 14px; color: var(--ink); letter-spacing: -0.01em; }
+  .opts { display: grid; gap: 8px; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    text-align: left;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .opt:active { transform: scale(0.985); }
+  .opt .ol {
+    flex: 0 0 auto;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; color: var(--ink-2);
+  }
+  .opt.correct { background: var(--good-soft); border-color: var(--good); }
+  .opt.correct .ol { background: var(--good); border-color: var(--good); color: #fff; }
+  .opt.wrong { background: var(--bad-soft); border-color: var(--bad); }
+  .opt.wrong .ol { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt[disabled] { cursor: default; opacity: 0.96; }
+  .opt.dim { opacity: 0.55; }
+  .explain {
+    margin-top: 12px;
+    padding: 12px 13px;
+    border-radius: 14px;
+    background: var(--card-2);
+    border: 1px solid var(--line-2);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .explain[hidden] { display: none; }
+  .explain .ex-h { font-weight: 800; font-size: 13px; margin-bottom: 3px; }
+  .explain.ok .ex-h { color: var(--good); }
+  .explain.no .ex-h { color: var(--bad); }
+  .explain .ex-next { margin-top: 10px; display: flex; justify-content: flex-end; }
+
+  .quiz-home { text-align: center; padding: 8px 2px 4px; }
+  .quiz-home .fish-big { width: 92px; height: 56px; margin: 0 auto 6px; display: block; }
+  .quiz-home p { font-size: 14.5px; color: var(--ink-2); margin: 0 auto 12px; max-width: 46ch; }
+  .mode-row { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line-2); margin-bottom: 12px; }
+  .mode-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 11px;
+    border: 0;
+    background: transparent;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .mode-btn.on { background: var(--card); color: var(--pond-deep); box-shadow: var(--shadow-sm); }
+  .best-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+    background: var(--sun-soft);
+    border-radius: 999px;
+    padding: 7px 14px;
+    margin-bottom: 14px;
+  }
+  .best-box b { color: #8A5E12; }
+  @media (prefers-color-scheme: dark) { .best-box b { color: var(--sun); } }
+  .result-score { font-family: var(--font-title); font-size: 58px; line-height: 1; color: var(--fish); }
+  .result-sub { font-size: 14.5px; font-weight: 700; color: var(--ink-2); margin: 6px 0 2px; }
+  .result-msg { font-size: 15px; color: var(--ink); margin: 8px 0 14px; }
+  .new-record {
+    display: inline-block;
+    font-size: 12.5px; font-weight: 800;
+    background: var(--fish); color: #fff;
+    border-radius: 999px; padding: 3px 10px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .review { text-align: left; margin: 6px 0 16px; display: grid; gap: 8px; }
+  .review-item { background: var(--card-2); border-radius: 13px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; }
+  .review-item .rq { font-weight: 800; color: var(--ink); }
+  .review-item .ra { color: var(--good); font-weight: 800; }
+  .review-item .re { color: var(--ink-2); margin-top: 2px; }
+  .result-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── Journal ── */
+  .journal-grid { display: grid; gap: 14px; }
+  @media (min-width: 780px) { .journal-grid { grid-template-columns: 1.1fr 0.9fr; align-items: start; } }
+  .today-date { font-family: var(--font-title); font-size: 24px; color: var(--pond-deep); }
+  .today-date small { font-family: var(--font-body); font-size: 12.5px; font-weight: 700; color: var(--ink-3); margin-left: 6px; }
+  .jsec-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+  .jsec {
+    min-height: 46px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1.25;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .jsec:active { transform: scale(0.96); }
+  .jsec b { display: block; font-size: 13.5px; color: var(--ink); }
+  .jsec.on { background: var(--pond-soft); border-color: var(--pond); }
+  .jsec.on b { color: var(--pond-deep); }
+  .jsec.on::after { content: " ✓"; color: var(--pond); font-weight: 800; }
+  .jsec.on b::after { content: none; }
+  .jbpm-row { display: flex; align-items: center; gap: 10px; }
+  .jbpm-val { font-family: var(--font-title); font-size: 26px; color: var(--fish); min-width: 62px; text-align: center; }
+  .jmemo {
+    width: 100%;
+    min-height: 84px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    color: var(--ink);
+    font-size: 15px;
+    padding: 10px 12px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .jmemo:focus { outline: 2px solid var(--pond); outline-offset: 1px; border-color: var(--pond); }
+  .jsave-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .jsaved { font-size: 12.5px; font-weight: 700; color: var(--good); min-height: 18px; }
+  .jstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .jstat { background: var(--card-2); border-radius: 13px; padding: 9px 8px; text-align: center; }
+  .jstat b { display: block; font-family: var(--font-title); font-size: 24px; color: var(--pond-deep); line-height: 1.15; }
+  .jstat span { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+  .jhist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .jhist li { background: var(--card-2); border: 1px solid var(--line-2); border-radius: 13px; padding: 9px 12px; font-size: 13.5px; }
+  .jhist .jd { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+  .jhist .jd small { font-weight: 700; color: var(--ink-3); margin-left: auto; font-size: 12px; }
+  .jhist .jm { color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
+  .jhist .jn { color: var(--ink-3); font-size: 12.5px; }
+  .jempty { font-size: 13.5px; color: var(--ink-3); text-align: center; padding: 14px 6px; }
+  .jprompts { font-size: 13px; color: var(--ink-2); margin: 0; padding-left: 18px; }
+  .jprompts li { margin: 3px 0; }
+
+  /* Misc */
+  .foot {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    line-height: 1.6;
+  }
+  .foot .back-link { margin-bottom: 8px; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 18px);
+    max-width: calc(100vw - 32px);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.24s ease;
+    z-index: 60;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-top">
+      <a class="back-link" href="https://sundonghwa-spec.github.io/Piano-mic-coach/">🎹 피아노 마이크 코치</a>
+      <span class="fact-badge">Carolyn Miller · The Willis Music Co.</span>
+    </div>
+    <div class="hero-title-row">
+      <h1>The Goldfish Pool<span class="kr">금붕어의 연못 · 맞춤 레슨</span></h1>
+      <svg class="hero-fish" viewBox="0 0 120 70" aria-hidden="true">
+        <path d="M16 35c11-17 35-21 53-12 8 4 14 8 18 12-4 4-10 8-18 12-18 9-42 5-53-12z" fill="#E06A33"/>
+        <path d="M85 35l26-19c-5 13-5 25 0 38z" fill="#F5A15C"/>
+        <path d="M50 23c6-6 12-8 18-8-6 4-9 8-10 12z" fill="#F5A15C"/>
+        <path d="M50 47c6 6 12 8 18 8-6-4-9-8-10-12z" fill="#F5A15C"/>
+        <circle cx="34" cy="30" r="4.2" fill="#FFFDF8"/>
+        <circle cx="33.2" cy="30" r="1.9" fill="#1C3333"/>
+        <path d="M47 41c5 3 10 3 15 0" stroke="#FFFDF8" stroke-width="2" fill="none" stroke-linecap="round" opacity=".65"/>
+      </svg>
+    </div>
+    <p class="hero-sub">작은 물결이 일고 → 폭포수처럼 쏟아지고 → 금붕어가 우아하게 헤엄치고 → 다시 잔잔한 연못으로. 28마디를 여섯 장면으로 나눠 연습해요.</p>
+    <div class="hero-chips">
+      <span class="chip pond"><b>4/4</b> 박자</span>
+      <span class="chip pond"><b>28</b> 마디</span>
+      <span class="chip">조표 없음 · 임시표 <b># ♭</b></span>
+      <span class="chip fish">선생님 연습 <b>♩ = 66</b></span>
+      <span class="chip sun">원곡 Allegro moderato <b>♩ ≈ 84</b></span>
+    </div>
+  </header>
+
+  <div class="tabs-wrap">
+    <nav class="tabs" role="tablist" aria-label="레슨 메뉴">
+      <button class="tab-btn" role="tab" id="tabbtn-lesson" aria-controls="panel-lesson" aria-selected="true" data-tab="lesson"><span class="tnum">1</span>오늘의 레슨</button>
+      <button class="tab-btn" role="tab" id="tabbtn-sections" aria-controls="panel-sections" aria-selected="false" data-tab="sections" tabindex="-1"><span class="tnum">2</span>6구간 가이드</button>
+      <button class="tab-btn" role="tab" id="tabbtn-metro" aria-controls="panel-metro" aria-selected="false" data-tab="metro" tabindex="-1"><span class="tnum">3</span>메트로놈</button>
+      <button class="tab-btn" role="tab" id="tabbtn-quiz" aria-controls="panel-quiz" aria-selected="false" data-tab="quiz" tabindex="-1"><span class="tnum">4</span>초견 퀴즈</button>
+      <button class="tab-btn" role="tab" id="tabbtn-journal" aria-controls="panel-journal" aria-selected="false" data-tab="journal" tabindex="-1"><span class="tnum">5</span>연습 일지</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ══════════ TAB 1: 오늘의 레슨 ══════════ -->
+    <section class="panel" id="panel-lesson" role="tabpanel" aria-labelledby="tabbtn-lesson">
+      <div class="card">
+        <h2 class="card-title">
+          <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#2C8C82" stroke-width="2"/><path d="M8 14c2-3 4-3 6-1s4 2 5-1" fill="none" stroke="#E06A33" stroke-width="2.2" stroke-linecap="round"/></svg>
+          곡 한눈에 보기
+        </h2>
+        <div class="facts">
+          <div class="fact"><div class="k">곡 / 작곡</div><div class="v">The Goldfish Pool<small>Carolyn Miller</small></div></div>
+          <div class="fact"><div class="k">박자 · 마디</div><div class="v">4/4 · 28마디<small>한 마디에 4분음표 4박</small></div></div>
+          <div class="fact"><div class="k">조표</div><div class="v">없음<small>곡 중간에 #, ♭ 임시표가 자주 나와요</small></div></div>
+          <div class="fact"><div class="k">템포</div><div class="v">♩ = 66 → 84<small>선생님 연습 66 · 원곡 ca. 84</small></div></div>
+        </div>
+        <p class="lead" style="margin-top:12px;margin-bottom:0;">이 곡은 연못의 네 장면을 그려요. <b>작은 물결(p)</b>이 시작되어 <b>큰 물결(f)</b>로 출렁이고, <b>폭포수(f)</b>가 쏟아진 뒤 잔잔해지며(<b>mp</b>), 금붕어가 아래에서 위로 미끄러지듯 올라와 <b>우아하게 유영(mf)</b>하다가, 다시 처음의 물결로 돌아와 <b>여운(p + 페르마타)</b>으로 끝나요.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 20c3-8 7-12 11-12 3 0 5 3 6 6 1 3 2 5 3 6" fill="none" stroke="#E06A33" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="8" r="2.4" fill="#2C8C82"/></svg>
+          다이나믹 곡선 <small>소리가 어떻게 흐르는지 먼저 귀로 그려 봐요</small>
+        </h2>
+        <div class="curve-box">
+          <svg class="dyn" id="dynSvg" viewBox="0 0 360 214" role="img" aria-label="1마디 p에서 시작해 5마디 f, 9마디 폭포수 f, 12마디 mp, 17마디 mf, 21마디 mp로 돌아왔다가 24마디부터 점점 커져 28마디 p로 끝나는 다이나믹 곡선"></svg>
+        </div>
+        <ul class="dyn-legend">
+          <li><span class="m">1~4마디</span><span class="d">p → cresc.</span><span class="t">작은 물결 (small whirls of water)</span></li>
+          <li><span class="m">5~8마디</span><span class="d">f</span><span class="t">물결 고조 &amp; 왼손 교차</span></li>
+          <li><span class="m">9~11마디</span><span class="d">f</span><span class="t">폭포수 (waterfall)</span></li>
+          <li><span class="m">12~14마디</span><span class="d">mp</span><span class="t">잔잔해지는 물결</span></li>
+          <li><span class="m">15~20마디</span><span class="d">mf</span><span class="t">상행 도약 &amp; 금붕어 유영 (goldfish swim elegantly)</span></li>
+          <li><span class="m">21~23마디</span><span class="d">mp</span><span class="t">처음 물결로 회귀</span></li>
+          <li><span class="m">24~27마디</span><span class="d">cresc. poco a poco</span><span class="t">①②③…⑦ 고조 · <b>senza rit.</b>로 잦아들기</span></li>
+          <li><span class="m">28마디</span><span class="d">p + 페르마타</span><span class="t">여운 있게 마무리</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4" fill="none" stroke="#2C8C82" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="18" r="2" fill="#E06A33"/><circle cx="12" cy="14" r="2" fill="#E06A33"/><circle cx="16" cy="10" r="2" fill="#E06A33"/><circle cx="20" cy="6" r="2" fill="#E06A33"/></svg>
+          템포 계단 <small>눌러서 메트로놈에 바로 적용</small>
+        </h2>
+        <p class="lead">선생님 필기 연습 템포는 <b>♩ = 66</b>. 물결이 고를 때까지 60에서 시작해, 66 → 72 → 78 → 원곡 84 순서로 계단을 올라가요.</p>
+        <div class="stairs" id="stairs">
+          <button class="stair" data-bpm="60"><span class="sb">60</span><span class="sl">천천히<br>물결 그리기</span></button>
+          <button class="stair" data-bpm="66"><span class="sb">66</span><span class="sl">선생님<br>연습 템포</span></button>
+          <button class="stair" data-bpm="72"><span class="sb">72</span><span class="sl">익숙해지면<br>한 칸 위로</span></button>
+          <button class="stair" data-bpm="78"><span class="sb">78</span><span class="sl">원곡에<br>가까이</span></button>
+          <button class="stair final" data-bpm="84"><span class="sb">84</span><span class="sl">원곡<br>Allegro moderato</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head-flex">
+          <h2 class="card-title">
+            <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="5" width="20" height="17" rx="3" fill="none" stroke="#2C8C82" stroke-width="2"/><path d="M3 10h20M8 3v4M18 3v4" stroke="#2C8C82" stroke-width="2" stroke-linecap="round"/><path d="M8 15l3 3 6-6" fill="none" stroke="#E06A33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            2주 연습 플랜
+          </h2>
+          <div class="progress-line">
+            <div class="pbar"><i id="planBar"></i></div>
+            <span class="pbar-txt" id="planTxt">0 / 12</span>
+          </div>
+        </div>
+        <div class="week-grid">
+          <div class="week">
+            <h3>1주차 <span>소리와 손의 길 만들기</span></h3>
+            <ul class="check-list">
+              <li><label class="check-row"><input type="checkbox" data-store="gfp_plan_1"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>1~4마디</b> ♩=52 — 양손 16분음표를 "반짝-반짝" 두 음씩 짝 맞추기</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="gfp_plan_2"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>4마디</b> L.H. 교차만 떼어 천천히 — 왼손이 오른손 위로</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="gfp_plan_3"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>5~8마디</b> ♩=60 — 왼손 높은음자리표 구간을 끊어서 연습</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="gfp_plan_4"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>9~11마디</b> ♩=56 — 첫 음(주황 동그라미)을 길잡이 삼아 S자 흐름</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="gfp_plan_5"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>12~14마디</b> #(올림표) 음을 짚어 가며 mp로 부드럽게</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="gfp_plan_6"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>15~20마디</b> 상행 도약 "한 번에 길게" + 오른손 16분음표 손가락 익히기</span></label></li>
+            </ul>
+          </div>
+          <div class="week">
+            <h3>2주차 <span>이어 붙이고 이야기 만들기</span></h3>
+            <ul class="check-list">
+              <li><label class="check-row"><input type="checkbox" data-store="gfp_plan_7"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>21~23마디</b> 처음 물결 패턴을 mp로 되살리기</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="gfp_plan_8"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>24~27마디</b> ♭ 임시표와 cresc. poco a poco · 메트로놈 ♩=66으로 senza rit.</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="gfp_plan_9"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>28마디</b> p + 페르마타, 마지막 화음을 여운 있게</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="gfp_plan_10"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>1~14마디</b> 이어 치기 — ♩=66 완주</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="gfp_plan_11"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>15~28마디</b> 이어 치기 — ♩=66 완주</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="gfp_plan_12"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>1~28마디</b> 전체를 ♩=72 → 78 → 84까지 템포 올려 완성!</span></label></li>
+            </ul>
+          </div>
+        </div>
+        <p class="lead" style="margin:12px 0 0;font-size:13px;">하루 15분이면 충분해요. <b>초견 3분 → 구간 연습 8분 → 좋아하는 구간으로 마무리 4분</b>. 오늘 한 것은 <b>연습 일지</b> 탭에 남겨요.</p>
+      </div>
+    </section>
+
+    <!-- ══════════ TAB 2: 6구간 가이드 ══════════ -->
+    <section class="panel" id="panel-sections" role="tabpanel" aria-labelledby="tabbtn-sections" hidden>
+      <div class="card">
+        <div class="card-head-flex">
+          <h2 class="card-title">
+            <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 7h18M4 13h18M4 19h18" stroke="#2C8C82" stroke-width="2.2" stroke-linecap="round"/><circle cx="7" cy="7" r="2.6" fill="#E06A33"/><circle cx="14" cy="13" r="2.6" fill="#E06A33"/><circle cx="19" cy="19" r="2.6" fill="#E06A33"/></svg>
+            여섯 장면 상세 가이드
+          </h2>
+          <div class="progress-line">
+            <div class="pbar"><i id="secBar"></i></div>
+            <span class="pbar-txt" id="secTxt">0 / 6 완료</span>
+          </div>
+        </div>
+        <p class="lead" style="margin-bottom:0;">카드를 눌러 펼쳐요. 구간마다 <b>악보 포인트 · 손가락 번호 · 페달 · 선생님 필기 · 연습 팁</b>이 들어 있어요. 다 익히면 맨 아래 <b>"이 구간 완료"</b>를 체크! <b>메트로놈 설정</b> 버튼을 누르면 그 구간의 권장 템포로 메트로놈이 바로 켜져요.</p>
+      </div>
+      <div class="sec-list" id="secList"></div>
+    </section>
+
+    <!-- ══════════ TAB 3: 메트로놈 ══════════ -->
+    <section class="panel" id="panel-metro" role="tabpanel" aria-labelledby="tabbtn-metro" hidden>
+      <div class="metro-grid">
+        <div class="card">
+          <h2 class="card-title">
+            <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M8 22h10L16 4h-6z" fill="none" stroke="#2C8C82" stroke-width="2" stroke-linejoin="round"/><path d="M13 18l4-10" stroke="#E06A33" stroke-width="2.4" stroke-linecap="round"/><circle cx="17.4" cy="7" r="2.2" fill="#E06A33"/></svg>
+            메트로놈 <small>4/4 · 1박 강조</small>
+          </h2>
+          <div class="bpm-display">
+            <div class="bpm-num"><span id="bpmNum">66</span><small>BPM</small></div>
+            <div class="bpm-tag" id="bpmTag">선생님 연습 템포</div>
+            <div class="bpm-sub" id="bpmSub">원곡(♩≈84)보다 18 느림</div>
+          </div>
+          <input type="range" class="slider" id="bpmRange" min="40" max="100" step="1" value="66" aria-label="템포 BPM">
+          <div class="range-labels"><span>40 아주 느리게</span><span>100 빠르게</span></div>
+          <div class="presets" id="presets">
+            <button class="preset" data-bpm="52"><b>52</b><span>느리게</span></button>
+            <button class="preset" data-bpm="66"><b>66</b><span>선생님 연습</span></button>
+            <button class="preset" data-bpm="76"><b>76</b><span>중간</span></button>
+            <button class="preset" data-bpm="84"><b>84</b><span>원곡</span></button>
+          </div>
+
+          <div class="beat-area">
+            <div class="beat-row" id="beatRow" aria-hidden="true">
+              <div class="beat-dot accent" data-beat="0">1</div>
+              <div class="beat-dot" data-beat="1">2</div>
+              <div class="beat-dot" data-beat="2">3</div>
+              <div class="beat-dot" data-beat="3">4</div>
+            </div>
+            <div class="sub-row" id="subRow" hidden aria-hidden="true">
+              <span class="sub-cell down">1</span><span class="sub-cell">e</span><span class="sub-cell">&amp;</span><span class="sub-cell">a</span>
+              <span class="sub-cell down">2</span><span class="sub-cell">e</span><span class="sub-cell">&amp;</span><span class="sub-cell">a</span>
+              <span class="sub-cell down">3</span><span class="sub-cell">e</span><span class="sub-cell">&amp;</span><span class="sub-cell">a</span>
+              <span class="sub-cell down">4</span><span class="sub-cell">e</span><span class="sub-cell">&amp;</span><span class="sub-cell">a</span>
+            </div>
+          </div>
+
+          <div class="metro-controls">
+            <button class="btn fish big" id="btnMetroStart">▶ 시작</button>
+            <button class="btn soft big" id="btnMetroStop" disabled style="opacity:.5">■ 정지</button>
+          </div>
+
+          <div class="switch-row">
+            <label class="check-row"><input type="checkbox" id="chkSubdiv"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>16분음표 분할</b> (1-e-&-a) — 물결 반짝임을 세며 연습</span></label>
+            <label class="check-row"><input type="checkbox" id="chkAccent" checked><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>1박 강조</b> — 첫 박을 더 높은 소리로</span></label>
+          </div>
+
+          <div class="audio-warn" id="audioWarn">이 환경에서는 소리를 낼 수 없어요. 박자 점(indicator)은 그대로 움직이니 눈으로 세며 연습해요. 소리가 나지 않으면 폰의 무음 스위치도 확인해 보세요.</div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">
+            <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="14" r="8.5" fill="none" stroke="#2C8C82" stroke-width="2"/><path d="M13 9v5l3.4 2" fill="none" stroke="#E06A33" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 3.5h6" stroke="#2C8C82" stroke-width="2" stroke-linecap="round"/></svg>
+            집중 타이머 <small>3분 / 5분</small>
+          </h2>
+          <div class="timer-wrap">
+            <div class="ring-box">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+                <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="ring-txt">
+                <div class="ring-time" id="timerTime">03:00</div>
+                <div class="ring-lbl" id="timerLbl">3분 집중</div>
+              </div>
+            </div>
+            <div class="tchips">
+              <button class="tchip on" data-min="3">3분 집중</button>
+              <button class="tchip" data-min="5">5분 집중</button>
+            </div>
+            <div class="tctrl">
+              <button class="btn pond" id="btnTimerToggle">시작</button>
+              <button class="btn soft" id="btnTimerReset">처음으로</button>
+            </div>
+            <div class="timer-msg" id="timerMsg" role="status" aria-live="polite"></div>
+          </div>
+          <p class="lead" style="margin:12px 0 0;font-size:13px;">구간 하나를 <b>3분</b> 딱 집중해서 5번 반복하는 식으로! 타이머가 끝나면 알려 줄게요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ TAB 4: 초견 퀴즈 ══════════ -->
+    <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tabbtn-quiz" hidden>
+      <div class="card" id="quizCard">
+        <!-- rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ══════════ TAB 5: 연습 일지 ══════════ -->
+    <section class="panel" id="panel-journal" role="tabpanel" aria-labelledby="tabbtn-journal" hidden>
+      <div class="journal-grid">
+        <div class="card">
+          <h2 class="card-title">
+            <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 4h13a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z" fill="none" stroke="#2C8C82" stroke-width="2" stroke-linejoin="round"/><path d="M9 9h8M9 13h8M9 17h5" stroke="#E06A33" stroke-width="2" stroke-linecap="round"/></svg>
+            오늘의 연습 일지
+          </h2>
+          <div class="today-date" id="todayDate">— <small id="todayDay"></small></div>
+
+          <div class="sub-h" style="margin-top:12px;">오늘 연습한 구간 <span style="font-weight:700;color:var(--ink-3);">(여러 개 선택)</span></div>
+          <div class="jsec-chips" id="jSecChips">
+            <button class="jsec" data-sec="1"><b>1구간</b>작은 물결</button>
+            <button class="jsec" data-sec="2"><b>2구간</b>물결 고조</button>
+            <button class="jsec" data-sec="3"><b>3구간</b>폭포수</button>
+            <button class="jsec" data-sec="4"><b>4구간</b>잔잔해짐</button>
+            <button class="jsec" data-sec="5"><b>5구간</b>금붕어 유영</button>
+            <button class="jsec" data-sec="6"><b>6구간</b>회귀·마무리</button>
+          </div>
+
+          <div class="sub-h" style="margin-top:14px;">오늘의 템포</div>
+          <div class="jbpm-row">
+            <input type="range" class="slider" id="jBpm" min="40" max="100" step="1" value="66" aria-label="오늘 연습한 템포">
+            <div class="jbpm-val" id="jBpmVal">♩66</div>
+          </div>
+
+          <div class="sub-h" style="margin-top:12px;">한 줄 메모</div>
+          <textarea class="jmemo" id="jMemo" maxlength="160" placeholder="예) 9마디 첫 음만 또렷하게 하니 폭포수가 살아났다! 12마디 # 음을 자꾸 놓침."></textarea>
+
+          <div class="jsave-row">
+            <button class="btn fish" id="btnJSave">오늘 일지 저장</button>
+            <span class="jsaved" id="jSaved" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="tip-box" style="margin-top:14px;">
+            <b>일지 쓰는 질문 3가지</b>
+            <ul class="jprompts">
+              <li>오늘 가장 예쁘게 들린 곳은 어디?</li>
+              <li>어디에서 막혔고, 어떻게 해결했나?</li>
+              <li>내일 첫 5분 동안 무엇을 할까?</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2 class="card-title">
+              <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-8M22 20V8" stroke="#2C8C82" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="5" r="2.2" fill="#E06A33"/></svg>
+              연습 기록
+            </h2>
+            <div class="jstats">
+              <div class="jstat"><b id="stDays">0</b><span>연습한 날</span></div>
+              <div class="jstat"><b id="stWeek">0</b><span>이번 주</span></div>
+              <div class="jstat"><b id="stSecs">0</b><span>기록한 구간</span></div>
+            </div>
+            <ul class="jhist" id="jHist"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="back-link" href="https://sundonghwa-spec.github.io/Piano-mic-coach/">🎹 피아노 마이크 코치로 돌아가기</a>
+    <div>Carolyn Miller, <b>The Goldfish Pool</b>(The Willis Music Co., 2013)을 배우는 아들 맞춤 한국어 레슨 노트 · 악보 사진은 담지 않았어요.</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────────── helpers ───────────── */
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  var store = {
+    get: function (k, d) {
+      try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; }
+    },
+    set: function (k, v) {
+      try { localStorage.setItem(k, String(v)); return true; } catch (e) { return false; }
+    }
+  };
+  var sstore = {
+    get: function (k, d) { try { var v = sessionStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, String(v)); } catch (e) {} }
+  };
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  /* ───────────── tabs ───────────── */
+  var TABS = ['lesson', 'sections', 'metro', 'quiz', 'journal'];
+  function selectTab(name, opts) {
+    if (TABS.indexOf(name) < 0) name = 'lesson';
+    TABS.forEach(function (n) {
+      var btn = $('#tabbtn-' + n);
+      var panel = $('#panel-' + n);
+      var on = n === name;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+      if (panel) panel.hidden = !on;
+    });
+    sstore.set('gfp_tab', name);
+    if (name === 'journal') renderJournal();
+    if (opts && opts.scroll) {
+      var w = $('.tabs-wrap');
+      if (w && w.scrollIntoView) w.scrollIntoView({ block: 'start' });
+    }
+  }
+  $$('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { selectTab(btn.getAttribute('data-tab')); });
+    btn.addEventListener('keydown', function (e) {
+      var i = TABS.indexOf(btn.getAttribute('data-tab'));
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var ni = (i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
+        var nb = $('#tabbtn-' + TABS[ni]);
+        nb.focus();
+        selectTab(TABS[ni]);
+      }
+    });
+  });
+
+  /* ───────────── dynamic curve SVG ───────────── */
+  (function drawDynamic() {
+    var svg = $('#dynSvg');
+    if (!svg) return;
+    var W = 360, H = 214, padL = 30, padR = 12, padT = 26, padB = 28;
+    var yMin = 0.55, yMax = 4.85;
+    function x(m) { return padL + ((m - 1) / 27) * (W - padL - padR); }
+    function y(lv) { return padT + ((yMax - lv) / (yMax - yMin)) * (H - padT - padB); }
+    var SEC_BANDS = [
+      { n: 1, a: 1, b: 4, c: '#3F9E96' },
+      { n: 2, a: 5, b: 8, c: '#26807A' },
+      { n: 3, a: 9, b: 11, c: '#3D7DBF' },
+      { n: 4, a: 12, b: 14, c: '#6E9FC7' },
+      { n: 5, a: 15, b: 20, c: '#E06A33' },
+      { n: 6, a: 21, b: 28, c: '#C8789A' }
+    ];
+    var DYN = [
+      [1, 1], [3, 1], [4, 2.35], [5, 4], [8, 4.2], [9, 4.5], [11, 4.4],
+      [12, 2], [14, 2], [15, 2.3], [16, 2.75], [17, 3], [20, 3],
+      [21, 2], [23, 2], [24, 2.4], [26, 3.3], [27, 2.8], [28, 1]
+    ];
+    function pts() { return DYN.map(function (d) { return { x: x(d[0]), y: y(d[1]) }; }); }
+    function smooth(p) {
+      var d = 'M' + p[0].x.toFixed(1) + ',' + p[0].y.toFixed(1);
+      for (var i = 0; i < p.length - 1; i++) {
+        var p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
+        var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+        var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+        d += ' C' + c1x.toFixed(1) + ',' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ',' + c2y.toFixed(1) + ' ' + p2.x.toFixed(1) + ',' + p2.y.toFixed(1);
+      }
+      return d;
+    }
+    var p = pts();
+    var line = smooth(p);
+    var area = line + ' L' + p[p.length - 1].x.toFixed(1) + ',' + (H - padB).toFixed(1) + ' L' + p[0].x.toFixed(1) + ',' + (H - padB).toFixed(1) + ' Z';
+
+    var s = '';
+    s += '<defs>';
+    s += '<linearGradient id="gfpArea" x1="0" y1="0" x2="0" y2="1">';
+    s += '<stop offset="0" stop-color="#E06A33" stop-opacity=".34"/><stop offset="1" stop-color="#E06A33" stop-opacity=".02"/></linearGradient>';
+    s += '<linearGradient id="gfpLine" x1="0" y1="0" x2="1" y2="0">';
+    s += '<stop offset="0" stop-color="#2C8C82"/><stop offset=".45" stop-color="#3D7DBF"/><stop offset=".68" stop-color="#E06A33"/><stop offset="1" stop-color="#C8789A"/></linearGradient>';
+    s += '</defs>';
+
+    // section bands + numbers
+    SEC_BANDS.forEach(function (b, i) {
+      var x1 = x(b.a) - (b.a === 1 ? 4 : 3);
+      var x2 = x(b.b) + (b.b === 28 ? 4 : 3);
+      if (b.b < 28) x2 = Math.min(x2, x(b.b + 1) - 3);
+      s += '<rect x="' + x1.toFixed(1) + '" y="' + (padT - 4) + '" width="' + Math.max(2, x2 - x1).toFixed(1) + '" height="' + (H - padT - padB + 4) + '" rx="6" fill="' + b.c + '" opacity="' + (i % 2 ? '.07' : '.12') + '"/>';
+      var cx = (x(b.a) + x(b.b)) / 2;
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="11" r="8" fill="' + b.c + '"/>';
+      s += '<text x="' + cx.toFixed(1) + '" y="14.2" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">' + b.n + '</text>';
+    });
+
+    // dynamic grid levels
+    var levels = [['p', 1], ['mp', 2], ['mf', 3], ['f', 4]];
+    levels.forEach(function (lv) {
+      var yy = y(lv[1]);
+      s += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '" stroke="currentColor" stroke-opacity=".16" stroke-width="1" stroke-dasharray="2 4"/>';
+      s += '<text x="' + (padL - 6) + '" y="' + (yy + 3).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="currentColor" opacity=".62">' + lv[0] + '</text>';
+    });
+
+    // x axis measure ticks
+    [1, 5, 9, 12, 15, 17, 21, 24, 28].forEach(function (m) {
+      s += '<text x="' + x(m).toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor" opacity=".6">' + m + '</text>';
+    });
+    s += '<text x="' + (W - padR) + '" y="' + (H - 9) + '" text-anchor="end" font-size="8" font-weight="700" fill="currentColor" opacity=".45" dx="2">마디</text>';
+
+    // area + line
+    s += '<path d="' + area + '" fill="url(#gfpArea)"/>';
+    s += '<path d="' + line + '" fill="none" stroke="url(#gfpLine)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
+
+    // landmark dots
+    [[1, 1], [5, 4], [9, 4.5], [12, 2], [17, 3], [21, 2], [24, 2.4], [27, 2.8], [28, 1]].forEach(function (d) {
+      s += '<circle cx="' + x(d[0]).toFixed(1) + '" cy="' + y(d[1]).toFixed(1) + '" r="3.1" fill="var(--card,#FFFEFA)" stroke="#E06A33" stroke-width="2"/>';
+    });
+
+    // tiny fish at the "goldfish swim" crest (~m18.5)
+    var fx = x(18.2), fy = y(3.05) - 15;
+    s += '<g transform="translate(' + (fx - 11).toFixed(1) + ',' + (fy - 6).toFixed(1) + ') scale(.42)" aria-hidden="true">';
+    s += '<path d="M16 35c11-17 35-21 53-12 8 4 14 8 18 12-4 4-10 8-18 12-18 9-42 5-53-12z" fill="#E06A33"/>';
+    s += '<path d="M85 35l26-19c-5 13-5 25 0 38z" fill="#F5A15C"/>';
+    s += '<circle cx="34" cy="30" r="4.5" fill="#FFFDF8"/><circle cx="33.2" cy="30" r="2.1" fill="#1C3333"/>';
+    s += '</g>';
+
+    // end label
+    s += '<text x="' + x(28).toFixed(1) + '" y="' + (y(1) + 15).toFixed(1) + '" text-anchor="end" font-size="9" font-weight="800" fill="#C8789A">p · 페르마타</text>';
+    svg.innerHTML = s;
+  })();
+
+  /* ───────────── sections ───────────── */
+  var SECS = [
+    {
+      n: 1, title: '작은 물결 도입', range: '1~4마디', dyn: 'p', dynText: 'p (small whirls of water)',
+      color: '#3F9E96', bpm: 60,
+      scene: '연못에 작은 소용돌이가 살랑살랑 — <b>작은 물결</b>이 시작돼요.',
+      notes: [
+        '오른손·왼손 모두 16분음표를 두 음씩 짝지어 번갈아 연주해요. 양손이 엇갈리며 "반짝-반짝" 주고받는 모양이 작은 물결이에요.',
+        '1~3마디는 <b>p(여리게)</b>. 손가락으로 물결을 또렷하게 그려요.',
+        '4마디에서 <b>&lt; (크레센도)</b>와 함께 f로 넘어가요. 이 마디에 <b>L.H.</b> 표시 — 왼손이 오른손 위로 넘어와 연주해요.'
+      ],
+      fingers: [
+        { hand: 'RH', label: '오른손', seqs: [[1, 3]], note: '1·3 짝으로 반짝' },
+        { hand: 'LH', label: '왼손', seqs: [[3, 2, 3]], note: '3·2·3 흐름' }
+      ],
+      pedal: '1~3마디는 페달 없이 손가락으로 물결을 또렷하게. 4마디 cresc.부터 페달을 붙여 물결이 겹쳐 들리게 해요.',
+      teacher: ['여리게', '작은 물결', '자연스럽게 이어지게'],
+      tips: [
+        '16분음표를 낱개로 세지 말고 두 음을 "한 덩어리"로 묶어 반짝이게!',
+        'L.H. 교차는 팔꿈치를 살짝 들고 손목을 높게 — 소리가 갑자기 커지지 않게.',
+        'p는 작지만 흐릿하지 않게. 짝의 첫 음만 살짝 또렷하게.'
+      ]
+    },
+    {
+      n: 2, title: '물결 고조 & 왼손 교차', range: '5~8마디', dyn: 'f', dynText: 'f — 크게 출렁이는 물결',
+      color: '#26807A', bpm: 66,
+      scene: '작은 물결이 커지더니 연못 가득 <b>출렁이는 큰 물결</b>이 돼요.',
+      notes: [
+        '5마디는 <b>f(크게)</b>, 크고 출렁이는 물결. 6~7마디는 왼손이 <b>높은음자리표</b>로 바뀌어 오른손 가까이 나란히 움직여요.',
+        '8마디는 <b>&lt; (크레센도)</b>로 급상승 — "많이 커져"라고 느껴질 만큼.',
+        '8마디 끝 <b>L.H.</b> 교차 뒤 왼손은 다시 <b>낮은음자리표</b>로 돌아와요.'
+      ],
+      fingers: [
+        { hand: 'RH', label: '오른손', seqs: [[1, 3]], note: '1구간의 짝을 그대로 이어서' },
+        { hand: 'LH', label: '왼손', seqs: [[3, 2, 3]], note: '1구간의 손가락 흐름을 유지' }
+      ],
+      pedal: '마디마다 첫 박에서 페달을 바꿔 출렁임이 뭉개지지 않게 — 화성이 바뀌는 곳을 귀로 들으며 교체해요.',
+      teacher: ['크게', '~ 물결선 ~', '많이 커져', 'L.H.'],
+      tips: [
+        '왼손이 높은음자리표로 넘어가는 순간, 손 위치를 미리 옮겨 두고 소리가 끊기지 않게!',
+        '8마디 cresc.는 한 마디 동안 부풀리듯 — 8마디 첫 음부터 이미 커지기 시작해요.',
+        'L.H. 교차 뒤 낮은음자리표 복귀를 놓치면 9마디 폭포수가 시작되지 않아요. 그 지점만 따로 10번 반복.'
+      ]
+    },
+    {
+      n: 3, title: '폭포수', range: '9~11마디', dyn: 'f', dynText: 'f (waterfall)',
+      color: '#3D7DBF', bpm: 66,
+      scene: '물결이 높은 곳에서 <b>폭포수처럼 쏟아져 내려요</b>.',
+      notes: [
+        '하행·상행 16분음표 아르페지오를 양손이 교대로(<b>L.H.</b> 교차 표시) 쏟아내요. 물이 떨어지듯 길게 이어지는 흐름.',
+        '오른손 <b>5·4·3·1</b> — 왼손 <b>5·4·3 → 1·2·3 → 4</b>(저음 베이스) 순서로 손가락이 정해져 있어요.',
+        '선생님은 <b>큰 S자 곡선</b>으로 흐름을 그렸고, <b>주황 동그라미</b>로 첫 음을 길잡이처럼 강조했어요.'
+      ],
+      fingers: [
+        { hand: 'RH', label: '오른손', seqs: [[5, 4, 3, 1]] },
+        { hand: 'LH', label: '왼손', seqs: [[5, 4, 3], [1, 2, 3], [4]], note: '마지막 4번은 저음 베이스' }
+      ],
+      pedal: '마디별로 긴 페달을 듬뿍 밟아 폭포 소리가 끊기지 않게. 마디가 바뀔 때 빠르게 교체!',
+      teacher: ['폭포수처럼 흐르는 느낌', '큰 S자 곡선 흐름', '주황 동그라미 = 첫 음 길잡이'],
+      tips: [
+        '주황 동그라미(첫 음)만 살짝 또렷하게 — 나머지는 물처럼 흘려보내기.',
+        '저음 베이스(왼손 4번)는 묵직하게 받쳐 줘야 폭포가 무너지지 않아요.',
+        '손목이 경직되지 않게 S자 곡선을 손끝으로 그린다는 느낌으로. 먼저 ♩=56에서!'
+      ]
+    },
+    {
+      n: 4, title: '잔잔해지는 물결', range: '12~14마디', dyn: 'mp', dynText: 'mp — 잔잔해지는 물결',
+      color: '#6E9FC7', bpm: 66,
+      scene: '폭포수가 잦아들고 <b>수면이 다시 잔잔해져요</b>.',
+      notes: [
+        '폭포수 패턴이 <b>mp(조금 여리게)</b>로 차분하게 변형돼요. 3구간의 아르페지오 모양을 기억하며 소리만 여리게.',
+        '<b>임시표 #(올림표)</b>이 등장해 색깔이 살짝 바뀌어요. #이 붙은 음을 놓치지 않게!'
+      ],
+      fingers: [
+        { hand: 'RH', label: '오른손', seqs: [[5, 4, 3, 1]], note: '폭포수와 같은 흐름' },
+        { hand: 'LH', label: '왼손', seqs: [[4]], note: '저음 베이스로 받쳐 주기' }
+      ],
+      pedal: '마디마다 페달 교체 — 여린 소리도 물결이 겹겹이 이어지게.',
+      teacher: ['부드럽게', '여리게'],
+      tips: [
+        '3구간을 f로 쳤던 손 그대로, 힘만 빼서 mp로.',
+        '#이 붙은 음은 미리 손가락 끝으로 짚어 두기.',
+        '왼손 베이스(4번)를 길게 받쳐 주면 윗물결이 더 맑게 들려요.'
+      ]
+    },
+    {
+      n: 5, title: '상행 도약 & 금붕어 유영', range: '15~20마디', dyn: 'mf', dynText: 'mf (goldfish swim elegantly)',
+      color: '#E06A33', bpm: 66,
+      scene: '금붕어가 연못 아래에서 위로 미끄러지듯 헤엄쳐 올라와 <b>우아하게 유영</b>해요.',
+      notes: [
+        '<b>15~16마디</b>: 저음에서 <b>8va(한 옥타브 위)</b> 고음까지 한 호흡으로 상행해요. 선생님 필기 "한 번에 길게".',
+        '<b>17~20마디</b>: <b>mf(조금 크게)</b>, "goldfish swim elegantly". 왼손은 높은음자리표로 4분음표 반주를 규칙적으로, 오른손은 반짝이는 16분음표 멜로디로 유영해요.',
+        '20마디 끝에서 왼손이 다시 <b>낮은음자리표</b>로 돌아와요.'
+      ],
+      fingers: [
+        { hand: 'RH', label: '오른손', seqs: [[4, 3, 2, 1], [1, 2]], note: '15~16마디 상행 도약' },
+        { hand: 'RH', label: '오른손', seqs: [[5, 3, 2, 1], [5, 4, 2, 1]], note: '17~20마디 반짝이는 유영' },
+        { hand: 'LH', label: '왼손', seqs: [[1, 2], [5]], note: '15~16마디 상행 출발' },
+        { hand: 'LH', label: '왼손', seqs: [[2]], note: '17~20마디 4분음표 반주' }
+      ],
+      pedal: '17~20마디는 왼손 반주의 화성이 바뀔 때마다 페달을 교체해 금붕어 꼬리 같은 잔물결을 살려요.',
+      teacher: ['한 번에 길게', '반짝거리듯 연결', '8va'],
+      tips: [
+        '15~16마디 도약은 중간에 멈추지 말고 "한 번에 길게" — 손목을 위로 열어 두고 미끄러지듯.',
+        '8va 구간은 적힌 음보다 한 옥타브 높게 — 미리 손을 위로 옮겨 두기.',
+        '유영 구간은 왼손 4분음표가 흔들리면 오른손이 반짝이지 않아요. 왼손 먼저, 오른손 나중!'
+      ]
+    },
+    {
+      n: 6, title: '회귀 & 클라이맥스 마무리', range: '21~28마디', dyn: 'mp → p', dynText: 'mp → cresc. poco a poco → p',
+      color: '#C8789A', bpm: 66,
+      scene: '잔잔한 물결이 다시 돌아오고, <b>조금씩 부풀었다가</b> 마지막 화음으로 여운을 남겨요.',
+      notes: [
+        '<b>21~23마디</b>: <b>mp(조금 여리게)</b>. 1구간의 small whirls of water 패턴이 그대로 돌아와요.',
+        '<b>24~25마디</b>: <b>cresc. poco a poco</b>(조금씩 점점 크게). 임시표 <b>♭(내림표)</b>들이 차례로 등장하며 긴장감이 올라가요. 선생님은 <b>①~⑦</b>까지 7단계 상승 표시!',
+        '<b>26마디</b>: 왼손이 높은음자리표로 상행 도약. <b>27마디</b>: <b>senza rit.</b>(느려지지 않게!) — 부풀었던 소리가 잦아들며, 끝에서 <b>L.H.</b>가 높은 음을 받아 ⑧에 도달해요.',
+        '<b>28마디</b>: 낮은음자리표, <b>p(여리게) + 페르마타(늘임표)</b>. 끝 화음을 여운 있게.'
+      ],
+      fingers: [
+        { hand: 'RH', label: '오른손', seqs: [[1, 3]], note: '1구간의 손가락으로 회귀' },
+        { hand: 'LH', label: '왼손', seqs: [[3, 2, 3]], note: '1구간의 흐름' }
+      ],
+      pedal: '27마디 끝까지 페달을 유지하다가 28마디 화음에서 울림을 남기며 천천히 놓아요.',
+      teacher: ['① ② ③ ④ ⑤ ⑥ ⑦ → ⑧', 'cresc. poco a poco', 'senza rit.', 'p + 페르마타'],
+      tips: [
+        '21~23마디는 1구간을 mp로 되살리기 — 새로운 곡이 아니에요.',
+        'cresc.는 손 힘이 아니라 팔 무게로 "조금씩". 24~27마디를 4개씩 나눠 cresc.를 키워 보기.',
+        'senza rit.는 꼭 메트로놈과 함께! 마지막 화음(페르마타)은 충분히 길게 여운 주기.'
+      ]
+    }
+  ];
+
+  var SEC_DYN_CLASS = { 'p': 'p', 'f': 'f', 'mp': 'mp', 'mf': 'mf', 'mp → p': 'mp' };
+
+  function finHtml(s) {
+    return s.seqs.map(function (seq) {
+      return '<span class="fin-seq">' + seq.map(function (num) { return '<span class="fin">' + num + '</span>'; }).join('') + '</span>';
+    }).join('<span class="fin-arrow">→</span>');
+  }
+
+  function buildSections() {
+    var host = $('#secList');
+    var html = '';
+    SECS.forEach(function (s) {
+      var done = store.get('gfp_sec_' + s.n, '0') === '1';
+      html += '<article class="sec-card' + (done ? ' done' : '') + '" data-sec="' + s.n + '" style="--sec:' + s.color + '">';
+      html += '<button class="sec-head" type="button" aria-expanded="false" aria-controls="secBody' + s.n + '" id="secHead' + s.n + '">';
+      html += '<span class="sec-num">' + s.n + '</span>';
+      html += '<span class="sec-head-main"><span class="sec-title">' + s.title + '</span>';
+      html += '<span class="sec-meta"><span class="sec-range">' + s.range + '</span><span class="dyn-pill ' + SEC_DYN_CLASS[s.dyn] + '">' + s.dyn + '</span>';
+      html += '<span class="dyn-pill" style="background:var(--good-soft);border-color:transparent;color:var(--good);" data-done-chip>✓ 완료</span></span></span>';
+      html += '<span class="sec-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      html += '</button>';
+
+      html += '<div class="sec-body" id="secBody' + s.n + '" role="region" aria-labelledby="secHead' + s.n + '" hidden>';
+      html += '<p class="sec-scene">' + s.scene + '</p>';
+      html += '<div class="sec-grid">';
+
+      // left column
+      html += '<div>';
+      html += '<div class="sub-h">악보에서 확인할 것 · <span style="color:' + s.color + ';">' + s.dynText + '</span></div>';
+      html += '<ul class="score-notes">' + s.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>';
+      html += '<div class="sub-h">선생님 필기</div>';
+      html += '<div class="teacher"><div class="t-label">✎ 손글씨 메모</div><div class="t-notes">' + s.teacher.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div></div>';
+      html += '</div>';
+
+      // right column
+      html += '<div>';
+      html += '<div class="sub-h">손가락 번호</div><div class="fin-group">';
+      s.fingers.forEach(function (f) {
+        html += '<div class="fin-row"><span class="hand-tag ' + (f.hand === 'RH' ? 'rh' : 'lh') + '">' + f.label + '</span>' + finHtml(f) +
+          (f.note ? '<span class="fin-note">' + f.note + '</span>' : '') + '</div>';
+      });
+      html += '</div>';
+      html += '<div class="sub-h">페달</div><div class="tip-box">' + s.pedal + '</div>';
+      html += '<div class="sub-h">연습 팁</div><ul class="sec-tips">' + s.tips.map(function (t, i) { return '<li><span class="n">' + (i + 1) + '</span><span>' + t + '</span></li>'; }).join('') + '</ul>';
+      html += '</div>';
+
+      html += '</div>'; // sec-grid
+
+      html += '<div class="sec-actions">';
+      html += '<label class="check-row"><input type="checkbox" data-sec-done="' + s.n + '"' + (done ? ' checked' : '') + '><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>이 구간 완료!</b></span></label>';
+      html += '<button class="btn fish" type="button" data-set-bpm="' + s.bpm + '" data-sec-n="' + s.n + '">♩=' + s.bpm + ' 메트로놈 설정</button>';
+      html += '</div>';
+      html += '</div></article>';
+    });
+    host.innerHTML = html;
+
+    // events
+    $$('.sec-head', host).forEach(function (h) {
+      h.addEventListener('click', function () {
+        var card = h.parentNode;
+        var body = $('.sec-body', card);
+        var open = h.getAttribute('aria-expanded') === 'true';
+        // accordion: close others
+        $$('.sec-card', host).forEach(function (c) {
+          if (c !== card) {
+            $('.sec-head', c).setAttribute('aria-expanded', 'false');
+            $('.sec-body', c).hidden = true;
+          }
+        });
+        h.setAttribute('aria-expanded', open ? 'false' : 'true');
+        body.hidden = open;
+        if (!open) sstore.set('gfp_open_sec', card.getAttribute('data-sec'));
+      });
+    });
+    $$('input[data-sec-done]', host).forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        var n = inp.getAttribute('data-sec-done');
+        store.set('gfp_sec_' + n, inp.checked ? '1' : '0');
+        var card = inp.closest('.sec-card');
+        card.classList.toggle('done', inp.checked);
+        updateSecProgress();
+        if (inp.checked) toast(n + '구간 완료! 🎉 다음 장면으로');
+      });
+    });
+    $$('[data-set-bpm]', host).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var bpm = parseInt(b.getAttribute('data-set-bpm'), 10);
+        var sn = b.getAttribute('data-sec-n');
+        setBpm(bpm, true);
+        selectTab('metro', { scroll: true });
+        toast(sn + '구간 권장 템포 ♩=' + bpm + ' — 시작 버튼을 눌러요');
+      });
+    });
+
+    // restore open state (default: first)
+    var savedOpen = sstore.get('gfp_open_sec', '1');
+    var openCard = $('.sec-card[data-sec="' + savedOpen + '"]', host) || $('.sec-card', host);
+    if (openCard) {
+      $('.sec-head', openCard).setAttribute('aria-expanded', 'true');
+      $('.sec-body', openCard).hidden = false;
+    }
+    updateSecProgress();
+  }
+
+  function updateSecProgress() {
+    var done = 0;
+    SECS.forEach(function (s) { if (store.get('gfp_sec_' + s.n, '0') === '1') done++; });
+    var pct = Math.round(done / SECS.length * 100);
+    var bar = $('#secBar'); if (bar) bar.style.width = pct + '%';
+    var txt = $('#secTxt'); if (txt) txt.textContent = done + ' / ' + SECS.length + ' 완료';
+    $$('.sec-card').forEach(function (c) {
+      var n = c.getAttribute('data-sec');
+      var on = store.get('gfp_sec_' + n, '0') === '1';
+      c.classList.toggle('done', on);
+      var chip = $('[data-done-chip]', c); if (chip) chip.style.display = on ? '' : 'none';
+    });
+  }
+
+  /* ───────────── plan checklist ───────────── */
+  function updatePlanProgress() {
+    var total = 12, done = 0;
+    for (var i = 1; i <= total; i++) if (store.get('gfp_plan_' + i, '0') === '1') done++;
+    var bar = $('#planBar'); if (bar) bar.style.width = Math.round(done / total * 100) + '%';
+    var txt = $('#planTxt'); if (txt) txt.textContent = done + ' / ' + total;
+    return { done: done, total: total };
+  }
+  $$('input[data-store]').forEach(function (inp) {
+    var key = inp.getAttribute('data-store');
+    inp.checked = store.get(key, '0') === '1';
+    inp.addEventListener('change', function () {
+      store.set(key, inp.checked ? '1' : '0');
+      var st = updatePlanProgress();
+      if (inp.checked && st.done === st.total) toast('2주 플랜 12개 모두 완료! 🐠 원곡 템포에 도전해 봐요');
+    });
+  });
+  updatePlanProgress();
+
+  /* ───────────── tempo staircase ───────────── */
+  function syncStairs() {
+    $$('#stairs .stair').forEach(function (s) {
+      s.classList.toggle('on', parseInt(s.getAttribute('data-bpm'), 10) === bpm);
+    });
+  }
+  $$('#stairs .stair').forEach(function (s) {
+    s.addEventListener('click', function () {
+      setBpm(parseInt(s.getAttribute('data-bpm'), 10), true);
+      selectTab('metro', { scroll: true });
+      toast('템포 ♩=' + bpm + '로 설정했어요');
+    });
+  });
+
+  /* ───────────── metronome ───────────── */
+  var bpm = 66;
+  var ACCENT = store.get('gfp_accent', '1') === '1';
+  var SUBDIV = store.get('gfp_subdiv', '1') === '1' ? 4 : 1;
+  var PRESET_TAGS = { 52: '느리게 (물결을 천천히)', 66: '선생님 연습 템포', 76: '중간 템포', 84: '원곡 템포 (Allegro moderato)' };
+
+  var metro = { running: false, ac: null, timer: null, raf: null, nextT: 0, beat: 0, sub: 0, queue: [] };
+  var hasAC = !!(window.AudioContext || window.webkitAudioContext);
+
+  function ensureAudio() {
+    if (metro.ac) return metro.ac;
+    if (!hasAC) return null;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      metro.ac = new AC();
+    } catch (e) { metro.ac = null; hasAC = false; }
+    return metro.ac;
+  }
+
+  function mNow() { return metro.ac ? metro.ac.currentTime : (performance.now() / 1000); }
+
+  function clickTone(t, freq, vol, dur) {
+    var ac = metro.ac;
+    if (!ac) return;
+    var o = ac.createOscillator();
+    var g = ac.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    g.connect(ac.destination);
+    o.start(t);
+    o.stop(t + dur + 0.04);
+  }
+
+  function scheduleTick() {
+    var now = mNow();
+    var secPerBeat = 60 / bpm;
+    if (metro.nextT < now - 0.5) metro.nextT = now + 0.05; // recover after long stalls
+    while (metro.nextT < now + 0.14) {
+      var t = Math.max(metro.nextT, now + 0.005);
+      if (metro.sub === 0) {
+        var acc = ACCENT && metro.beat === 0;
+        var freq = acc ? 1568 : (metro.beat === 0 ? 1175 : 988);
+        var vol = acc ? 0.9 : (metro.beat === 0 ? 0.65 : 0.5);
+        clickTone(t, freq, vol, 0.06);
+      } else {
+        clickTone(t, 740, 0.22, 0.035);
+      }
+      metro.queue.push({ beat: metro.beat, sub: metro.sub, t: t });
+      metro.sub++;
+      if (metro.sub >= SUBDIV) { metro.sub = 0; metro.beat = (metro.beat + 1) % 4; }
+      metro.nextT += secPerBeat / SUBDIV;
+    }
+  }
+
+  var beatDots = $$('#beatRow .beat-dot');
+  var subCells = $$('#subRow .sub-cell');
+
+  function paintBeat(b) {
+    beatDots.forEach(function (d, i) { d.classList.toggle('on', b && i === b.beat); });
+    if (SUBDIV === 4 && b) {
+      var idx = b.beat * 4 + b.sub;
+      subCells.forEach(function (c, i) { c.classList.toggle('on', i === idx); });
+    } else {
+      subCells.forEach(function (c) { c.classList.remove('on'); });
+    }
+  }
+  function clearPaint() {
+    beatDots.forEach(function (d) { d.classList.remove('on'); });
+    subCells.forEach(function (c) { c.classList.remove('on'); });
+  }
+
+  function metroUi() {
+    var btnS = $('#btnMetroStart'), btnX = $('#btnMetroStop');
+    if (metro.running) {
+      btnS.textContent = '▶ 진행 중…';
+      btnS.style.opacity = '.6';
+      btnX.disabled = false; btnX.style.opacity = '1';
+    } else {
+      btnS.textContent = '▶ 시작';
+      btnS.style.opacity = '1';
+      btnX.disabled = true; btnX.style.opacity = '.5';
+    }
+  }
+
+  function startMetro() {
+    if (metro.running) return;
+    var ac = ensureAudio();
+    if (!ac) $('#audioWarn').classList.add('show');
+    var begin = function () {
+      if (metro.running) return;
+      metro.running = true;
+      metro.queue = []; metro.beat = 0; metro.sub = 0;
+      metro.nextT = mNow() + 0.09;
+      scheduleTick();
+      metro.timer = setInterval(scheduleTick, 25);
+      var loop = function () {
+        if (!metro.running) return;
+        var now = mNow();
+        var last = null;
+        while (metro.queue.length && metro.queue[0].t <= now) last = metro.queue.shift();
+        if (last) paintBeat(last);
+        metro.raf = requestAnimationFrame(loop);
+      };
+      metro.raf = requestAnimationFrame(loop);
+      metroUi();
+    };
+    if (ac && ac.state === 'suspended') {
+      var p = ac.resume();
+      if (p && p.then) p.then(begin, begin); else begin();
+    } else begin();
+  }
+
+  function stopMetro() {
+    metro.running = false;
+    clearInterval(metro.timer); metro.timer = null;
+    if (metro.raf) cancelAnimationFrame(metro.raf);
+    metro.raf = null; metro.queue = [];
+    clearPaint();
+    metroUi();
+  }
+
+  $('#btnMetroStart').addEventListener('click', startMetro);
+  $('#btnMetroStop').addEventListener('click', stopMetro);
+
+  function setBpm(v, save) {
+    v = Math.max(40, Math.min(100, Math.round(v)));
+    bpm = v;
+    var num = $('#bpmNum'); if (num) num.textContent = String(v);
+    var rng = $('#bpmRange'); if (rng) rng.value = String(v);
+    var tag = $('#bpmTag'); if (tag) tag.textContent = PRESET_TAGS[v] || (v < 66 ? '느리게 연습' : (v < 84 ? '연습 템포' : '빠르게'));
+    var sub = $('#bpmSub');
+    if (sub) {
+      if (v === 84) sub.textContent = '원곡 템포! Allegro moderato ♩≈84';
+      else if (v < 84) sub.textContent = '원곡(♩≈84)보다 ' + (84 - v) + ' 느림';
+      else sub.textContent = '원곡(♩≈84)보다 ' + (v - 84) + ' 빠름';
+    }
+    $$('#presets .preset').forEach(function (p) {
+      p.classList.toggle('on', parseInt(p.getAttribute('data-bpm'), 10) === v);
+    });
+    syncStairs();
+    if (save) store.set('gfp_bpm', String(v));
+  }
+
+  $('#bpmRange').addEventListener('input', function (e) { setBpm(parseInt(e.target.value, 10), true); });
+  $$('#presets .preset').forEach(function (p) {
+    p.addEventListener('click', function () { setBpm(parseInt(p.getAttribute('data-bpm'), 10), true); });
+  });
+  $('#chkSubdiv').addEventListener('change', function (e) {
+    SUBDIV = e.target.checked ? 4 : 1;
+    store.set('gfp_subdiv', e.target.checked ? '1' : '0');
+    $('#subRow').hidden = SUBDIV !== 4;
+    if (!metro.running) clearPaint();
+    if (e.target.checked) toast('16분음표 분할 ON — 1-e-&-a로 세어요');
+  });
+  $('#chkAccent').addEventListener('change', function (e) {
+    ACCENT = e.target.checked;
+    store.set('gfp_accent', ACCENT ? '1' : '0');
+    beatDots[0].classList.toggle('accent', ACCENT);
+  });
+
+  // init metronome prefs
+  (function initMetro() {
+    if (!hasAC) $('#audioWarn').classList.add('show');
+    var savedBpm = parseInt(store.get('gfp_bpm', '66'), 10);
+    if (isNaN(savedBpm)) savedBpm = 66;
+    $('#chkSubdiv').checked = SUBDIV === 4;
+    $('#subRow').hidden = SUBDIV !== 4;
+    $('#chkAccent').checked = ACCENT;
+    beatDots[0].classList.toggle('accent', ACCENT);
+    metroUi();
+    setBpm(savedBpm, false);
+  })();
+
+  /* ───────────── focus timer ───────────── */
+  var timer = { total: 180, remain: 180, running: false, endAt: 0, int: null };
+  var RING_C = 326.73;
+
+  function chime() {
+    var ac = ensureAudio();
+    if (!ac) return;
+    var play = function () {
+      var t0 = ac.currentTime + 0.02;
+      [659.3, 784, 1046.5].forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(f, t0 + i * 0.17);
+        g.gain.setValueAtTime(0.0001, t0 + i * 0.17);
+        g.gain.exponentialRampToValueAtTime(0.32, t0 + i * 0.17 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.17 + 0.5);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t0 + i * 0.17); o.stop(t0 + i * 0.17 + 0.55);
+      });
+    };
+    if (ac.state === 'suspended') { var p = ac.resume(); if (p && p.then) p.then(play, play); else play(); }
+    else play();
+  }
+
+  function renderTimer() {
+    var sec = Math.max(0, Math.ceil(timer.remain));
+    var mm = Math.floor(sec / 60), ss = sec % 60;
+    $('#timerTime').textContent = (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
+    var fg = $('#ringFg');
+    if (fg) fg.style.strokeDashoffset = String(RING_C * (1 - (timer.total ? timer.remain / timer.total : 0)));
+    $('#timerLbl').textContent = (timer.total / 60) + '분 집중' + (timer.running ? ' 중' : (timer.remain < timer.total ? ' 일시정지' : ''));
+    $('#btnTimerToggle').textContent = timer.running ? '일시정지' : (timer.remain < timer.total && timer.remain > 0 ? '이어서' : '시작');
+  }
+  function tickTimer() {
+    var left = (timer.endAt - Date.now()) / 1000;
+    if (left <= 0) {
+      timer.remain = 0; timer.running = false;
+      clearInterval(timer.int); timer.int = null;
+      renderTimer();
+      $('#timerMsg').textContent = (timer.total / 60) + '분 집중 완료! 물 한 모금 쉬고 다음 구간으로 🐠';
+      chime();
+      return;
+    }
+    timer.remain = left;
+    renderTimer();
+  }
+  function toggleTimer() {
+    if (timer.running) {
+      timer.running = false;
+      clearInterval(timer.int); timer.int = null;
+      timer.remain = Math.max(0, (timer.endAt - Date.now()) / 1000);
+    } else {
+      if (timer.remain <= 0.05) timer.remain = timer.total;
+      timer.running = true;
+      timer.endAt = Date.now() + timer.remain * 1000;
+      timer.int = setInterval(tickTimer, 250);
+      $('#timerMsg').textContent = '';
+    }
+    renderTimer();
+  }
+  function resetTimer() {
+    timer.running = false;
+    clearInterval(timer.int); timer.int = null;
+    timer.remain = timer.total;
+    $('#timerMsg').textContent = '';
+    renderTimer();
+  }
+  function setTimerMin(min) {
+    timer.total = min * 60; timer.remain = timer.total;
+    timer.running = false; clearInterval(timer.int); timer.int = null;
+    $$('.tchip').forEach(function (c) { c.classList.toggle('on', parseInt(c.getAttribute('data-min'), 10) === min); });
+    $('#timerMsg').textContent = '';
+    renderTimer();
+  }
+  $$('.tchip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      if (timer.running) {
+        toast('타이머를 멈추고 시간을 바꿨어요');
+      }
+      setTimerMin(parseInt(c.getAttribute('data-min'), 10));
+    });
+  });
+  $('#btnTimerToggle').addEventListener('click', toggleTimer);
+  $('#btnTimerReset').addEventListener('click', resetTimer);
+  renderTimer();
+
+  /* ───────────── quiz ───────────── */
+  var QUIZ = [
+    { tag: '박자', q: '이 곡의 박자표는 무엇인가요?', opts: ['2/4박자', '3/4박자', '4/4박자', '6/8박자'], a: 2,
+      ex: '4/4박자예요. 한 마디에 4분음표가 4박 들어가고, 곡 전체 28마디가 4/4로 이어져요.' },
+    { tag: '조표', q: '곡 맨 처음, 음자리표 옆에 붙은 조표(샵·플랫)는?', opts: ['샵(#) 1개', '플랫(♭) 1개', '아무것도 없다', '샵(#) 2개'], a: 2,
+      ex: '조표는 없어요. 대신 곡 중간중간 임시표 #(올림표)과 ♭(내림표)이 자주 나와서 그때그때 확인해야 해요.' },
+    { tag: '셈여림', q: 'p 는 어떤 뜻인가요?', opts: ['아주 크게', '여리게', '보통으로', '점점 빠르게'], a: 1,
+      ex: 'p(piano) = 여리게. 1구간 "작은 물결"과 28마디 마지막 화음에 나와요.' },
+    { tag: '셈여림', q: 'f 는 어떤 뜻인가요?', opts: ['크게', '여리게', '조금 여리게', '느리게'], a: 0,
+      ex: 'f(forte) = 크게. 5마디 물결 고조와 9마디 폭포수 구간에 나와요.' },
+    { tag: '셈여림', q: 'mp 는 어떤 뜻인가요?', opts: ['아주 여리게', '조금 여리게', '조금 크게', '아주 크게'], a: 1,
+      ex: 'mp(mezzo piano) = 조금 여리게. 12~14마디와 21~23마디에 나와요.' },
+    { tag: '셈여림', q: 'mf 는 어떤 뜻인가요?', opts: ['조금 크게', '조금 여리게', '아주 크게', '보통보다 느리게'], a: 0,
+      ex: 'mf(mezzo forte) = 조금 크게. 17마디 "금붕어가 우아하게 헤엄치는" 구간의 표시예요.' },
+    { tag: '셈여림', q: 'cresc. poco a poco 는 무슨 뜻인가요?', opts: ['갑자기 크게', '조금씩 점점 크게', '점점 느리게', '점점 작게'], a: 1,
+      ex: '"조금씩 점점 크게". 24마디부터 ♭(플랫) 임시표들이 하나씩 늘며 긴장감이 올라가는 구간이에요.' },
+    { tag: '용어', q: 'senza rit. 는 무슨 뜻인가요?', opts: ['점점 느리게', '느려지지 말고 (속도를 줄이지 말고)', '아주 빠르게', '쉬었다가 가기'], a: 1,
+      ex: '"rit.(점점 느리게) 없이" = 느려지지 말고! 27마디에서 소리가 잦아들 때 속도까지 늘어지지 않도록 메트로놈을 켜고 연습해요.' },
+    { tag: '기호', q: '페르마타(음 위에 점이 있는 활 모양 기호)는 무엇을 뜻하나요?', opts: ['그 음을 짧게 끊는다', '그 음을 표시된 박보다 길게 늘인다', '반음 올린다', '한 옥타브 높인다'], a: 1,
+      ex: '페르마타 = 늘임표. 28마디 마지막 화음 위에 있어서 여운을 길게 남기며 마무리해요.' },
+    { tag: '기호', q: '8va 표시가 있는 부분은 어떻게 연주하나요?', opts: ['한 옥타브 낮게', '한 옥타브 높게', '반음 올려서', '두 옥타브 높게'], a: 1,
+      ex: '8va(ottava) = 표시된 범위를 한 옥타브 높여서 연주해요. 15~16마디 상행 도약 끝 고음에 나와요.' },
+    { tag: '손', q: 'L.H. 는 무엇의 약자일까요?', opts: ['Loud High', 'Left Hand (왼손)', 'Long Hold', 'Low Harmony'], a: 1,
+      ex: 'L.H. = Left Hand, 왼손이에요. 4마디·8마디·27마디 끝에서 왼손이 오른손 위로 넘어와 연주하라는 표시예요.' },
+    { tag: '음자리표', q: '왼손 악보에 높은음자리표가 나오면 무엇을 뜻하나요?', opts: ['왼손이 높은 음역을 오른손 가까이에서 연주한다', '오른손과 손을 바꿔 친다', '한 옥타브 낮게 친다', '쉬어라는 뜻이다'], a: 0,
+      ex: '왼손이 높은음자리표로 바뀌면 높은 음역을 연주해요. 5~8마디, 17~20마디, 26~27마디에 나오고 끝나면 다시 낮은음자리표로 돌아와요.' },
+    { tag: '템포', q: 'Allegro moderato 는 어떤 빠르기인가요?', opts: ['아주 느리게', '적당히 빠르게', '아주 빠르게', '자유롭게'], a: 1,
+      ex: '"적당히 빠르게". 악보에는 ♩ = 약 84로 적혀 있고, 지금은 선생님 필기대로 ♩ = 66에서 연습해요.' },
+    { tag: '임시표', q: '#(올림표)은 음을 어떻게 바꾸나요?', opts: ['반음 올린다', '반음 내린다', '한 옥타브 올린다', '제자리로 되돌린다'], a: 0,
+      ex: '#은 그 음을 반음 올려요. 12~14마디 "잔잔해지는 물결"에 #이 나와요.' },
+    { tag: '임시표', q: '♭(내림표)은 음을 어떻게 바꾸나요?', opts: ['반음 올린다', '반음 내린다', '반음 올렸다가 되돌린다', '아무 변화 없다'], a: 1,
+      ex: '♭은 그 음을 반음 내려요. 24~25마디 cresc. 구간에서 ♭들이 차례로 등장해 긴장감을 만들어요.' },
+    { tag: '기호', q: '가로로 벌어지거나 오므라드는 쐐기 모양 (&lt; &gt;)은 무엇인가요?', opts: ['&lt;는 점점 크게, &gt;는 점점 작게', '&lt;는 점점 느리게, &gt;는 점점 빠르게', '둘 다 점점 크게', '둘 다 한 옥타브 변화'], a: 0,
+      ex: '&lt;는 크레센도(점점 크게), &gt;는 디크레센도(점점 작게). 8마디 &lt;로 급상승하고, 27마디 &gt;로 잦아들며 28마디 p로 끝나요.' },
+    { tag: '이야기', q: '9~11마디에 붙은 (waterfall)은 어떤 장면을 표현할까요?', opts: ['폭포수처럼 쏟아지는 물', '잠자는 금붕어', '비 오는 창문', '잔잔한 호수'], a: 0,
+      ex: '폭포수! 양손 16분음표 아르페지오가 교대로 쏟아지며 물이 떨어지는 모습을 그려요.' },
+    { tag: '이야기', q: '17마디쯤 (goldfish swim elegantly)는 어떤 모습을 말하나요?', opts: ['금붕어가 우아하게 헤엄치는 모습', '금붕어가 잠든 모습', '물고기를 잡는 모습', '파도가 치는 모습'], a: 0,
+      ex: '"금붕어가 우아하게 헤엄치는" 모습이에요. 왼손 4분음표 반주 위로 오른손 16분음표 멜로디가 반짝이며 유영해요.' },
+    { tag: '구조', q: '21~23마디에 다시 나타나는 것은 무엇인가요?', opts: ['1구간의 작은 물결(small whirls of water) 패턴', '9마디 폭포수의 첫 음', '15마디 상행 도약', '28마디 마지막 화음'], a: 0,
+      ex: '처음의 작은 물결 패턴이 mp(조금 여리게)로 돌아와요. 곡이 처음 자리로 되돌아오는 회귀 구간이에요.' },
+    { tag: '구조', q: '15~16마디의 도약은 어떻게 진행되나요?', opts: ['저음에서 고음(8va)까지 한 호흡으로 상행', '고음에서 저음까지 내려온다', '같은 음을 반복한다', '쉬었다가 다시 시작한다'], a: 0,
+      ex: '저음에서 시작해 한 호흡으로 쭉 상행해요. 선생님이 "한 번에 길게"라고 적어 주셨어요.' },
+    { tag: '구조', q: '28마디 마지막은 어떤 표시로 끝나나요?', opts: ['f + 스타카토 기호로 세게', 'p + 페르마타로 여운 있게', 'mf + 크레센도로 점점 크게', 'f + 반복 기호'], a: 1,
+      ex: '낮은음자리표에서 p(여리게) + 페르마타(늘임표)로 끝나요. 마지막 화음을 길게 울리며 여운을 남겨요.' }
+  ];
+  var RANDOM_COUNT = 10;
+  var quizMode = store.get('gfp_quiz_mode', 'random') === 'seq' ? 'seq' : 'random';
+  var quiz = { list: [], idx: 0, score: 0, answered: false, wrong: [], active: false };
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  var FISH_MINI = '<svg class="fish-big" viewBox="0 0 120 70" aria-hidden="true"><path d="M16 35c11-17 35-21 53-12 8 4 14 8 18 12-4 4-10 8-18 12-18 9-42 5-53-12z" fill="#E06A33"/><path d="M85 35l26-19c-5 13-5 25 0 38z" fill="#F5A15C"/><circle cx="34" cy="30" r="4.2" fill="#FFFDF8"/><circle cx="33.2" cy="30" r="1.9" fill="#1C3333"/></svg>';
+
+  function renderQuizHome() {
+    var bestPct = parseInt(store.get('gfp_best_score', '0'), 10) || 0;
+    var bestLbl = store.get('gfp_best_label', '');
+    quiz.active = false;
+    $('#quizCard').innerHTML =
+      '<div class="quiz-home">' + FISH_MINI +
+      '<h2 class="card-title" style="justify-content:center;">초견 &amp; 악보 퀴즈</h2>' +
+      '<p>The Goldfish Pool 악보에 <b>실제로 나오는 기호·임시표·셈여림·용어</b>만 모았어요. 악보를 보기 전에 머리로 먼저 읽는 힘을 길러요.</p>' +
+      '<div class="best-box">🏆 최고 기록 <b>' + (bestPct > 0 ? (bestLbl ? bestLbl + ' · ' : '') + bestPct + '%' : '아직 없음 — 첫 도전!') + '</b></div>' +
+      '<div><div class="mode-row" role="group" aria-label="퀴즈 방식">' +
+      '<button class="mode-btn' + (quizMode === 'random' ? ' on' : '') + '" data-mode="random">랜덤 10문제</button>' +
+      '<button class="mode-btn' + (quizMode === 'seq' ? ' on' : '') + '" data-mode="seq">전체 ' + QUIZ.length + '문제 순차</button>' +
+      '</div></div>' +
+      '<div><button class="btn fish big" id="btnQuizStart">퀴즈 시작</button></div>' +
+      '</div>';
+    $$('.mode-btn', $('#quizCard')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        quizMode = b.getAttribute('data-mode');
+        store.set('gfp_quiz_mode', quizMode);
+        renderQuizHome();
+      });
+    });
+    $('#btnQuizStart').addEventListener('click', function () { startQuiz(); });
+  }
+
+  function startQuiz() {
+    var pool = QUIZ.map(function (q, i) { return { id: i, tag: q.tag, q: q.q, opts: q.opts, a: q.a, ex: q.ex }; });
+    if (quizMode === 'random') pool = shuffle(pool).slice(0, Math.min(RANDOM_COUNT, pool.length));
+    quiz.list = pool.map(function (item) {
+      var o = item.opts.map(function (t, i) { return { t: t, ok: i === item.a }; });
+      shuffle(o);
+      return { id: item.id, tag: item.tag, q: item.q, ex: item.ex, opts: o };
+    });
+    quiz.idx = 0; quiz.score = 0; quiz.answered = false; quiz.wrong = []; quiz.active = true;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    var q = quiz.list[quiz.idx];
+    var n = quiz.list.length;
+    var letters = ['A', 'B', 'C', 'D'];
+    var h = '';
+    h += '<div class="quiz-top">';
+    h += '<span class="quiz-count">문제 ' + (quiz.idx + 1) + ' / ' + n + '</span>';
+    h += '<div class="pbar wide"><i style="width:' + Math.round(quiz.idx / n * 100) + '%"></i></div>';
+    h += '<span class="quiz-score">맞힌 수 ' + quiz.score + '</span>';
+    h += '</div>';
+    h += '<span class="q-tag">' + q.tag + '</span>';
+    h += '<p class="q-text">' + q.q + '</p>';
+    h += '<div class="opts" role="group" aria-label="선택지">';
+    q.opts.forEach(function (o, i) {
+      h += '<button class="opt" type="button" data-opt="' + i + '"><span class="ol">' + letters[i] + '</span><span>' + o.t + '</span></button>';
+    });
+    h += '</div>';
+    h += '<div class="explain" id="explain" hidden></div>';
+    $('#quizCard').innerHTML = h;
+    $$('.opt', $('#quizCard')).forEach(function (b) {
+      b.addEventListener('click', function () { answerQuestion(parseInt(b.getAttribute('data-opt'), 10)); });
+    });
+    quiz.answered = false;
+  }
+
+  function answerQuestion(choice) {
+    if (quiz.answered) return;
+    quiz.answered = true;
+    var q = quiz.list[quiz.idx];
+    var correctIdx = -1;
+    q.opts.forEach(function (o, i) { if (o.ok) correctIdx = i; });
+    var isRight = choice === correctIdx;
+    if (isRight) quiz.score++;
+    else quiz.wrong.push({ q: q.q, a: q.opts[correctIdx].t, ex: q.ex });
+    $$('.opt', $('#quizCard')).forEach(function (b, i) {
+      b.disabled = true;
+      if (i === correctIdx) b.classList.add('correct');
+      else if (i === choice) b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    var ex = $('#explain');
+    var isLast = quiz.idx === quiz.list.length - 1;
+    ex.className = 'explain ' + (isRight ? 'ok' : 'no');
+    ex.innerHTML = '<div class="ex-h">' + (isRight ? '⭕ 정답!' : '❌ 아쉬워요 — 정답은 "' + q.opts[correctIdx].t + '"') + '</div>' +
+      '<div>' + q.ex + '</div>' +
+      '<div class="ex-next"><button class="btn ' + (isRight ? 'pond' : 'fish') + '" id="btnQuizNext" type="button">' + (isLast ? '결과 보기' : '다음 문제 →') + '</button></div>';
+    ex.hidden = false;
+    $('#btnQuizNext').addEventListener('click', function () {
+      if (isLast) finishQuiz();
+      else { quiz.idx++; renderQuestion(); }
+    });
+    var nextBtn = $('#btnQuizNext');
+    if (nextBtn && nextBtn.scrollIntoView) {
+      try { nextBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    }
+  }
+
+  function finishQuiz() {
+    var n = quiz.list.length;
+    var pct = Math.round(quiz.score / n * 100);
+    var prevBest = parseInt(store.get('gfp_best_score', '0'), 10) || 0;
+    var isRecord = false;
+    if (pct > prevBest) {
+      isRecord = true;
+      store.set('gfp_best_score', String(pct));
+      store.set('gfp_best_label', quiz.score + '/' + n);
+    }
+    var msg;
+    if (pct >= 90) msg = '후광이 반짝반짝! 악보 읽기의 달인이에요. 이대로면 초견도 문제없어요.';
+    else if (pct >= 70) msg = '좋아요! 틀린 문제의 해설만 한 번 더 읽으면 완벽해요.';
+    else msg = '괜찮아요! 해설을 읽고 다시 도전하면 금방 올라가요.';
+    var h = '<div class="quiz-home">';
+    h += '<div class="result-score">' + quiz.score + ' / ' + n + '</div>';
+    h += '<div class="result-sub">' + pct + '%' + (isRecord ? '<span class="new-record">새 최고 기록!</span>' : '') + '</div>';
+    h += '<div class="result-msg">' + msg + '</div>';
+    if (quiz.wrong.length) {
+      h += '<div class="review"><div class="sub-h" style="margin:0;text-align:left;">다시 볼 문제 ' + quiz.wrong.length + '개</div>';
+      quiz.wrong.forEach(function (w) {
+        h += '<div class="review-item"><div class="rq">' + w.q + '</div><div class="ra">정답: ' + w.a + '</div><div class="re">' + w.ex + '</div></div>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="result-btns">';
+    h += '<button class="btn fish" id="btnQuizAgain" type="button">같은 방식으로 한 번 더</button>';
+    h += '<button class="btn soft" id="btnQuizHome" type="button">처음으로</button>';
+    h += '</div></div>';
+    $('#quizCard').innerHTML = h;
+    $('#btnQuizAgain').addEventListener('click', function () { startQuiz(); });
+    $('#btnQuizHome').addEventListener('click', function () { renderQuizHome(); });
+    if (isRecord) toast('새 최고 기록 ' + pct + '%! 🏆');
+  }
+
+  /* ───────────── journal ───────────── */
+  function dateKey(d) {
+    var f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+    return f.format(d); // YYYY-MM-DD
+  }
+  function todayKey() { return dateKey(new Date()); }
+  function prettyDate(key) {
+    var p = key.split('-');
+    var wd = ['일', '월', '화', '수', '목', '금', '토'];
+    var d = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)));
+    return parseInt(p[1], 10) + '월 ' + parseInt(p[2], 10) + '일 (' + wd[d.getUTCDay()] + ')';
+  }
+  function loadLog(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return null;
+      return {
+        secs: Array.isArray(o.secs) ? o.secs.filter(function (x) { return x >= 1 && x <= 6; }) : [],
+        bpm: typeof o.bpm === 'number' ? o.bpm : null,
+        memo: typeof o.memo === 'string' ? o.memo : '',
+        at: typeof o.at === 'string' ? o.at : ''
+      };
+    } catch (e) { return null; }
+  }
+
+  var jKey = todayKey();
+  var jState = { secs: [], bpm: 66, memo: '' };
+  var jLoaded = false;
+
+  function renderJournal() {
+    jKey = todayKey();
+    var rec = loadLog('gfp_log_' + jKey);
+    jState = {
+      secs: rec ? rec.secs.slice() : [],
+      bpm: rec && rec.bpm ? rec.bpm : (parseInt(store.get('gfp_bpm', '66'), 10) || 66),
+      memo: rec ? rec.memo : ''
+    };
+    jLoaded = true;
+    var parts = jKey.split('-');
+    $('#todayDate').firstChild.textContent = prettyDate(jKey);
+    $('#todayDay').textContent = parts[0] + '년';
+    syncJournalUi();
+    $('#jSaved').textContent = rec ? '저장된 일지가 있어요' : '';
+    renderHistory();
+  }
+  function syncJournalUi() {
+    $$('#jSecChips .jsec').forEach(function (b) {
+      b.classList.toggle('on', jState.secs.indexOf(parseInt(b.getAttribute('data-sec'), 10)) >= 0);
+    });
+    $('#jBpm').value = String(jState.bpm);
+    $('#jBpmVal').textContent = '♩' + jState.bpm;
+    $('#jMemo').value = jState.memo;
+  }
+  function saveJournal(manual) {
+    if (!jLoaded) return;
+    var rec = { secs: jState.secs.slice().sort(), bpm: jState.bpm, memo: jState.memo.trim(), at: new Date().toISOString() };
+    if (!rec.secs.length && !rec.memo && !manual) return;
+    store.set('gfp_log_' + jKey, JSON.stringify(rec));
+    var t = new Date();
+    var hh = String(t.getHours()).padStart(2, '0'), mm = String(t.getMinutes()).padStart(2, '0');
+    var el = $('#jSaved');
+    if (el) el.textContent = '✓ ' + hh + ':' + mm + ' 저장됨';
+    renderHistory();
+    if (manual) toast('오늘의 연습 일지에 저장했어요 🐠');
+  }
+  $$('#jSecChips .jsec').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = parseInt(b.getAttribute('data-sec'), 10);
+      var i = jState.secs.indexOf(n);
+      if (i >= 0) jState.secs.splice(i, 1); else jState.secs.push(n);
+      b.classList.toggle('on', i < 0);
+      saveJournal(false);
+    });
+  });
+  $('#jBpm').addEventListener('input', function (e) {
+    jState.bpm = parseInt(e.target.value, 10);
+    $('#jBpmVal').textContent = '♩' + jState.bpm;
+    saveJournal(false);
+  });
+  $('#jMemo').addEventListener('input', function (e) { jState.memo = e.target.value; saveJournal(false); });
+  $('#btnJSave').addEventListener('click', function () { saveJournal(true); });
+
+  function renderHistory() {
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('gfp_log_') === 0) keys.push(k);
+      }
+    } catch (e) {}
+    keys.sort().reverse();
+    var todayK = todayKey();
+    var totalDays = 0, secCount = 0;
+    var inWeek = 0;
+    // week start: last 7 days including today (by date string diff)
+    var nowD = new Date();
+    var weekStartK = dateKey(new Date(nowD.getTime() - 6 * 86400000));
+    keys.forEach(function (k) {
+      var r = loadLog(k);
+      if (!r) return;
+      if (r.secs.length || r.memo) totalDays++;
+      secCount += r.secs.length;
+      var dk = k.slice(8);
+      if (dk >= weekStartK && dk <= todayK) inWeek++;
+    });
+    $('#stDays').textContent = String(totalDays);
+    $('#stWeek').textContent = String(inWeek);
+    $('#stSecs').textContent = String(secCount);
+
+    var host = $('#jHist');
+    var shown = keys.filter(function (k) { var r = loadLog(k); return r && (r.secs.length || r.memo); }).slice(0, 14);
+    if (!shown.length) {
+      host.innerHTML = '<li class="jempty">아직 연습 일지가 없어요.<br>오늘 연습한 구간을 누르고 첫 기록을 남겨 봐요!</li>';
+      return;
+    }
+    var h = '';
+    shown.forEach(function (k) {
+      var r = loadLog(k);
+      var dk = k.slice(8);
+      var secsTxt = r.secs.length ? '구간 ' + r.secs.join('·') + ' 연습' : '구간 선택 없음';
+      h += '<li>';
+      h += '<div class="jd">' + prettyDate(dk) + (dk === todayK ? ' <span class="dyn-pill mp" style="padding:1px 7px;">오늘</span>' : '') + '<small>' + (r.bpm ? '♩' + r.bpm : '') + '</small></div>';
+      h += '<div class="jn">' + secsTxt + '</div>';
+      if (r.memo) h += '<div class="jm">“' + escapeHtml(r.memo) + '”</div>';
+      h += '</li>';
+    });
+    host.innerHTML = h;
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ───────────── init ───────────── */
+  buildSections();
+  renderQuizHome();
+  renderJournal();
+
+  var startTab = sstore.get('gfp_tab', 'lesson');
+  selectTab(TABS.indexOf(startTab) >= 0 ? startTab : 'lesson');
+
+})();
+</script>
+</body>
+</html>
