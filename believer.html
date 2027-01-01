@@ -304,7 +304,8 @@
   .card-title {
     display: flex;
     align-items: center;
-    gap: 9px;
+    flex-wrap: wrap;
+    gap: 4px 9px;
     margin: 0 0 12px;
     font-family: var(--font-title);
     font-weight: 400;
@@ -319,7 +320,7 @@
     font-weight: 700;
     color: var(--ink-3);
     margin-left: auto;
-    white-space: nowrap;
+    text-align: right;
   }
   .lead { margin: 0 0 12px; font-size: 14.5px; color: var(--ink-2); }
 
@@ -1359,7 +1360,7 @@
       <div class="card">
         <h2 class="card-title">
           <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 20c3-8 7-12 11-12 3 0 5 3 6 6 1 3 2 5 3 6" fill="none" stroke="#D9482A" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="8" r="2.4" fill="#2E8B84"/></svg>
-          에너지 곡선 <small>104마디가 어떻게 타오르는지 먼저 귀로 그려 봐요</small>
+          에너지 곡선 <small>104마디 흐름을 먼저 귀로 그려요</small>
         </h2>
         <div class="curve-box">
           <svg class="dyn" id="dynSvg" viewBox="0 0 360 224" role="img" aria-label="1마디 조용한 오른손 연타에서 시작해 벌스, 프리코러스, 29마디 코러스1에서 크게 오르고, 45마디 벌스2에서 잠시 내려갔다가, 72마디 양손 셋잇단 빌드업에서 가장 높이 솟고, 77마디 브릿지에서 조용히 리셋된 뒤 87마디 Ab7을 지나 89마디 파이널 코러스에서 다시 최고조로 올라 104마디까지 이어지는 곡선"></svg>
@@ -1800,8 +1801,8 @@
 
     // callouts
     s += '<text x="' + x(72).toFixed(1) + '" y="' + (y(5.0) - 9).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#C83E5B">m.72 빌드업!</text>';
-    s += '<text x="' + x(87).toFixed(1) + '" y="' + (y(3.4) - 8).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3C86A8">m.87 Ab7</text>';
-    s += '<text x="' + x(104).toFixed(1) + '" y="' + (y(4.2) + 16).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="#D99A1B">m.104 힘 있게!</text>';
+    s += '<text x="' + (x(87) + 4).toFixed(1) + '" y="' + (y(3.4) - 9).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3C86A8">m.87 Ab7</text>';
+    s += '<text x="' + x(104).toFixed(1) + '" y="' + (H - 20) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="#D99A1B">힘 있게!</text>';
     svg.innerHTML = s;
   })();
 
