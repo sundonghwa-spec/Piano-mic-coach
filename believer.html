@@ -2889,7 +2889,7 @@
   $('#jMemo').addEventListener('input', function (e) { jState.memo = e.target.value; saveJournal(false); });
   $('#btnJSave').addEventListener('click', function () { saveJournal(true); });
 
-  // two-step delete (no confirm() dialog in mini-app)
+  // two-step delete: build the confirmation into the page itself
   var clearArmed = false, clearTimer = null;
   function disarmClear() {
     clearArmed = false;
