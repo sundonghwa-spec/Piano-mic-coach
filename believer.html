@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF4EC">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Believer 레슨">
+<title>🔥 Believer 피아노 레슨</title>
+<style>
+  :root {
+    --paper: #FBF4EC;
+    --paper-2: #F7E9DC;
+    --card: #FFFDF9;
+    --card-2: #FAF1E6;
+    --ink: #2B1B14;
+    --ink-2: #5E463A;
+    --ink-3: #8A7266;
+    --line: #EBD6C4;
+    --line-2: #F3E5D7;
+    --flame: #D9482A;
+    --flame-deep: #A8331A;
+    --flame-soft: #FBE3D6;
+    --ember: #C98A1B;
+    --ember-deep: #8A5E12;
+    --ember-soft: #FBF0D3;
+    --coal: #5B4A6B;
+    --coal-soft: #EEE8F4;
+    --teal: #2E8B84;
+    --teal-deep: #1E6B64;
+    --teal-soft: #DDF1EE;
+    --good: #23795F;
+    --good-soft: #DCF2E8;
+    --bad: #B6493D;
+    --bad-soft: #FBE5E1;
+    --shadow: 0 6px 22px rgba(120, 50, 20, 0.10);
+    --shadow-sm: 0 2px 8px rgba(120, 50, 20, 0.07);
+    --radius: 20px;
+    --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --font-title: "Jua", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif;
+    --font-hand: "Gaegu", "Nanum Pen", "Apple SD Gothic Neo", cursive;
+    --font-mono: "JetBrains Mono", "Pretendard", ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #181210;
+      --paper-2: #1F1613;
+      --card: #241A16;
+      --card-2: #2C201B;
+      --ink: #F6EFEA;
+      --ink-2: #CDB8AC;
+      --ink-3: #9E887C;
+      --line: #483229;
+      --line-2: #3A2820;
+      --flame: #F0704B;
+      --flame-deep: #FF9A78;
+      --flame-soft: #3A2118;
+      --ember: #E9B24C;
+      --ember-deep: #E9B24C;
+      --ember-soft: #3A2E16;
+      --coal: #B9A3D4;
+      --coal-soft: #2C2438;
+      --teal: #63C2BA;
+      --teal-deep: #7AD2C6;
+      --teal-soft: #1B3735;
+      --good: #6FD0B0;
+      --good-soft: #1A3A32;
+      --bad: #F08A7E;
+      --bad-soft: #3D211E;
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(420px 300px at 88% -40px, rgba(217, 72, 42, 0.18), transparent 70%),
+      radial-gradient(480px 340px at -60px 220px, rgba(201, 138, 27, 0.14), transparent 70%),
+      radial-gradient(400px 300px at 110% 70%, rgba(91, 74, 107, 0.10), transparent 70%),
+      var(--paper);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  button { font-family: inherit; color: inherit; }
+  input, textarea { font-family: inherit; }
+  a { color: inherit; }
+
+  .app {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 14px 14px calc(44px + env(safe-area-inset-bottom));
+  }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 26px;
+    padding: 18px 18px 16px;
+    background: linear-gradient(140deg, var(--flame-soft) 0%, var(--card) 58%, var(--ember-soft) 100%);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    right: -46px; top: -56px;
+    width: 230px; height: 230px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, rgba(217, 72, 42, 0.26), rgba(217, 72, 42, 0) 70%);
+    pointer-events: none;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.12s ease, border-color 0.15s ease;
+  }
+  .back-link:active { transform: scale(0.97); }
+  .back-link:hover { border-color: var(--flame); color: var(--flame-deep); }
+  .fact-badge {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--flame-deep);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+    white-space: nowrap;
+  }
+  .hero-title-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
+    margin: 0;
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: clamp(30px, 8vw, 46px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .hero h1 .kr {
+    display: block;
+    font-size: 0.42em;
+    letter-spacing: 0.01em;
+    color: var(--flame-deep);
+    margin-top: 6px;
+  }
+  .hero-flame {
+    width: 62px;
+    height: 90px;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 6px 12px rgba(217, 72, 42, 0.28));
+    animation: flick 2.8s ease-in-out infinite;
+    transform-origin: 50% 90%;
+  }
+  @keyframes flick {
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    50% { transform: rotate(2.5deg) scale(1.04, 0.98); }
+  }
+  .hero-sub {
+    margin: 10px 0 0;
+    font-size: 14.5px;
+    color: var(--ink-2);
+    position: relative;
+    z-index: 1;
+    max-width: 62ch;
+  }
+  .hero-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .chip b { color: var(--flame-deep); }
+  .chip.flame { background: var(--flame-soft); border-color: transparent; color: var(--flame-deep); }
+  .chip.ember { background: var(--ember-soft); border-color: transparent; color: var(--ember-deep); }
+  .chip.coal { background: var(--coal-soft); border-color: transparent; color: var(--coal); }
+  .chip.teal { background: var(--teal-soft); border-color: transparent; color: var(--teal-deep); }
+
+  /* ── Tabs ── */
+  .tabs-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    margin: 12px -14px 0;
+    padding: 8px 14px;
+    background: var(--paper);
+    background: color-mix(in srgb, var(--paper) 86%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+    min-width: 0;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .tab-btn .tnum {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--line-2);
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--flame-deep);
+    box-shadow: var(--shadow-sm);
+  }
+  .tab-btn[aria-selected="true"] .tnum { background: var(--flame); color: #fff; }
+  .tab-btn:active { transform: scale(0.97); }
+
+  main { margin-top: 12px; }
+  .panel { animation: fadeUp 0.22s ease; }
+  .panel[hidden] { display: none; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 14px;
+    min-width: 0;
+  }
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 12px;
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: 21px;
+    letter-spacing: 0;
+    color: var(--ink);
+  }
+  .card-title .ct-ico { flex: 0 0 auto; width: 26px; height: 26px; }
+  .card-title small {
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-3);
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .lead { margin: 0 0 12px; font-size: 14.5px; color: var(--ink-2); }
+
+  /* Overview facts */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 640px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .fact {
+    background: var(--card-2);
+    border: 1px solid var(--line-2);
+    border-radius: 14px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .fact .k { font-size: 12px; font-weight: 700; color: var(--ink-3); }
+  .fact .v { font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 2px; line-height: 1.35; }
+  .fact .v small { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+
+  /* Chord pills */
+  .chords-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .chord-pill {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .chord-pill.primary { border-color: var(--flame); color: var(--flame-deep); background: var(--flame-soft); }
+  .chord-pill.special { border-color: var(--ember); color: var(--ember-deep); background: var(--ember-soft); }
+  .chord-arrow { color: var(--ink-3); font-weight: 800; font-size: 12px; }
+  .chord-note { font-size: 12.5px; color: var(--ink-3); margin: 7px 0 0; }
+
+  /* Dynamic curve */
+  .curve-box { margin: 4px -4px 2px; }
+  svg.dyn { width: 100%; height: auto; display: block; overflow: visible; }
+  .dyn-legend {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .dyn-legend li {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: var(--card-2);
+  }
+  .dyn-legend .m { font-weight: 800; color: var(--ink); white-space: nowrap; min-width: 82px; font-size: 12.5px; }
+  .dyn-legend .d { font-weight: 800; white-space: nowrap; }
+  .dyn-legend .t { color: var(--ink-2); }
+
+  /* Tempo staircase */
+  .stairs {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    margin-top: 4px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .stairs::-webkit-scrollbar { display: none; }
+  .stair {
+    flex: 1 0 88px;
+    min-height: 78px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    padding: 8px 8px 9px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .stair:active { transform: scale(0.96); }
+  .stair .sb { font-family: var(--font-title); font-size: 22px; line-height: 1.1; color: var(--flame-deep); }
+  .stair .sl { font-size: 11.5px; font-weight: 700; color: var(--ink-3); text-align: center; line-height: 1.25; }
+  .stair.on { background: var(--flame-soft); border-color: var(--flame); }
+  .stair.on .sb { color: var(--flame-deep); }
+  .stair.final .sb { color: var(--ember-deep); }
+  .stair.final.on { background: var(--ember-soft); border-color: var(--ember); }
+
+  /* Header row of cards with progress */
+  .card-head-flex {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .card-head-flex .card-title { margin: 0; }
+
+  /* Check lists */
+  .check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  label.check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    min-height: 44px;
+    padding: 8px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.12s ease;
+  }
+  label.check-row:hover { background: var(--card-2); }
+  label.check-row input {
+    position: absolute;
+    opacity: 0;
+    width: 1px; height: 1px;
+    pointer-events: none;
+  }
+  .cbox {
+    flex: 0 0 auto;
+    width: 24px; height: 24px;
+    margin-top: 1px;
+    border-radius: 8px;
+    border: 2px solid var(--line);
+    background: var(--card);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  }
+  .cbox svg { width: 14px; height: 14px; opacity: 0; transform: scale(0.5); transition: opacity 0.15s ease, transform 0.18s cubic-bezier(.3,1.6,.5,1); }
+  label.check-row input:focus-visible + .cbox { outline: 2px solid var(--flame); outline-offset: 2px; }
+  label.check-row input:checked + .cbox {
+    background: var(--flame);
+    border-color: var(--flame);
+  }
+  label.check-row input:checked + .cbox svg { opacity: 1; transform: scale(1); }
+  label.check-row input:checked ~ .ctext { color: var(--ink-3); text-decoration: line-through; text-decoration-color: var(--line); }
+  .ctext { font-size: 14.5px; color: var(--ink); line-height: 1.45; padding-top: 1px; }
+  .ctext b { color: var(--ink); }
+
+  .progress-line { display: flex; align-items: center; gap: 9px; min-width: 160px; flex: 1; justify-content: flex-end; }
+  .pbar {
+    flex: 1 1 80px;
+    max-width: 150px;
+    height: 8px;
+    border-radius: 99px;
+    background: var(--line-2);
+    overflow: hidden;
+  }
+  .pbar > i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--flame), var(--ember));
+    transition: width 0.35s ease;
+  }
+  .pbar-txt { font-size: 12.5px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+
+  /* Two week grid */
+  .week-grid { display: grid; gap: 12px; }
+  @media (min-width: 760px) { .week-grid { grid-template-columns: 1fr 1fr; } }
+  .week {
+    background: var(--card-2);
+    border: 1px solid var(--line-2);
+    border-radius: 16px;
+    padding: 12px 10px 8px;
+    min-width: 0;
+  }
+  .week h3 {
+    margin: 0 6px 4px;
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: 17px;
+    color: var(--flame-deep);
+  }
+  .week h3 span { font-family: var(--font-body); font-size: 12px; font-weight: 700; color: var(--ink-3); margin-left: 6px; }
+  .week .check-row { padding: 6px 6px; }
+
+  /* ── Sections ── */
+  .sec-list { display: grid; gap: 12px; }
+  .sec-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .sec-card.done { border-color: var(--sec, var(--flame)); border-color: color-mix(in srgb, var(--sec, var(--flame)) 55%, var(--line)); }
+  .sec-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 14px;
+    min-height: 64px;
+    background: transparent;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sec-num {
+    flex: 0 0 auto;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-title);
+    font-size: 19px;
+    color: #fff;
+    background: var(--sec, var(--flame));
+    box-shadow: 0 3px 8px color-mix(in srgb, var(--sec, var(--flame)) 40%, transparent);
+  }
+  .sec-head-main { flex: 1 1 auto; min-width: 0; }
+  .sec-title { font-family: var(--font-title); font-size: 18.5px; line-height: 1.2; color: var(--ink); }
+  .sec-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 3px; }
+  .sec-range { font-size: 12.5px; font-weight: 800; color: var(--ink-2); }
+  .dyn-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    background: var(--card-2);
+    border: 1px solid var(--line-2);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .dyn-pill.p { background: var(--teal-soft); border-color: transparent; color: var(--teal-deep); }
+  .dyn-pill.mp { background: var(--coal-soft); border-color: transparent; color: var(--coal); }
+  .dyn-pill.mf { background: var(--ember-soft); border-color: transparent; color: var(--ember-deep); }
+  .dyn-pill.f { background: var(--flame); border-color: transparent; color: #fff; }
+  .dyn-pill.pat { background: var(--flame-soft); border-color: transparent; color: var(--flame-deep); }
+  .date-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--ember-soft);
+    color: var(--ember-deep);
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .sec-chev {
+    flex: 0 0 auto;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-2);
+    color: var(--ink-2);
+    transition: transform 0.22s ease, background 0.15s ease;
+  }
+  .sec-head[aria-expanded="true"] .sec-chev { transform: rotate(180deg); background: var(--flame-soft); color: var(--flame-deep); }
+
+  .sec-body { padding: 2px 14px 16px; border-top: 1px dashed var(--line); }
+  .sec-body[hidden] { display: none; }
+  .sec-scene {
+    margin: 12px 0 10px;
+    font-size: 14px;
+    color: var(--ink-2);
+    background: var(--card-2);
+    border-radius: 12px;
+    padding: 9px 12px;
+  }
+  .sec-scene b { color: var(--flame-deep); }
+  .sec-grid { display: grid; gap: 12px; }
+  @media (min-width: 720px) { .sec-grid { grid-template-columns: 1.25fr 1fr; align-items: start; } }
+  .sub-h {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--ink-3);
+    margin: 12px 0 6px;
+  }
+  .sub-h:first-child { margin-top: 0; }
+  .score-notes { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .score-notes li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .score-notes li::before {
+    content: "";
+    position: absolute;
+    left: 2px; top: 9px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--sec, var(--flame));
+  }
+
+  .fin-group { display: grid; gap: 7px; }
+  .fin-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .hand-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 7px;
+    min-width: 48px;
+    text-align: center;
+  }
+  .hand-tag.rh { background: var(--flame-soft); color: var(--flame-deep); }
+  .hand-tag.lh { background: var(--teal-soft); color: var(--teal-deep); }
+  .fin-seq { display: inline-flex; align-items: center; gap: 3px; }
+  .fin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1.5px solid var(--sec, var(--flame));
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .fin-arrow { color: var(--ink-3); font-size: 12px; margin: 0 2px; }
+  .fin-note { font-size: 12.5px; color: var(--ink-3); }
+
+  .p158-row { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+  .p158-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink);
+    background: var(--card);
+    border: 1.5px solid var(--flame);
+    border-radius: 999px;
+    padding: 3px 10px 3px 4px;
+  }
+  .p158-step b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--flame);
+    color: #fff;
+    font-size: 12px;
+  }
+
+  .tip-box {
+    background: var(--card-2);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  .tip-box b { color: var(--ink); }
+
+  .teacher {
+    margin-top: 12px;
+    background: var(--ember-soft);
+    border-radius: 14px;
+    padding: 10px 13px 11px;
+    border: 1.5px dashed var(--ember);
+    border-color: color-mix(in srgb, var(--ember) 45%, transparent);
+  }
+  .teacher .t-label {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--ember-deep);
+    margin-bottom: 3px;
+    letter-spacing: 0.02em;
+  }
+  .teacher .t-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-family: var(--font-hand);
+    font-size: 21px;
+    line-height: 1.35;
+    color: color-mix(in srgb, var(--ember-deep) 82%, var(--ink));
+    font-weight: 700;
+  }
+  .teacher .t-notes span { white-space: normal; }
+
+  .sec-tips { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .sec-tips li { display: flex; gap: 8px; font-size: 14px; color: var(--ink-2); line-height: 1.48; }
+  .sec-tips .n {
+    flex: 0 0 auto;
+    width: 20px; height: 20px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: var(--sec, var(--flame));
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sec-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line-2);
+  }
+  .sec-actions .check-row { flex: 1 1 170px; padding: 4px 4px; margin-left: -4px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.flame { background: var(--flame); border-color: var(--flame); color: #fff; }
+  .btn.teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .btn.soft { background: var(--card-2); }
+  .btn.big { min-height: 52px; font-size: 16px; padding: 0 22px; border-radius: 16px; }
+  .btn.block { width: 100%; }
+  .btn:focus-visible, .tab-btn:focus-visible, .stair:focus-visible, .sec-head:focus-visible, .opt:focus-visible, .preset:focus-visible, .tchip:focus-visible, .seg-btn:focus-visible, .mode-btn:focus-visible, .jdel:focus-visible, .jclear:focus-visible {
+    outline: 2px solid var(--flame); outline-offset: 2px;
+  }
+
+  /* ── Metronome ── */
+  .metro-grid { display: grid; gap: 14px; margin-bottom: 14px; }
+  @media (min-width: 780px) { .metro-grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; } }
+  .metro-grid .card, .rhythm-grid .card { margin-bottom: 0; }
+  .bpm-display { text-align: center; padding: 6px 0 2px; }
+  .bpm-num {
+    font-family: var(--font-title);
+    font-size: 72px;
+    line-height: 1;
+    color: var(--flame-deep);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .bpm-num small { font-family: var(--font-body); font-size: 15px; font-weight: 800; color: var(--ink-3); margin-left: 4px; letter-spacing: 0; }
+  .bpm-tag { font-size: 13.5px; font-weight: 800; color: var(--flame); margin-top: 4px; min-height: 20px; }
+  .bpm-sub { font-size: 12.5px; color: var(--ink-3); margin-top: 1px; min-height: 18px; }
+
+  input[type="range"].slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    margin: 4px 0 0;
+    accent-color: var(--flame);
+    cursor: pointer;
+  }
+  input[type="range"].slider::-webkit-slider-runnable-track {
+    height: 10px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--flame-soft), var(--line));
+  }
+  input[type="range"].slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 30px; height: 30px;
+    margin-top: -10px;
+    border-radius: 50%;
+    background: var(--flame);
+    border: 4px solid var(--card);
+    box-shadow: 0 2px 8px rgba(217, 72, 42, 0.4);
+  }
+  input[type="range"].slider::-moz-range-track { height: 10px; border-radius: 99px; background: var(--line); }
+  input[type="range"].slider::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--flame); border: 4px solid var(--card); }
+  .range-labels { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--ink-3); margin: -6px 2px 8px; }
+
+  .presets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+  .preset {
+    min-height: 56px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    padding: 6px 2px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .preset:active { transform: scale(0.96); }
+  .preset b { font-size: 17px; color: var(--ink); line-height: 1.1; }
+  .preset span { font-size: 10.5px; font-weight: 700; color: var(--ink-3); white-space: nowrap; }
+  .preset.on { background: var(--flame-soft); border-color: var(--flame); }
+  .preset.on b { color: var(--flame-deep); }
+
+  /* Straight / Swing toggle */
+  .seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 4px;
+    border-radius: 16px;
+    background: var(--card-2);
+    border: 1px solid var(--line-2);
+    margin-top: 12px;
+  }
+  .seg-btn {
+    min-height: 54px;
+    border-radius: 12px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink-2);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  }
+  .seg-btn small { font-size: 11px; font-weight: 700; color: var(--ink-3); }
+  .seg-btn.on { background: var(--card); border-color: var(--line); color: var(--flame-deep); box-shadow: var(--shadow-sm); }
+  .seg-btn.on small { color: var(--flame); }
+  .seg-btn:active { transform: scale(0.97); }
+
+  .swing-demo { margin: 10px 0 2px; }
+  .swing-beat {
+    display: flex;
+    height: 38px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid var(--line);
+    background: var(--card);
+  }
+  .swing-beat span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink-2);
+    transition: flex-grow 0.28s ease, background 0.08s ease, color 0.08s ease;
+  }
+  .swing-beat .sb-long { flex: 1 1 0; background: var(--card-2); }
+  .swing-beat .sb-short { flex: 1 1 0; border-left: 2px solid var(--card); background: var(--flame-soft); }
+  .swing-beat span.on { background: var(--flame); color: #fff; }
+  .swing-cap { font-size: 12px; font-weight: 700; color: var(--ink-3); margin-top: 5px; text-align: center; }
+
+  .beat-area {
+    margin: 14px 0 4px;
+    padding: 14px 10px 12px;
+    border-radius: 18px;
+    background: var(--card-2);
+    border: 1px solid var(--line-2);
+  }
+  .beat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .beat-dot {
+    height: 54px;
+    border-radius: 14px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-title);
+    font-size: 22px;
+    color: var(--ink-3);
+    transition: transform 0.08s ease, background 0.08s ease, color 0.08s ease, border-color 0.08s ease;
+  }
+  .beat-dot.accent { border-color: var(--flame); }
+  .beat-dot.accent::after {
+    content: "강";
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 800;
+    margin-left: 3px;
+    color: var(--flame);
+    align-self: flex-start;
+    margin-top: 8px;
+  }
+  .beat-dot.on {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+    transform: translateY(-3px) scale(1.04);
+  }
+  .beat-dot.accent.on { background: var(--flame); border-color: var(--flame); }
+  .beat-dot.accent.on::after { color: #fff; }
+  .sub-row {
+    display: grid;
+    gap: 3px;
+    margin-top: 10px;
+  }
+  .sub-cell {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-3);
+    border-radius: 8px;
+    padding: 5px 0 4px;
+    background: var(--card);
+    border: 1px solid var(--line-2);
+    transition: background 0.06s ease, color 0.06s ease, transform 0.06s ease;
+  }
+  .sub-cell.down { color: var(--ink); font-weight: 800; }
+  .sub-cell.ghost { opacity: 0.35; border-style: dashed; font-size: 10px; }
+  .sub-cell.on { background: var(--flame); border-color: var(--flame); color: #fff; transform: scale(1.12); }
+
+  .metro-controls { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .metro-controls .btn { flex: 1 1 120px; }
+  .switch-row { display: grid; gap: 2px; margin-top: 10px; }
+  .switch-row .check-row { padding: 8px 6px; background: var(--card-2); border-radius: 12px; margin-top: 6px; }
+  .audio-warn {
+    display: none;
+    font-size: 13px;
+    color: var(--bad);
+    background: var(--bad-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+  .audio-warn.show { display: block; }
+
+  /* 3-2-1 trainer & 158 pattern */
+  .rhythm-grid { display: grid; gap: 14px; }
+  @media (min-width: 780px) { .rhythm-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .fing-row { display: flex; justify-content: center; gap: 14px; margin: 14px 0 6px; }
+  .fing-big {
+    width: 76px; height: 76px;
+    border-radius: 50%;
+    border: 2.5px solid var(--line);
+    background: var(--card-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-title);
+    font-size: 32px;
+    color: var(--ink-2);
+    transition: transform 0.08s ease, background 0.08s ease, border-color 0.08s ease, color 0.08s ease;
+  }
+  .fing-big span { font-family: var(--font-body); font-size: 11px; font-weight: 800; color: var(--ink-3); margin-top: -4px; }
+  .fing-big.on { background: var(--flame); border-color: var(--flame); color: #fff; transform: translateY(-4px) scale(1.06); }
+  .fing-big.on span { color: #fff; }
+
+  .p158-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 8px; }
+  .p158-tile {
+    border-radius: 16px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    padding: 10px 6px 9px;
+    text-align: center;
+    transition: transform 0.1s ease, background 0.08s ease, border-color 0.08s ease;
+  }
+  .p158-tile b {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--flame);
+    color: var(--flame-deep);
+    font-family: var(--font-title);
+    font-size: 19px;
+    line-height: 1;
+  }
+  .p158-tile .n { display: block; font-size: 14px; font-weight: 800; color: var(--ink); margin-top: 5px; }
+  .p158-tile .s { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+  .p158-tile.on { background: var(--ember-soft); border-color: var(--ember); transform: translateY(-3px); }
+  .p158-tile.on b { background: var(--ember); border-color: var(--ember); color: #fff; }
+
+  /* Timer */
+  .timer-wrap { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+  .ring-box { position: relative; width: 168px; height: 168px; }
+  .ring-box svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: var(--line-2); stroke-width: 9; }
+  .ring-fg { fill: none; stroke: var(--flame); stroke-width: 9; stroke-linecap: round; transition: stroke-dashoffset 0.3s linear; }
+  .ring-txt {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .ring-time { font-family: var(--font-title); font-size: 38px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .ring-lbl { font-size: 12px; font-weight: 700; color: var(--ink-3); margin-top: 4px; }
+  .tchips { display: flex; gap: 6px; margin: 12px 0 10px; }
+  .tchip {
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    font-size: 14px; font-weight: 800;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .tchip.on { background: var(--flame-soft); border-color: var(--flame); color: var(--flame-deep); }
+  .tctrl { display: flex; gap: 8px; width: 100%; }
+  .tctrl .btn { flex: 1; }
+  .timer-msg { min-height: 22px; margin-top: 10px; font-size: 13.5px; font-weight: 700; color: var(--flame); text-align: center; }
+
+  /* ── Quiz ── */
+  .quiz-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .quiz-count { font-size: 13px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+  .quiz-score { font-size: 13px; font-weight: 800; color: var(--flame); white-space: nowrap; margin-left: auto; }
+  .pbar.wide { max-width: none; flex: 1; height: 8px; }
+  .q-tag {
+    display: inline-block;
+    font-size: 11.5px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--flame-soft); color: var(--flame-deep);
+    margin-bottom: 8px;
+  }
+  .q-text { font-size: 18px; font-weight: 800; line-height: 1.45; margin: 0 0 14px; color: var(--ink); letter-spacing: -0.01em; }
+  .opts { display: grid; gap: 8px; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 52px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    text-align: left;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .opt:active { transform: scale(0.985); }
+  .opt .ol {
+    flex: 0 0 auto;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; color: var(--ink-2);
+  }
+  .opt.correct { background: var(--good-soft); border-color: var(--good); }
+  .opt.correct .ol { background: var(--good); border-color: var(--good); color: #fff; }
+  .opt.wrong { background: var(--bad-soft); border-color: var(--bad); }
+  .opt.wrong .ol { background: var(--bad); border-color: var(--bad); color: #fff; }
+  .opt[disabled] { cursor: default; opacity: 0.96; }
+  .opt.dim { opacity: 0.55; }
+  .explain {
+    margin-top: 12px;
+    padding: 12px 13px;
+    border-radius: 14px;
+    background: var(--card-2);
+    border: 1px solid var(--line-2);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .explain[hidden] { display: none; }
+  .explain .ex-h { font-weight: 800; font-size: 13px; margin-bottom: 3px; }
+  .explain.ok .ex-h { color: var(--good); }
+  .explain.no .ex-h { color: var(--bad); }
+  .explain .ex-next { margin-top: 10px; display: flex; justify-content: flex-end; }
+
+  .quiz-home { text-align: center; padding: 8px 2px 4px; }
+  .quiz-home .fish-big { width: 54px; height: 68px; margin: 0 auto 6px; display: block; }
+  .quiz-home p { font-size: 14.5px; color: var(--ink-2); margin: 0 auto 12px; max-width: 46ch; }
+  .mode-row { display: inline-flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--card-2); border: 1px solid var(--line-2); margin-bottom: 12px; }
+  .mode-btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 11px;
+    border: 0;
+    background: transparent;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .mode-btn.on { background: var(--card); color: var(--flame-deep); box-shadow: var(--shadow-sm); }
+  .best-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+    background: var(--ember-soft);
+    border-radius: 999px;
+    padding: 7px 14px;
+    margin-bottom: 14px;
+  }
+  .best-box b { color: var(--ember-deep); }
+  .result-score { font-family: var(--font-title); font-size: 58px; line-height: 1; color: var(--flame); }
+  .result-sub { font-size: 14.5px; font-weight: 700; color: var(--ink-2); margin: 6px 0 2px; }
+  .result-msg { font-size: 15px; color: var(--ink); margin: 8px 0 14px; }
+  .new-record {
+    display: inline-block;
+    font-size: 12.5px; font-weight: 800;
+    background: var(--flame); color: #fff;
+    border-radius: 999px; padding: 3px 10px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .review { text-align: left; margin: 6px 0 16px; display: grid; gap: 8px; }
+  .review-item { background: var(--card-2); border-radius: 13px; padding: 10px 12px; font-size: 13.5px; line-height: 1.5; }
+  .review-item .rq { font-weight: 800; color: var(--ink); }
+  .review-item .ra { color: var(--good); font-weight: 800; }
+  .review-item .re { color: var(--ink-2); margin-top: 2px; }
+  .result-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── Journal ── */
+  .journal-grid { display: grid; gap: 14px; }
+  @media (min-width: 780px) { .journal-grid { grid-template-columns: 1.1fr 0.9fr; align-items: start; } }
+  .today-date { font-family: var(--font-title); font-size: 24px; color: var(--flame-deep); }
+  .today-date small { font-family: var(--font-body); font-size: 12.5px; font-weight: 700; color: var(--ink-3); margin-left: 6px; }
+  .jsec-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 4px; }
+  @media (min-width: 600px) { .jsec-chips { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .jsec {
+    min-height: 46px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+    cursor: pointer;
+    padding: 4px;
+    line-height: 1.25;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .jsec:active { transform: scale(0.96); }
+  .jsec b { display: block; font-size: 13.5px; color: var(--ink); }
+  .jsec.on { background: var(--flame-soft); border-color: var(--flame); }
+  .jsec.on b { color: var(--flame-deep); }
+  .jsec.on::after { content: " ✓"; color: var(--flame); font-weight: 800; }
+  .jsec.on b::after { content: none; }
+  .jbpm-row { display: flex; align-items: center; gap: 10px; }
+  .jbpm-val { font-family: var(--font-title); font-size: 26px; color: var(--flame); min-width: 62px; text-align: center; }
+  .jmemo {
+    width: 100%;
+    min-height: 84px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
+    background: var(--card-2);
+    color: var(--ink);
+    font-size: 15px;
+    padding: 10px 12px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+  .jmemo:focus { outline: 2px solid var(--flame); outline-offset: 1px; border-color: var(--flame); }
+  .jsave-row { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .jsaved { font-size: 12.5px; font-weight: 700; color: var(--good); min-height: 18px; }
+  .jclear {
+    margin-left: auto;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink-3);
+    background: transparent;
+    border: 0;
+    text-decoration: underline;
+    cursor: pointer;
+    min-height: 44px;
+    padding: 0 6px;
+  }
+  .jclear.armed { color: var(--bad); }
+  .jstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .jstat { background: var(--card-2); border-radius: 13px; padding: 9px 8px; text-align: center; }
+  .jstat b { display: block; font-family: var(--font-title); font-size: 24px; color: var(--flame-deep); line-height: 1.15; }
+  .jstat span { font-size: 11.5px; font-weight: 700; color: var(--ink-3); }
+  .jhist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .jhist li { background: var(--card-2); border: 1px solid var(--line-2); border-radius: 13px; padding: 9px 12px; font-size: 13.5px; }
+  .jhist .jd { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-weight: 800; color: var(--ink); margin-bottom: 3px; }
+  .jhist .jd small { font-weight: 700; color: var(--ink-3); font-size: 12px; }
+  .jdel {
+    margin-left: auto;
+    min-height: 40px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink-3);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .jdel.armed { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
+  .jhist .jm { color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
+  .jhist .jn { color: var(--ink-3); font-size: 12.5px; }
+  .jempty { font-size: 13.5px; color: var(--ink-3); text-align: center; padding: 14px 6px; }
+  .jprompts { font-size: 13px; color: var(--ink-2); margin: 0; padding-left: 18px; }
+  .jprompts li { margin: 3px 0; }
+
+  /* Misc */
+  .foot {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-3);
+    line-height: 1.6;
+  }
+  .foot .back-link { margin-bottom: 8px; }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 18px);
+    max-width: calc(100vw - 32px);
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.24s ease;
+    z-index: 60;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hero">
+    <div class="hero-top">
+      <a class="back-link" href="https://sundonghwa-spec.github.io/Piano-mic-coach/">🎹 피아노 마이크 코치</a>
+      <span class="fact-badge">Imagine Dragons · QBIC (2018)</span>
+    </div>
+    <div class="hero-title-row">
+      <h1>Believer<span class="kr">🔥 104마디 불꽃 레슨 · 예준 맞춤</span></h1>
+      <svg class="hero-flame" viewBox="0 0 70 100" aria-hidden="true">
+        <defs>
+          <linearGradient id="flOuter" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#D9482A"/><stop offset="1" stop-color="#F2913C"/>
+          </linearGradient>
+          <linearGradient id="flInner" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stop-color="#F6B33E"/><stop offset="1" stop-color="#FBE08A"/>
+          </linearGradient>
+        </defs>
+        <path d="M39 4c3 14 17 21 19 40 2 15-7 28-21 33-14 5-27-6-27-22 0-9 6-15 8-22 4 4 5 8 5 12 4-10 8-20 16-41z" fill="url(#flOuter)"/>
+        <path d="M37 46c2 7 8 9 8 18 0 8-5 13-10 15-7 1-12-4-12-11 0-5 2-8 5-11 1 2 2 4 2 6 2-5 4-11 7-17z" fill="url(#flInner)"/>
+      </svg>
+    </div>
+    <p class="hero-sub">작은 <b>오른손 연타</b>로 불을 붙여 → 왼손 펄스와 <b>Verse</b> → 셋잇단 연타의 <b>Pre-Chorus</b> → <b>158패턴</b> 도약 반주가 달리는 <b>Chorus</b> → m.72 <b>양손 셋잇단 빌드업</b>에서 최고조 → m.87 <b>Ab7</b>이 솟는 Bridge → <b>Final Chorus</b>로 힘 있게! 104마디를 여덟 구간으로 나눠 연습해요.</p>
+    <div class="hero-chips">
+      <span class="chip flame"><b>♩ = 115</b> 목표 템포</span>
+      <span class="chip"><b>104</b> 마디 · 5쪽</span>
+      <span class="chip teal">B♭ 단조 · <b>♭ 5개</b></span>
+      <span class="chip coal">스윙 셋잇단 <b>♪♪ = ♩³♪</b></span>
+      <span class="chip ember">코드 <b>Bbm–Gb–F7/A–Bbm</b></span>
+    </div>
+  </header>
+
+  <div class="tabs-wrap">
+    <nav class="tabs" role="tablist" aria-label="레슨 메뉴">
+      <button class="tab-btn" role="tab" id="tabbtn-lesson" aria-controls="panel-lesson" aria-selected="true" data-tab="lesson"><span class="tnum">1</span>오늘의 레슨</button>
+      <button class="tab-btn" role="tab" id="tabbtn-sections" aria-controls="panel-sections" aria-selected="false" data-tab="sections" tabindex="-1"><span class="tnum">2</span>8구간 가이드</button>
+      <button class="tab-btn" role="tab" id="tabbtn-metro" aria-controls="panel-metro" aria-selected="false" data-tab="metro" tabindex="-1"><span class="tnum">3</span>스윙 메트로놈</button>
+      <button class="tab-btn" role="tab" id="tabbtn-quiz" aria-controls="panel-quiz" aria-selected="false" data-tab="quiz" tabindex="-1"><span class="tnum">4</span>초견·코드 퀴즈</button>
+      <button class="tab-btn" role="tab" id="tabbtn-journal" aria-controls="panel-journal" aria-selected="false" data-tab="journal" tabindex="-1"><span class="tnum">5</span>연습 일지</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- ══════════ TAB 1: 오늘의 레슨 ══════════ -->
+    <section class="panel" id="panel-lesson" role="tabpanel" aria-labelledby="tabbtn-lesson">
+      <div class="card">
+        <h2 class="card-title">
+          <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#2E8B84" stroke-width="2"/><path d="M8 14c2-3 4-3 6-1s4 2 5-1" fill="none" stroke="#D9482A" stroke-width="2.2" stroke-linecap="round"/></svg>
+          곡 한눈에 보기
+        </h2>
+        <div class="facts">
+          <div class="fact"><div class="k">곡 / 아티스트</div><div class="v">Believer<small>Imagine Dragons · Covered by QBIC</small></div></div>
+          <div class="fact"><div class="k">조성</div><div class="v">B♭ 단조<small>♭ 5개 — 시♭·미♭·라♭·레♭·솔♭</small></div></div>
+          <div class="fact"><div class="k">박자 · 마디</div><div class="v">4/4 · 104마디<small>5페이지 · 스윙 셋잇단</small></div></div>
+          <div class="fact"><div class="k">템포</div><div class="v">♩ = 115<small>목표 — 65부터 다섯 계단</small></div></div>
+        </div>
+        <div class="sub-h" style="margin-top:14px;">기본 코드 진행</div>
+        <div class="chords-line" aria-label="기본 코드 진행 Bbm Gb F7/A Bbm">
+          <span class="chord-pill primary">Bbm</span><span class="chord-arrow">→</span>
+          <span class="chord-pill">Gb</span><span class="chord-arrow">→</span>
+          <span class="chord-pill">F7/A</span><span class="chord-arrow">→</span>
+          <span class="chord-pill primary">Bbm</span>
+        </div>
+        <div class="chords-line" style="margin-top:6px;">
+          <span class="chord-pill special">Ab7</span>
+          <span class="chord-note" style="margin:0;">브릿지 빌드업 m.87에서만 솟아오르는 반전 카드!</span>
+        </div>
+        <p class="chord-note">F7/A는 F7 화음을 <b>A(라)를 가장 낮은 음으로</b> 뒤집은 코드예요. 그래서 왼손에 조표를 벗어난 <b>제자리표 A♮</b>가 나와요.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M3 20c3-8 7-12 11-12 3 0 5 3 6 6 1 3 2 5 3 6" fill="none" stroke="#D9482A" stroke-width="2.4" stroke-linecap="round"/><circle cx="14" cy="8" r="2.4" fill="#2E8B84"/></svg>
+          에너지 곡선 <small>104마디가 어떻게 타오르는지 먼저 귀로 그려 봐요</small>
+        </h2>
+        <div class="curve-box">
+          <svg class="dyn" id="dynSvg" viewBox="0 0 360 224" role="img" aria-label="1마디 조용한 오른손 연타에서 시작해 벌스, 프리코러스, 29마디 코러스1에서 크게 오르고, 45마디 벌스2에서 잠시 내려갔다가, 72마디 양손 셋잇단 빌드업에서 가장 높이 솟고, 77마디 브릿지에서 조용히 리셋된 뒤 87마디 Ab7을 지나 89마디 파이널 코러스에서 다시 최고조로 올라 104마디까지 이어지는 곡선"></svg>
+        </div>
+        <ul class="dyn-legend">
+          <li><span class="m">1~21마디</span><span class="d">mp → mf</span><span class="t">Intro &amp; Verse 1 — 오른손 연타 + 왼손 펄스 진입</span></li>
+          <li><span class="m">22~28마디</span><span class="d">mf</span><span class="t">Pre-Chorus 1 — 셋잇단 연타 몰아가기</span></li>
+          <li><span class="m">29~44마디</span><span class="d">f</span><span class="t">Chorus 1 — 158패턴, 첫 번째 하이라이트</span></li>
+          <li><span class="m">45~52마디</span><span class="d">mp</span><span class="t">Verse 2 — “12/17 거의 정리”, 한 숨 고르기</span></li>
+          <li><span class="m">53~62마디</span><span class="d">mf → f</span><span class="t">Pre-Chorus 2 — “12/4~12/8” 리듬·박자 집중</span></li>
+          <li><span class="m">63~76마디</span><span class="d">f → ff</span><span class="t">Chorus 2 — m.72 양손 셋잇단 빌드업 (최고조)</span></li>
+          <li><span class="m">77~88마디</span><span class="d">p → f</span><span class="t">Bridge — “12/15” 조용히 리셋 → m.87 Ab7 상승</span></li>
+          <li><span class="m">89~104마디</span><span class="d">ff</span><span class="t">Final Chorus — 158패턴 풀가동, 힘 있게 마무리</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">
+          <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 18h4v-4h4v-4h4V6h4" fill="none" stroke="#2E8B84" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="8" cy="18" r="2" fill="#D9482A"/><circle cx="12" cy="14" r="2" fill="#D9482A"/><circle cx="16" cy="10" r="2" fill="#D9482A"/><circle cx="20" cy="6" r="2" fill="#D9482A"/></svg>
+          템포 계단 <small>눌러서 메트로놈에 바로 적용</small>
+        </h2>
+        <p class="lead">목표는 <b>♩ = 115</b>. 초견·정확도를 먼저 잡고 <b>65 → 78 → 92 → 105 → 115</b> 다섯 계단으로 올라가요. 스윙 감각은 105부터 몸에 붙여요!</p>
+        <div class="stairs" id="stairs">
+          <button class="stair" data-bpm="65"><span class="sb">65</span><span class="sl">초견·정확도<br>손 자리 확인</span></button>
+          <button class="stair" data-bpm="78"><span class="sb">78</span><span class="sl">손가락 자리<br>익히기</span></button>
+          <button class="stair" data-bpm="92"><span class="sb">92</span><span class="sl">리듬 안정<br>양손 합주</span></button>
+          <button class="stair" data-bpm="105"><span class="sb">105</span><span class="sl">스윙 감각<br>원곡 직전</span></button>
+          <button class="stair final" data-bpm="115"><span class="sb">115</span><span class="sl">목표 템포<br>원곡 ♩=115</span></button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head-flex">
+          <h2 class="card-title">
+            <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="5" width="20" height="17" rx="3" fill="none" stroke="#2E8B84" stroke-width="2"/><path d="M3 10h20M8 3v4M18 3v4" stroke="#2E8B84" stroke-width="2" stroke-linecap="round"/><path d="M8 15l3 3 6-6" fill="none" stroke="#D9482A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            2주 연습 체크리스트
+          </h2>
+          <div class="progress-line">
+            <div class="pbar"><i id="planBar"></i></div>
+            <span class="pbar-txt" id="planTxt">0 / 14</span>
+          </div>
+        </div>
+        <div class="week-grid">
+          <div class="week">
+            <h3>1주차 <span>손 자리와 스윙 만들기</span></h3>
+            <ul class="check-list">
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_1"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>1~4마디</b> ♩=65 — 오른손 셋잇단 연타를 3-2-1 손가락 교체로, 손목 힘 빼기</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_2"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>5~13마디</b> ♩=65 — 왼손 펄스 진입, F7/A 왼손 A♮(3번) 확인</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_3"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>14~21마디</b> ♩=65 — m.15 “길게” · m.20~21 3-2-1 연타(빨간 동그라미) 집중</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_4"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>22~28마디</b> ♩=65 — Pre-Chorus 1 셋잇단 연타, m.25 “하나” 강박</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_5"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>29~33마디</b> ♩=65 — 코러스 158패턴(근음–5도–옥타브) 왼손만 천천히</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_6"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>29~44마디</b> ♩=78 — “11/10 양손” 코러스 1, m.32 “자리” · m.37 “간격유지”</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_7"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>스윙 체크</b> — 메트로놈 직박 ↔ 스윙(2:1)을 번갈아 들으며 “길게–짧게” 확인</span></label></li>
+            </ul>
+          </div>
+          <div class="week">
+            <h3>2주차 <span>이어 붙이고 115까지</span></h3>
+            <ul class="check-list">
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_8"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>45~52마디</b> ♩=78 — Verse 2 “12/17 거의 정리” · m.52 싱코페이션 “치구/네”</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_9"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>53~62마디</b> ♩=78 — “12/4~12/8” 리듬·박자 · m.60 왼손 “바꾸 5/1”</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_10"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>63~76마디</b> ♩=92 — m.64 “미끄러지지 x” · m.72 양손 셋잇단 빌드업 · m.76 “정확히”</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_11"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>77~88마디</b> ♩=78 — Bridge “12/15” 다이나믹 리셋 · m.87 Ab7 상승 · m.88 브레이크</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_12"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>89~104마디</b> ♩=92→105 — Final Chorus 158패턴 풀가동 · m.100 두 번째 빌드업</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_13"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>1~52마디</b> 이어 치기 — ♩=92</span></label></li>
+              <li><label class="check-row"><input type="checkbox" data-store="blv_plan_14"><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>1~104마디</b> ♩=105 → <b>115 완주!</b> “12/3” 체크하며 힘 있게 마무리</span></label></li>
+            </ul>
+          </div>
+        </div>
+        <p class="lead" style="margin:12px 0 0;font-size:13px;">하루 15~20분이면 충분해요. <b>스윙 귀 열기 3분 → 한 구간 집중 10분 → 좋아하는 구간으로 마무리 4분</b>. 오늘 한 것은 <b>연습 일지</b> 탭에 남겨요.</p>
+      </div>
+    </section>
+
+    <!-- ══════════ TAB 2: 8구간 가이드 ══════════ -->
+    <section class="panel" id="panel-sections" role="tabpanel" aria-labelledby="tabbtn-sections" hidden>
+      <div class="card">
+        <div class="card-head-flex">
+          <h2 class="card-title">
+            <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 7h18M4 13h18M4 19h18" stroke="#2E8B84" stroke-width="2.2" stroke-linecap="round"/><circle cx="7" cy="7" r="2.6" fill="#D9482A"/><circle cx="14" cy="13" r="2.6" fill="#D9482A"/><circle cx="19" cy="19" r="2.6" fill="#D9482A"/></svg>
+            여덟 구간 상세 가이드
+          </h2>
+          <div class="progress-line">
+            <div class="pbar"><i id="secBar"></i></div>
+            <span class="pbar-txt" id="secTxt">0 / 8 완료</span>
+          </div>
+        </div>
+        <p class="lead" style="margin-bottom:0;">카드를 눌러 펼쳐요. 구간마다 <b>코드 진행 · 악보 포인트 · 손가락 번호 · 페달 · 선생님 필기 · 연습 팁</b>이 들어 있어요. 다 익히면 맨 아래 <b>“이 구간 완료”</b>를 체크! <b>메트로놈 설정</b> 버튼을 누르면 그 구간의 권장 템포로 메트로놈이 바로 켜져요.</p>
+      </div>
+      <div class="sec-list" id="secList"></div>
+    </section>
+
+    <!-- ══════════ TAB 3: 스윙 메트로놈 ══════════ -->
+    <section class="panel" id="panel-metro" role="tabpanel" aria-labelledby="tabbtn-metro" hidden>
+      <div class="metro-grid">
+        <div class="card">
+          <h2 class="card-title">
+            <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M8 22h10L16 4h-6z" fill="none" stroke="#2E8B84" stroke-width="2" stroke-linejoin="round"/><path d="M13 18l4-10" stroke="#D9482A" stroke-width="2.4" stroke-linecap="round"/><circle cx="17.4" cy="7" r="2.2" fill="#D9482A"/></svg>
+            스윙 메트로놈 <small>4/4 · 1박 강조</small>
+          </h2>
+          <div class="bpm-display">
+            <div class="bpm-num"><span id="bpmNum">92</span><small>BPM</small></div>
+            <div class="bpm-tag" id="bpmTag">리듬 안정 · 양손 합주</div>
+            <div class="bpm-sub" id="bpmSub">목표(♩=115)보다 23 느림</div>
+          </div>
+          <input type="range" class="slider" id="bpmRange" min="50" max="130" step="1" value="92" aria-label="템포 BPM">
+          <div class="range-labels"><span>50 아주 느리게</span><span>130 빠르게</span></div>
+          <div class="presets" id="presets">
+            <button class="preset" data-bpm="65"><b>65</b><span>초견</span></button>
+            <button class="preset" data-bpm="78"><b>78</b><span>자리</span></button>
+            <button class="preset" data-bpm="92"><b>92</b><span>리듬</span></button>
+            <button class="preset" data-bpm="105"><b>105</b><span>스윙</span></button>
+            <button class="preset" data-bpm="115"><b>115</b><span>목표</span></button>
+          </div>
+
+          <div class="seg" role="group" aria-label="리듬 모드 직박 또는 스윙">
+            <button class="seg-btn" type="button" data-mode="straight" aria-pressed="false">직박<small>Straight · 1:1</small></button>
+            <button class="seg-btn on" type="button" data-mode="swing" aria-pressed="true">스윙<small>2:1 셋잇단</small></button>
+          </div>
+          <div class="swing-demo" aria-hidden="true">
+            <div class="swing-beat"><span class="sb-long" id="swLong">♪</span><span class="sb-short" id="swShort">♪</span></div>
+            <div class="swing-cap" id="swingCap">스윙 2:1 — 길게(2/3) → 짧게(1/3), ♪♪ = ♩³♪</div>
+          </div>
+
+          <div class="beat-area">
+            <div class="beat-row" id="beatRow" aria-hidden="true">
+              <div class="beat-dot accent" data-beat="0">1</div>
+              <div class="beat-dot" data-beat="1">2</div>
+              <div class="beat-dot" data-beat="2">3</div>
+              <div class="beat-dot" data-beat="3">4</div>
+            </div>
+            <div class="sub-row" id="subRow" aria-hidden="true"></div>
+          </div>
+
+          <div class="metro-controls">
+            <button class="btn flame big" id="btnMetroStart">▶ 시작</button>
+            <button class="btn soft big" id="btnMetroStop" disabled style="opacity:.5">■ 정지</button>
+          </div>
+
+          <div class="switch-row">
+            <label class="check-row"><input type="checkbox" id="chkOffbeat" checked><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>오프비트 클릭</b> — 스윙은 2/3 지점, 직박은 1/2 지점에 소리</span></label>
+            <label class="check-row"><input type="checkbox" id="chkAccent" checked><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>1박 강조</b> — 첫 박을 더 높은 소리로</span></label>
+          </div>
+
+          <div class="audio-warn" id="audioWarn">이 환경에서는 소리를 낼 수 없어요. 박자 점(indicator)은 그대로 움직이니 눈으로 세며 연습해요. 소리가 나지 않으면 폰의 무음 스위치도 확인해 보세요.</div>
+          <p class="lead" style="margin:12px 0 0;font-size:13px;">Believer 악보에는 스윙 표시 <b>(♪♪ = ♩³♪)</b>가 있어요. <b>직박</b>과 <b>스윙</b>을 번갈아 들으며 “길게–짧게” 감각을 귀에 새겨요. 초견 때는 직박(1:1)으로 박만 세고, 곡을 익히면 스윙(2:1)으로!</p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">
+            <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="14" r="8.5" fill="none" stroke="#2E8B84" stroke-width="2"/><path d="M13 9v5l3.4 2" fill="none" stroke="#D9482A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 3.5h6" stroke="#2E8B84" stroke-width="2" stroke-linecap="round"/></svg>
+            집중 타이머 <small>3분 / 5분</small>
+          </h2>
+          <div class="timer-wrap">
+            <div class="ring-box">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+                <circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52" stroke-dasharray="326.73" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="ring-txt">
+                <div class="ring-time" id="timerTime">03:00</div>
+                <div class="ring-lbl" id="timerLbl">3분 집중</div>
+              </div>
+            </div>
+            <div class="tchips">
+              <button class="tchip on" data-min="3">3분 집중</button>
+              <button class="tchip" data-min="5">5분 집중</button>
+            </div>
+            <div class="tctrl">
+              <button class="btn teal" id="btnTimerToggle">시작</button>
+              <button class="btn soft" id="btnTimerReset">처음으로</button>
+            </div>
+            <div class="timer-msg" id="timerMsg" role="status" aria-live="polite"></div>
+          </div>
+          <p class="lead" style="margin:12px 0 0;font-size:13px;">구간 하나를 <b>3분</b> 딱 집중해서 5번 반복하는 식으로! 타이머가 끝나면 알려 줄게요.</p>
+        </div>
+      </div>
+
+      <div class="rhythm-grid">
+        <div class="card">
+          <h2 class="card-title">
+            <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><circle cx="8" cy="13" r="4.4" fill="none" stroke="#2E8B84" stroke-width="2"/><circle cx="18" cy="13" r="4.4" fill="none" stroke="#D9482A" stroke-width="2"/><path d="M12.5 13h1" stroke="#D9482A" stroke-width="2" stroke-linecap="round"/></svg>
+            3-2-1 연타 연습기 <small>m.1~4 · m.20~21 · m.57~58</small>
+          </h2>
+          <p class="lead">셋잇단 연타를 <b>3 → 2 → 1</b> 손가락 순서로 한 박에 세 번씩. 지금 메트로놈 템포(<b>♩=<span id="trBpm">92</span></b>)에 맞춰 들려줘요. 불이 들어오는 손가락을 보며 따라 쳐 보세요.</p>
+          <div class="fing-row" id="fingRow" aria-hidden="true">
+            <div class="fing-big" data-k="0">3<span>중지</span></div>
+            <div class="fing-big" data-k="1">2<span>검지</span></div>
+            <div class="fing-big" data-k="2">1<span>엄지</span></div>
+          </div>
+          <div class="metro-controls">
+            <button class="btn flame" id="btnTrainer">▶ 3-2-1 연타 듣기</button>
+          </div>
+          <div class="timer-msg" id="trainerMsg" role="status" aria-live="polite"></div>
+          <div class="tip-box" style="margin-top:10px;"><b>포인트</b> — 셋잇단 세 음은 균등하게! 한 손가락만 쓰지 않고 <b>3-2-1</b>로 바꿔야 손목 힘이 빠지고 빠른 연타가 버텨요.</div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">
+            <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 19c4 0 4-8 8-8s4 8 8 8 3-4 3-4" fill="none" stroke="#D9482A" stroke-width="2.4" stroke-linecap="round"/><circle cx="4" cy="19" r="2" fill="#2E8B84"/><circle cx="12" cy="11" r="2" fill="#2E8B84"/><circle cx="20" cy="15" r="2" fill="#2E8B84"/></svg>
+            158 패턴 시각화 <small>왼손 도약 반주</small>
+          </h2>
+          <p class="lead">왼손이 <b>근음(1) → 5도(5) → 옥타브(8)</b>로 도약해요. Bbm 코드면 <b>시♭ → 파 → 시♭</b>! 도약 간격은 일정하게, 손목은 낮게.</p>
+          <div class="p158-tiles" id="p158Tiles" aria-hidden="true">
+            <div class="p158-tile" data-step="0"><b>1</b><span class="n">시♭</span><span class="s">근음</span></div>
+            <div class="p158-tile" data-step="1"><b>5</b><span class="n">파</span><span class="s">5도</span></div>
+            <div class="p158-tile" data-step="2"><b>8</b><span class="n">시♭</span><span class="s">옥타브</span></div>
+          </div>
+          <div class="metro-controls">
+            <button class="btn teal" id="btnP158">▶ 158 패턴 듣기</button>
+          </div>
+          <div class="timer-msg" id="p158Msg" role="status" aria-live="polite"></div>
+          <div class="tip-box" style="margin-top:10px;"><b>필기 연결</b> — m.32 “자리”, m.37 “간격유지” · “끝까지 음 챙겨서”는 모두 이 158패턴 이야기예요.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ TAB 4: 초견·코드 퀴즈 ══════════ -->
+    <section class="panel" id="panel-quiz" role="tabpanel" aria-labelledby="tabbtn-quiz" hidden>
+      <div class="card" id="quizCard"></div>
+    </section>
+
+    <!-- ══════════ TAB 5: 연습 일지 ══════════ -->
+    <section class="panel" id="panel-journal" role="tabpanel" aria-labelledby="tabbtn-journal" hidden>
+      <div class="journal-grid">
+        <div class="card">
+          <h2 class="card-title">
+            <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M5 4h13a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z" fill="none" stroke="#2E8B84" stroke-width="2" stroke-linejoin="round"/><path d="M9 9h8M9 13h8M9 17h5" stroke="#D9482A" stroke-width="2" stroke-linecap="round"/></svg>
+            오늘의 연습 일지
+          </h2>
+          <div class="today-date" id="todayDate">— <small id="todayDay"></small></div>
+
+          <div class="sub-h" style="margin-top:12px;">오늘 연습한 구간 <span style="font-weight:700;color:var(--ink-3);">(여러 개 선택)</span></div>
+          <div class="jsec-chips" id="jSecChips">
+            <button class="jsec" data-sec="1"><b>1구간</b>인트로·벌스1</button>
+            <button class="jsec" data-sec="2"><b>2구간</b>프리코러스1</button>
+            <button class="jsec" data-sec="3"><b>3구간</b>코러스1</button>
+            <button class="jsec" data-sec="4"><b>4구간</b>벌스2</button>
+            <button class="jsec" data-sec="5"><b>5구간</b>프리코러스2</button>
+            <button class="jsec" data-sec="6"><b>6구간</b>코러스2 빌드업</button>
+            <button class="jsec" data-sec="7"><b>7구간</b>브릿지</button>
+            <button class="jsec" data-sec="8"><b>8구간</b>파이널·엔딩</button>
+          </div>
+
+          <div class="sub-h" style="margin-top:14px;">오늘의 템포</div>
+          <div class="jbpm-row">
+            <input type="range" class="slider" id="jBpm" min="50" max="130" step="1" value="92" aria-label="오늘 연습한 템포">
+            <div class="jbpm-val" id="jBpmVal">♩92</div>
+          </div>
+
+          <div class="sub-h" style="margin-top:12px;">한 줄 메모</div>
+          <textarea class="jmemo" id="jMemo" maxlength="160" placeholder="예) m.20~21 3-2-1 연타를 65에서 10번 반복하니 손목이 편해졌다! m.72 빌드업은 아직 뭉개짐."></textarea>
+
+          <div class="jsave-row">
+            <button class="btn flame" id="btnJSave">오늘 일지 저장</button>
+            <span class="jsaved" id="jSaved" role="status" aria-live="polite"></span>
+            <button class="jclear" id="btnJClear" type="button">오늘 일지 지우기</button>
+          </div>
+
+          <div class="tip-box" style="margin-top:14px;">
+            <b>일지 쓰는 질문 3가지</b>
+            <ul class="jprompts">
+              <li>오늘 가장 불꽃처럼 잘 들린 곳은 어디?</li>
+              <li>어디에서 막혔고, 어떻게 해결했나?</li>
+              <li>내일 첫 5분 동안 무엇을 할까?</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2 class="card-title">
+              <svg class="ct-ico" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 20V10M10 20V5M16 20v-8M22 20V8" stroke="#2E8B84" stroke-width="2.4" stroke-linecap="round"/><circle cx="22" cy="5" r="2.2" fill="#D9482A"/></svg>
+              연습 기록
+            </h2>
+            <div class="jstats">
+              <div class="jstat"><b id="stDays">0</b><span>연습한 날</span></div>
+              <div class="jstat"><b id="stWeek">0</b><span>이번 주</span></div>
+              <div class="jstat"><b id="stSecs">0</b><span>기록한 구간</span></div>
+            </div>
+            <ul class="jhist" id="jHist"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <a class="back-link" href="https://sundonghwa-spec.github.io/Piano-mic-coach/">🎹 피아노 마이크 코치로 돌아가기</a>
+    <div>Imagine Dragons의 <b>Believer</b>(QBIC 커버 편곡, 2018)를 배우는 예준 맞춤 한국어 레슨 노트 · 악보 사진은 담지 않았어요.</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ───────────── helpers ───────────── */
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  var store = {
+    get: function (k, d) {
+      try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; }
+    },
+    set: function (k, v) {
+      try { localStorage.setItem(k, String(v)); return true; } catch (e) { return false; }
+    },
+    del: function (k) { try { localStorage.removeItem(k); return true; } catch (e) { return false; } }
+  };
+  var sstore = {
+    get: function (k, d) { try { var v = sessionStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, String(v)); } catch (e) {} }
+  };
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ───────────── tabs ───────────── */
+  var TABS = ['lesson', 'sections', 'metro', 'quiz', 'journal'];
+  function selectTab(name, opts) {
+    if (TABS.indexOf(name) < 0) name = 'lesson';
+    TABS.forEach(function (n) {
+      var btn = $('#tabbtn-' + n);
+      var panel = $('#panel-' + n);
+      var on = n === name;
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+      if (panel) panel.hidden = !on;
+    });
+    sstore.set('blv_tab', name);
+    if (name === 'journal') renderJournal();
+    if (opts && opts.scroll) {
+      var w = $('.tabs-wrap');
+      if (w && w.scrollIntoView) w.scrollIntoView({ block: 'start' });
+    }
+  }
+  $$('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () { selectTab(btn.getAttribute('data-tab')); });
+    btn.addEventListener('keydown', function (e) {
+      var i = TABS.indexOf(btn.getAttribute('data-tab'));
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var ni = (i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
+        var nb = $('#tabbtn-' + TABS[ni]);
+        nb.focus();
+        selectTab(TABS[ni]);
+      }
+    });
+  });
+
+  /* ───────────── energy curve SVG ───────────── */
+  (function drawDynamic() {
+    var svg = $('#dynSvg');
+    if (!svg) return;
+    var W = 360, H = 224, padL = 30, padR = 12, padT = 30, padB = 30, LAST = 104;
+    var yMin = 0.85, yMax = 5.3;
+    function x(m) { return padL + ((m - 1) / (LAST - 1)) * (W - padL - padR); }
+    function y(lv) { return padT + ((yMax - lv) / (yMax - yMin)) * (H - padT - padB); }
+    var BANDS = [
+      { n: 1, a: 1, b: 21, c: '#2E8B84' },
+      { n: 2, a: 22, b: 28, c: '#3F72B5' },
+      { n: 3, a: 29, b: 44, c: '#E0522C' },
+      { n: 4, a: 45, b: 52, c: '#5E9C5A' },
+      { n: 5, a: 53, b: 62, c: '#9B6BC4' },
+      { n: 6, a: 63, b: 76, c: '#C83E5B' },
+      { n: 7, a: 77, b: 88, c: '#3C86A8' },
+      { n: 8, a: 89, b: 104, c: '#D99A1B' }
+    ];
+    var DYN = [
+      [1, 2.3], [4, 2.5], [5, 3.0], [9, 3.0], [13, 3.05], [15, 2.9], [17, 3.05], [19, 3.1], [21, 3.2],
+      [22, 3.25], [25, 3.35], [28, 3.55],
+      [29, 4.2], [33, 4.2], [36, 4.15], [38, 4.3], [41, 4.3], [44, 4.15],
+      [45, 2.8], [48, 2.9], [50, 2.95], [52, 3.05],
+      [53, 3.2], [56, 3.4], [58, 3.55], [60, 3.6], [62, 3.75],
+      [63, 4.4], [68, 4.4], [70, 4.5], [72, 5.0], [74, 4.6], [76, 4.4],
+      [77, 1.8], [80, 1.9], [83, 2.0], [85, 2.4], [87, 3.4], [88, 3.15],
+      [89, 4.8], [94, 4.8], [97, 4.9], [99, 4.8], [100, 5.0], [102, 4.9], [104, 4.2]
+    ];
+    var p = DYN.map(function (d) { return { x: x(d[0]), y: y(d[1]) }; });
+    function smooth(pts) {
+      var d = 'M' + pts[0].x.toFixed(1) + ',' + pts[0].y.toFixed(1);
+      for (var i = 0; i < pts.length - 1; i++) {
+        var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        var c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+        var c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+        d += ' C' + c1x.toFixed(1) + ',' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ',' + c2y.toFixed(1) + ' ' + p2.x.toFixed(1) + ',' + p2.y.toFixed(1);
+      }
+      return d;
+    }
+    var line = smooth(p);
+    var area = line + ' L' + p[p.length - 1].x.toFixed(1) + ',' + (H - padB).toFixed(1) + ' L' + p[0].x.toFixed(1) + ',' + (H - padB).toFixed(1) + ' Z';
+
+    var s = '';
+    s += '<defs>';
+    s += '<linearGradient id="blvArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9482A" stop-opacity=".34"/><stop offset="1" stop-color="#D9482A" stop-opacity=".02"/></linearGradient>';
+    s += '<linearGradient id="blvLine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E8B84"/><stop offset=".3" stop-color="#3F72B5"/><stop offset=".55" stop-color="#E0522C"/><stop offset=".72" stop-color="#C83E5B"/><stop offset=".86" stop-color="#3C86A8"/><stop offset="1" stop-color="#D99A1B"/></linearGradient>';
+    s += '</defs>';
+
+    BANDS.forEach(function (b, i) {
+      var x1 = x(b.a) - (b.a === 1 ? 4 : 2);
+      var x2 = x(b.b) + (b.b === LAST ? 4 : 2);
+      if (b.b < LAST) x2 = Math.min(x2, x(b.b + 1) - 2);
+      s += '<rect x="' + x1.toFixed(1) + '" y="' + (padT - 4) + '" width="' + Math.max(2, x2 - x1).toFixed(1) + '" height="' + (H - padT - padB + 4) + '" rx="6" fill="' + b.c + '" opacity="' + (i % 2 ? '.07' : '.12') + '"/>';
+      var cx = (x(b.a) + x(b.b)) / 2;
+      s += '<circle cx="' + cx.toFixed(1) + '" cy="11" r="8" fill="' + b.c + '"/>';
+      s += '<text x="' + cx.toFixed(1) + '" y="14.6" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">' + b.n + '</text>';
+    });
+
+    var levels = [['p', 1], ['mp', 2], ['mf', 3], ['f', 4], ['ff', 5]];
+    levels.forEach(function (lv) {
+      var yy = y(lv[1]);
+      s += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + yy.toFixed(1) + '" stroke="currentColor" stroke-opacity=".15" stroke-width="1" stroke-dasharray="2 4"/>';
+      s += '<text x="' + (padL - 6) + '" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" font-size="10.5" font-weight="800" fill="currentColor" opacity=".7">' + lv[0] + '</text>';
+    });
+
+    [1, 21, 29, 45, 53, 63, 77, 89, 104].forEach(function (m) {
+      s += '<text x="' + x(m).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" opacity=".62">' + m + '</text>';
+    });
+
+    s += '<path d="' + area + '" fill="url(#blvArea)"/>';
+    s += '<path d="' + line + '" fill="none" stroke="url(#blvLine)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
+
+    [[1, 2.3], [5, 3.0], [21, 3.2], [29, 4.2], [45, 2.8], [60, 3.6], [72, 5.0], [77, 1.8], [87, 3.4], [89, 4.8], [100, 5.0], [104, 4.2]].forEach(function (d) {
+      s += '<circle cx="' + x(d[0]).toFixed(1) + '" cy="' + y(d[1]).toFixed(1) + '" r="3.1" fill="var(--card,#FFFDF9)" stroke="#D9482A" stroke-width="2"/>';
+    });
+
+    // callouts
+    s += '<text x="' + x(72).toFixed(1) + '" y="' + (y(5.0) - 9).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#C83E5B">m.72 빌드업!</text>';
+    s += '<text x="' + x(87).toFixed(1) + '" y="' + (y(3.4) - 8).toFixed(1) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#3C86A8">m.87 Ab7</text>';
+    s += '<text x="' + x(104).toFixed(1) + '" y="' + (y(4.2) + 16).toFixed(1) + '" text-anchor="end" font-size="9.5" font-weight="800" fill="#D99A1B">m.104 힘 있게!</text>';
+    svg.innerHTML = s;
+  })();
+
+  /* ───────────── sections ───────────── */
+  var SECS = [
+    {
+      n: 1, title: 'Intro & Verse 1', range: '1~21마디', page: '1쪽', bpm: 78,
+      dyn: 'mp → mf', dynClass: 'mp', date: '11/6', color: '#2E8B84',
+      scene: '오른손 단음 연타가 스윙 셋잇단으로 굴러가고, <b>m.5 Bbm</b>에서 왼손 펄스가 들어와요. 코드는 <b>Bbm – Gb – F7/A – Bbm</b>이 반복!',
+      notes: [
+        '<b>m.1~4</b>: 왼손은 쉬고 오른손 단음 연타만! 3-2-1 손가락 교체로 손목 힘을 빼고, 첫 음(강박)만 살짝 눌러 박자를 잡아요.',
+        '<b>m.5~13</b>: m.5 <b>Bbm</b>에서 왼손 펄스 오스티나토(낮은 근음–높은 음을 번갈아) 진입. 코드는 Bbm – Gb – F7/A – Bbm 순환.',
+        '<b>F7/A</b>에서는 왼손에 <b>A♮(제자리표)</b>가 나와요! 조표의 ♭5개 때문에 원래 A♭이지만 여기선 제자리표 — <b>3번 손가락</b>으로 정확히.',
+        '<b>m.10·18</b> 오른손 5번, <b>m.11 Gb</b> 왼손 5번 — 선생님이 표시해 준 손가락 체크.',
+        '<b>m.14~21</b>: m.15 Gb 멜로디는 “<b>길게</b>” 끌어요. m.20~21 <b>F7/A → Bbm</b> 셋잇단 연타(빨간 동그라미)는 3-2-1을 유지하며 집중 연습!'
+      ],
+      chords: ['Bbm', 'Gb', 'F7/A', 'Bbm'],
+      fingers: [
+        { hand: 'RH', label: '오른손', seqs: [[3, 2, 1]], note: 'm.1~4 · m.20~21 셋잇단 연타' },
+        { hand: 'RH', label: '오른손', seqs: [[5]], note: 'm.10 · m.18' },
+        { hand: 'LH', label: '왼손', seqs: [[3]], note: 'F7/A — A♮ 제자리표' },
+        { hand: 'LH', label: '왼손', seqs: [[5]], note: 'm.11 Gb' }
+      ],
+      pedal: 'm.5부터 마디 첫 박에 페달 교체. F7/A → Bbm처럼 반마디에서 화성이 바뀔 때는 이전 화성이 섞이지 않게 살짝 올렸다 다시 밟아요.',
+      teacher: ['11/6 오른손·왼손 분리 점검', '길게 (m.15)', '3-2-1 빨간 동그라미 (m.20~21)', '5번 (m.10·18 · m.11 Gb 왼손 5번)'],
+      tips: [
+        'm.1~4 연타는 “빨리”가 아니라 “가볍게”. 손목을 고정하고 손가락 세 개가 제자리에서 도는 느낌으로!',
+        'F7/A의 A♮는 이 곡에서 ♭이 풀리는 곳이에요. 3번 손가락으로 미리 짚어 두기.',
+        'm.20~21 빨간 동그라미는 다음 코러스로 가는 점프대! 셋잇단 세 음을 균등하게, 마지막 음을 흘리지 않기.'
+      ]
+    },
+    {
+      n: 2, title: 'Pre-Chorus 1', range: '22~28마디', page: '2쪽', bpm: 92,
+      dyn: 'mf', dynClass: 'mf', date: null, color: '#3F72B5',
+      scene: '셋잇단 연타가 <b>쉬지 않고 이어지는</b> 구간. m.25 “<b>하나</b>”를 딛고 코러스로 올라가요.',
+      notes: [
+        '<b>m.22~24</b>: 왼손 펄스 위로 오른손 셋잇단 연타가 계속 이어져요. 3-2-1 손가락 교체를 유지하고 손목을 튕기지 않게 가볍게!',
+        '<b>m.25</b>: 선생님 필기 “<b>하나</b>” — 이 마디 첫 박을 하나로 딛고 리듬을 다시 잡아요.',
+        '<b>m.26~28</b>: 같은 연타 리듬이지만 악보에 쉼표가 섞여 있어요. 쉼표를 세며 들어가는 셋잇단 픽업을 정확히 구분!',
+        '28마디 끝에서 코러스로 넘어가는 다리 — 다음 마디 첫 음(양손)을 미리 준비해요.'
+      ],
+      chords: ['Bbm', 'Gb', 'F7/A', 'Bbm'],
+      fingers: [
+        { hand: 'RH', label: '오른손', seqs: [[3, 2, 1]], note: '연속 셋잇단 연타' }
+      ],
+      pedal: '연타 구간은 페달을 얇게! 마디 첫 박마다 짧게 교체해 리듬이 뭉개지지 않게 해요.',
+      teacher: ['하나! (m.25)', '3-2-1 손가락 교체 유지'],
+      tips: [
+        '셋잇단 연타는 손가락뿐 아니라 손 전체가 작게 상하로 움직여요. 어깨 힘 빼기.',
+        '“하나”는 소리보다 몸으로 느끼기 — 고개나 발로 첫 박을 딛어 보기.',
+        '느려지면 65→78→92로 계단을 올라와요. 절대 뭉개며 빠르게 치지 않기.'
+      ]
+    },
+    {
+      n: 3, title: 'Chorus 1 — 핵심 하이라이트', range: '29~44마디', page: '2~3쪽', bpm: 78,
+      dyn: 'f', dynClass: 'f', date: '11/10', color: '#E0522C', pattern: '158패턴',
+      scene: '“<b>여기부터 연습</b>”! 양손이 함께 움직이고, 왼손 <b>158패턴</b> 도약 반주가 곡을 끌고 가요.',
+      notes: [
+        '<b>m.29~</b>: 선생님 필기 “<b>11/10 양손</b> · <b>여기부터 연습</b>” — 드디어 양손! 노란 형광펜 그은 코러스 핵심 구간이에요.',
+        '<b>158패턴</b>: 왼손 도약 반주 — <b>근음(1) → 5도(5) → 옥타브(8)</b> 순서로 펼쳐요. 손목을 낮게, 옥타브 간격은 일정하게!',
+        '<b>A#과 Bb</b>는 피아노에서 <b>같은 검은 건반(이명동음)</b>이에요. 악보에 다르게 적혀도 같은 음이니 당황하지 않기.',
+        '<b>m.32 F7</b> 필기 “<b>자리</b>” — 왼손 자리를 옮겨요. <b>m.37 Bbm</b> “<b>간격유지</b>” & “<b>끝까지 음 챙겨서</b>” — 도약 후 옥타브 간격을 지키고 셋잇단 마지막 음을 꼭 챙겨요.',
+        '<b>m.38·40</b> 오른손 <b>4·5 → 2</b> 운지. <b>m.36·41</b> 페달(*) 교체 타이밍 점검!'
+      ],
+      chords: ['Bbm', 'Gb', 'F7', 'Bbm'],
+      fingers: [
+        { hand: 'RH', label: '오른손', seqs: [[4, 5], [2]], note: 'm.38 · m.40' }
+      ],
+      pedal: 'm.36·41의 페달(*, 교체 표시) 타이밍이 포인트! 화성이 바뀌는 자리에서 빠르게 교체하고, 왼손 도약 소리가 뭉개지지 않게 해요.',
+      teacher: ['11/10 양손', '여기부터 연습!', '158패턴', '자리 (m.32)', '간격유지 (m.37)', '끝까지 음 챙겨서 (m.36)', 'A# = Bb'],
+      tips: [
+        '158패턴은 먼저 왼손만 ♩=65로 — 근음→5도→옥타브 세 위치를 눈 감고도 찍을 수 있게!',
+        '오른손은 4·5 → 2 운지로 자연스럽게 넘어가요. m.38·40만 따로 떼어 5번 반복.',
+        '“끝까지 음 챙겨서” — 셋잇단의 마지막 음이 흐려지면 코러스가 무너져요. 세 음 모두 또렷하게!'
+      ]
+    },
+    {
+      n: 4, title: 'Verse 2', range: '45~52마디', page: '3쪽', bpm: 92,
+      dyn: 'mp', dynClass: 'mp', date: '12/17', color: '#5E9C5A',
+      scene: '“<b>12/17 거의 정리</b>” — 코러스의 열기를 잠시 내려놓고, 왼손 셋잇단 픽업이 리듬을 다시 밀어줘요.',
+      notes: [
+        '<b>m.45~47</b>: 코러스에서 다시 벌스로. 왼손 반주 끝에 붙는 <b>셋잇단 픽업 베이스</b>가 다음 마디로 리듬을 밀어줘요.',
+        '<b>m.48 F7</b>: <b>상성(윗성부) 반복음</b> — 같은 음을 또렷하게 반복해 리듬의 초점을 만들어요.',
+        '<b>m.52 F7</b>: <b>싱코페이션 타격</b> — 선생님 필기 “<b>치구 / 네</b>” 박자를 정확히! 당겨 치는 느낌을 살려요.',
+        '12/17 수업에서 “거의 정리” — 디테일만 다듬으면 되는 단계예요.'
+      ],
+      chords: ['Bbm', 'Gb', 'F7', 'Bbm'],
+      fingers: [],
+      pedal: '픽업 베이스(셋잇단)가 다음 마디로 넘어갈 때 페달을 미리 갈아 두면 깔끔해요. 마디 첫 박 직전에 교체!',
+      teacher: ['12/17 거의 정리', '치구 / 네 (m.52 싱코페이션)'],
+      tips: [
+        '왼손 픽업 셋잇단만 떼어 “따-다-닥” 말하듯 리듬으로 만들어요.',
+        'm.52 싱코페이션은 메트로놈 스윙 모드로 박을 세며 정확한 자리를 찾기.',
+        '벌스는 힘을 빼고 — 대신 리듬은 또렷하게. 다음 프리코러스에서 다시 올라갈 준비!'
+      ]
+    },
+    {
+      n: 5, title: 'Pre-Chorus 2 & 코러스 2 전환', range: '53~62마디', page: '3쪽', bpm: 78,
+      dyn: 'mf → f', dynClass: 'mf', date: '12/4~12/8', color: '#9B6BC4',
+      scene: '셋잇단 연타가 다시 몰아치고, 선생님이 “<b>리듬, 박자 부분 생각</b>”이라며 짚어 준 집중 구간을 지나 코러스 2로!',
+      notes: [
+        '<b>m.53~56</b>: Pre-Chorus 2 — 셋잇단 연타가 다시 시작. <b>m.57~58</b>에서 <b>3-2-1 연타</b>가 절정!',
+        '<b>m.59~62</b>: 선생님 필기 “<b>12/4~12/8 리듬, 박자 부분 생각</b>” — 12/4~12/8 수업에서 리듬과 박자를 집중 점검한 구간이에요.',
+        '<b>m.60 F7</b>: 왼손이 이동! 필기 “<b>바꾸</b>” · “<b>5/1</b>” — 5번과 1번 손가락으로 자리를 바꿔 다음 반주를 준비해요.',
+        'm.61~62에서 코러스 2로 전환 — 오른손이 도약 반주 위로 올라가요.'
+      ],
+      chords: ['Bbm', 'Gb', 'F7', 'Bbm'],
+      fingers: [
+        { hand: 'RH', label: '오른손', seqs: [[3, 2, 1]], note: 'm.57~58 셋잇단 연타' },
+        { hand: 'LH', label: '왼손', seqs: [[5], [1]], note: 'm.60 자리 바꾸기 (5/1)' }
+      ],
+      pedal: '전환 구간은 페달을 자주 갈아요. 왼손이 자리를 바꾸는 m.60에서 특히 깔끔하게!',
+      teacher: ['12/4~12/8 리듬, 박자 부분 생각', '바꾸 (m.60)', '5/1 (m.60)'],
+      tips: [
+        'm.57~58 연타 뒤에 바로 m.59 리듬이 바뀌어요. 두 마디를 붙여서 연습!',
+        'm.60 왼손 5/1 자리 바꾸기는 손을 들고 옮기지 말고, 5번으로 짚은 뒤 1번이 미끄러지듯 이동.',
+        '박자를 “생각”하며 천천히 — 78에서 정확하게, 그 뒤에 92로.'
+      ]
+    },
+    {
+      n: 6, title: 'Chorus 2 & 폭발 빌드업', range: '63~76마디', page: '4쪽', bpm: 92,
+      dyn: 'f → ff', dynClass: 'f', date: '12/10', color: '#C83E5B', pattern: '158패턴',
+      scene: '곡의 <b>최고 하이라이트</b>! m.72에서 양손이 같은 리듬으로 셋잇단을 쌓아 올리며 폭발해요. (분홍 큰 동그라미)',
+      notes: [
+        '<b>m.63~71</b>: Chorus 2 — 158패턴이 계속되며 오른손 멜로디가 높이 올라가요. <b>m.64 F7</b> 필기 “<b>미끄러지지 x</b>” — 검은건반에서 손가락이 미끄러지지 않게 정확히 짚기!',
+        '<b>m.72 F7</b>: <b>양손 싱코페이션 셋잇단 유니즌 빌드업</b> — 양손이 같은 셋잇단 리듬을 함께 쌓아 올라가는 곡의 정점이에요. (분홍 큰 동그라미)',
+        '<b>m.73~75</b>: m.72에서 쌓은 에너지를 그대로 안고 Bbm – Gb로 이어져요.',
+        '<b>m.76 F7</b>: 필기 “<b>12/10 넘어갈 / 정확히</b>” — 브릿지로 떨어지는 도약을 깔끔하게! 넘어가기 전 박자를 꼭 지켜요.'
+      ],
+      chords: ['Bbm', 'Gb', 'F7', 'Bbm', 'Gb'],
+      fingers: [],
+      pedal: 'm.72 빌드업에서 페달을 너무 밟으면 셋잇단이 뭉개져요. 마디 첫 박마다 짧게 갈고, m.76 도약 직전에는 페달을 들어 깨끗하게.',
+      teacher: ['미끄러지지 x (m.64)', '양손 셋잇단 빌드업 — 분홍 큰 동그라미 (m.72)', '12/10 넘어갈 / 정확히 (m.76)'],
+      tips: [
+        'm.72는 양손 유니즌! 먼저 오른손·왼손을 따로 ♩=65에서 익히고, 합칠 때는 양손의 첫 음을 완전히 같은 순간에.',
+        'm.64 검은건반은 손가락 첫 마디를 세워 “콕” 짚어요. 손끝으로 건반을 정확히 누르는 느낌.',
+        'm.76 도약은 목표 지점을 먼저 눈으로 찍고 손을 옮기기 — “12/10 넘어갈 정확히”!'
+      ]
+    },
+    {
+      n: 7, title: 'Bridge & 클라이맥스 빌드', range: '77~88마디', page: '4~5쪽', bpm: 78,
+      dyn: 'p → f', dynClass: 'p', date: '12/15', color: '#3C86A8',
+      scene: 'm.77 “<b>12/15</b>”에서 <b>조용히</b> 다이나믹을 리셋! 그리고 m.87 <b>Ab7</b>이 불쑥 솟아오르며 파이널 코러스를 예고해요.',
+      notes: [
+        '<b>m.77 Bbm (12/15)</b>: 앞의 폭발을 확 내려놓고 <b>조용한 펄스</b>로 다이나믹 리셋! 왼손 펄스 오스티나토가 처음처럼 돌아와요.',
+        '<b>m.84~88 코드</b>: F7/A → Gb → Gb → <b>Ab7</b> → F7/A. m.87에서 <b>Ab7</b>이 등장해요!',
+        '<b>m.87 Ab7</b>: 원래 진행(Bbm–Gb–F7)에 없던 <b>라♭ 도미넌트 세븐(Ab–C–E♭–G♭)</b> — 전조 같은 상승 긴장감으로 파이널 코러스를 밀어 올려요.',
+        '<b>m.88 F7/A (12/21)</b>: 브레이크! 숨을 고른 뒤 파이널 코러스로 돌입하는 다리.'
+      ],
+      chords: ['F7/A', 'Gb', 'Ab7', 'F7/A'],
+      fingers: [
+        { hand: 'RH', label: '오른손', seqs: [[3, 2, 1]], note: 'm.85~86 셋잇단 연타' }
+      ],
+      pedal: '브릿지는 페달을 얇게! m.87 Ab7에서 화성이 바뀔 때 확실히 교체해 상승감을 살려요.',
+      teacher: ['12/15 (m.77)', '조용히 (m.77)', 'Ab7 (m.87)', '12/21 (m.88 브레이크)'],
+      tips: [
+        'm.77 “조용히”는 소리만 작게가 아니라 <b>느낌까지</b> 리셋 — 몸의 힘을 빼고 시작해요.',
+        'm.87 Ab7은 이 곡의 반전 카드! Ab7 코드 네 음을 천천히 짚어 보고 넘어가기.',
+        'm.88 브레이크에서 속도가 무너지지 않게 메트로놈 유지. 마지막 셋잇단 연타로 다음 코러스를 준비!'
+      ]
+    },
+    {
+      n: 8, title: 'Final Chorus & 엔딩', range: '89~104마디', page: '5쪽', bpm: 105,
+      dyn: 'ff', dynClass: 'f', date: '12/3', color: '#D99A1B', pattern: '158패턴',
+      scene: '에너지 <b>풀가동</b>! 158패턴이 다시 달리고 m.100에서 두 번째 양손 빌드업 — 그리고 <b>힘 있게 마무리</b>.',
+      notes: [
+        '<b>m.89~99</b>: Final Chorus — 158패턴 왼손 도약 반주에 오른손이 힘차게 얹혀요. 지금까지 다져 온 것을 그대로!',
+        '<b>m.100 F7</b>: <b>두 번째 양손 셋잇단 빌드업</b> — m.72 패턴 복습! 한 번 해 본 리듬이라 더 자연스러워요.',
+        '<b>m.101~104</b>: 힘 있게 마무리. 선생님 필기 “<b>12/3</b> 체크” — 마지막 F7 코드를 딱 정리하고 여운을 길게 늘이지 않아요.',
+        '104마디 끝 — 65 BPM에서 시작했다면, 이제 115의 스윙 위에서 완주!'
+      ],
+      chords: ['Bbm', 'Gb', 'F7/A', 'Bbm', 'F7'],
+      fingers: [],
+      pedal: 'm.100 빌드업에서도 페달은 마디 첫 박 교체. 마지막 m.104는 마지막 화음에서 페달을 깔끔하게 정리하며 끝내요.',
+      teacher: ['158패턴 풀가동', 'm.100 두 번째 빌드업 (m.72 복습)', '12/3 체크 — 힘 있게 마무리'],
+      tips: [
+        'm.100은 m.72를 떠올리며 — 같은 리듬, 더 자신 있게!',
+        'm.101~104는 속도가 앞서지 않게 메트로놈을 켜고. 마지막 화음까지 힘을 유지!',
+        '완주 후에는 녹음해서 들어 보기 — 스윙이 살아 있는지 확인!'
+      ]
+    }
+  ];
+
+  function chordsHtml(arr, small) {
+    var out = '<div class="chords-line"' + (small ? ' style="margin-top:0;"' : '') + '>';
+    arr.forEach(function (c, i) {
+      if (i > 0) out += '<span class="chord-arrow">→</span>';
+      var cls = c === 'Ab7' ? ' special' : (c === 'Bbm' ? ' primary' : '');
+      out += '<span class="chord-pill' + cls + '">' + c + '</span>';
+    });
+    return out + '</div>';
+  }
+  function finHtml(s) {
+    return s.seqs.map(function (seq) {
+      return '<span class="fin-seq">' + seq.map(function (num) { return '<span class="fin">' + num + '</span>'; }).join('') + '</span>';
+    }).join('<span class="fin-arrow">→</span>');
+  }
+  var PATTERN_STEPS = '<div class="p158-row">' +
+    '<span class="p158-step"><b>1</b>근음</span><span class="fin-arrow">→</span>' +
+    '<span class="p158-step"><b>5</b>5도</span><span class="fin-arrow">→</span>' +
+    '<span class="p158-step"><b>8</b>옥타브</span></div>';
+
+  function buildSections() {
+    var host = $('#secList');
+    var html = '';
+    SECS.forEach(function (s) {
+      var done = store.get('blv_sec_' + s.n, '0') === '1';
+      html += '<article class="sec-card' + (done ? ' done' : '') + '" data-sec="' + s.n + '" style="--sec:' + s.color + '">';
+      html += '<button class="sec-head" type="button" aria-expanded="false" aria-controls="secBody' + s.n + '" id="secHead' + s.n + '">';
+      html += '<span class="sec-num">' + s.n + '</span>';
+      html += '<span class="sec-head-main"><span class="sec-title">' + s.title + '</span>';
+      html += '<span class="sec-meta"><span class="sec-range">' + s.range + ' · ' + s.page + '</span>';
+      html += '<span class="dyn-pill ' + s.dynClass + '">' + s.dyn + '</span>';
+      if (s.date) html += '<span class="date-pill">✎ ' + s.date + '</span>';
+      if (s.pattern) html += '<span class="dyn-pill pat">' + s.pattern + '</span>';
+      html += '<span class="dyn-pill" style="background:var(--good-soft);border-color:transparent;color:var(--good);" data-done-chip>✓ 완료</span></span></span>';
+      html += '<span class="sec-chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+      html += '</button>';
+
+      html += '<div class="sec-body" id="secBody' + s.n + '" role="region" aria-labelledby="secHead' + s.n + '" hidden>';
+      html += '<p class="sec-scene">' + s.scene + '</p>';
+      html += '<div class="sec-grid">';
+
+      // left column
+      html += '<div>';
+      html += '<div class="sub-h">악보에서 확인할 것 · <span style="color:' + s.color + ';">' + s.dyn + '</span></div>';
+      html += '<ul class="score-notes">' + s.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>';
+      html += '<div class="sub-h">코드 진행</div>';
+      html += chordsHtml(s.chords, true);
+      html += '<div class="teacher"><div class="t-label">✎ 선생님 필기' + (s.date ? ' · ' + s.date + ' 수업' : '') + '</div><div class="t-notes">' + s.teacher.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div></div>';
+      html += '</div>';
+
+      // right column
+      html += '<div>';
+      if (s.fingers && s.fingers.length) {
+        html += '<div class="sub-h">손가락 번호</div><div class="fin-group">';
+        s.fingers.forEach(function (f) {
+          html += '<div class="fin-row"><span class="hand-tag ' + (f.hand === 'RH' ? 'rh' : 'lh') + '">' + f.label + '</span>' + finHtml(f) +
+            (f.note ? '<span class="fin-note">' + f.note + '</span>' : '') + '</div>';
+        });
+        html += '</div>';
+      }
+      if (s.pattern) {
+        html += '<div class="sub-h">' + s.pattern + '</div>' + PATTERN_STEPS;
+      }
+      html += '<div class="sub-h">페달</div><div class="tip-box">' + s.pedal + '</div>';
+      html += '<div class="sub-h">연습 팁</div><ul class="sec-tips">' + s.tips.map(function (t, i) { return '<li><span class="n">' + (i + 1) + '</span><span>' + t + '</span></li>'; }).join('') + '</ul>';
+      html += '</div>';
+
+      html += '</div>'; // sec-grid
+
+      html += '<div class="sec-actions">';
+      html += '<label class="check-row"><input type="checkbox" data-sec-done="' + s.n + '"' + (done ? ' checked' : '') + '><span class="cbox"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ctext"><b>이 구간 완료!</b></span></label>';
+      html += '<button class="btn flame" type="button" data-set-bpm="' + s.bpm + '" data-sec-n="' + s.n + '">♩=' + s.bpm + ' 메트로놈 설정</button>';
+      html += '</div>';
+      html += '</div></article>';
+    });
+    host.innerHTML = html;
+
+    $$('.sec-head', host).forEach(function (h) {
+      h.addEventListener('click', function () {
+        var card = h.parentNode;
+        var body = $('.sec-body', card);
+        var open = h.getAttribute('aria-expanded') === 'true';
+        $$('.sec-card', host).forEach(function (c) {
+          if (c !== card) {
+            $('.sec-head', c).setAttribute('aria-expanded', 'false');
+            $('.sec-body', c).hidden = true;
+          }
+        });
+        h.setAttribute('aria-expanded', open ? 'false' : 'true');
+        body.hidden = open;
+        if (!open) sstore.set('blv_open_sec', card.getAttribute('data-sec'));
+      });
+    });
+    $$('input[data-sec-done]', host).forEach(function (inp) {
+      inp.addEventListener('change', function () {
+        var n = inp.getAttribute('data-sec-done');
+        store.set('blv_sec_' + n, inp.checked ? '1' : '0');
+        var card = inp.closest('.sec-card');
+        card.classList.toggle('done', inp.checked);
+        updateSecProgress();
+        if (inp.checked) toast(n + '구간 완료! 🔥 다음 구간으로');
+      });
+    });
+    $$('[data-set-bpm]', host).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var bpmV = parseInt(b.getAttribute('data-set-bpm'), 10);
+        var sn = b.getAttribute('data-sec-n');
+        setBpm(bpmV, true);
+        selectTab('metro', { scroll: true });
+        toast(sn + '구간 권장 템포 ♩=' + bpmV + ' — 시작 버튼을 눌러요');
+      });
+    });
+
+    var savedOpen = sstore.get('blv_open_sec', '1');
+    var openCard = $('.sec-card[data-sec="' + savedOpen + '"]', host) || $('.sec-card', host);
+    if (openCard) {
+      $('.sec-head', openCard).setAttribute('aria-expanded', 'true');
+      $('.sec-body', openCard).hidden = false;
+    }
+    updateSecProgress();
+  }
+
+  function updateSecProgress() {
+    var done = 0;
+    SECS.forEach(function (s) { if (store.get('blv_sec_' + s.n, '0') === '1') done++; });
+    var pct = Math.round(done / SECS.length * 100);
+    var bar = $('#secBar'); if (bar) bar.style.width = pct + '%';
+    var txt = $('#secTxt'); if (txt) txt.textContent = done + ' / ' + SECS.length + ' 완료';
+    $$('.sec-card').forEach(function (c) {
+      var n = c.getAttribute('data-sec');
+      var on = store.get('blv_sec_' + n, '0') === '1';
+      c.classList.toggle('done', on);
+      var chip = $('[data-done-chip]', c); if (chip) chip.style.display = on ? '' : 'none';
+    });
+  }
+
+  /* ───────────── plan checklist ───────────── */
+  function updatePlanProgress() {
+    var total = 14, done = 0;
+    for (var i = 1; i <= total; i++) if (store.get('blv_plan_' + i, '0') === '1') done++;
+    var bar = $('#planBar'); if (bar) bar.style.width = Math.round(done / total * 100) + '%';
+    var txt = $('#planTxt'); if (txt) txt.textContent = done + ' / ' + total;
+    return { done: done, total: total };
+  }
+  $$('input[data-store]').forEach(function (inp) {
+    var key = inp.getAttribute('data-store');
+    inp.checked = store.get(key, '0') === '1';
+    inp.addEventListener('change', function () {
+      store.set(key, inp.checked ? '1' : '0');
+      var st = updatePlanProgress();
+      if (inp.checked && st.done === st.total) toast('2주 플랜 14개 모두 완료! 🔥 원곡 템포에 도전해 봐요');
+    });
+  });
+  updatePlanProgress();
+
+  /* ───────────── audio core ───────────── */
+  var AUDIO = { ac: null, ok: !!(window.AudioContext || window.webkitAudioContext) };
+  function ensureAudio() {
+    if (AUDIO.ac) return AUDIO.ac;
+    if (!AUDIO.ok) return null;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      AUDIO.ac = new AC();
+    } catch (e) { AUDIO.ac = null; AUDIO.ok = false; }
+    return AUDIO.ac;
+  }
+  function mNow() { return AUDIO.ac ? AUDIO.ac.currentTime : (performance.now() / 1000); }
+  function withAudio(cb) {
+    var ac = ensureAudio();
+    if (ac && ac.state === 'suspended') {
+      var p = ac.resume();
+      if (p && p.then) p.then(cb, cb); else cb();
+    } else cb();
+  }
+  function clickTone(t, freq, vol, dur) {
+    var ac = AUDIO.ac;
+    if (!ac) return;
+    var o = ac.createOscillator();
+    var g = ac.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    g.connect(ac.destination);
+    o.start(t);
+    o.stop(t + dur + 0.04);
+  }
+  function noteTone(t, freq, vol, dur) {
+    var ac = AUDIO.ac;
+    if (!ac) return;
+    var o = ac.createOscillator();
+    var g = ac.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    g.connect(ac.destination);
+    o.start(t);
+    o.stop(t + dur + 0.05);
+  }
+
+  /* ───────────── tempo state & stairs ───────────── */
+  var bpm = 92;
+  var SWING = store.get('blv_swing', '1') === '1';
+  var OFFBEAT = store.get('blv_offbeat', '1') === '1';
+  var ACCENT = store.get('blv_accent', '1') === '1';
+  var TAGS = {
+    65: '초견 · 정확도 — 손 자리부터',
+    78: '손가락 자리 익히기',
+    92: '리듬 안정 · 양손 합주',
+    105: '스윙 감각 — 원곡 직전',
+    115: '목표 템포! 원곡 ♩=115'
+  };
+
+  function syncStairs() {
+    $$('#stairs .stair').forEach(function (s) {
+      s.classList.toggle('on', parseInt(s.getAttribute('data-bpm'), 10) === bpm);
+    });
+  }
+  $$('#stairs .stair').forEach(function (s) {
+    s.addEventListener('click', function () {
+      setBpm(parseInt(s.getAttribute('data-bpm'), 10), true);
+      selectTab('metro', { scroll: true });
+      toast('템포 ♩=' + bpm + '로 설정했어요');
+    });
+  });
+
+  function setBpm(v, save) {
+    v = Math.max(50, Math.min(130, Math.round(v)));
+    bpm = v;
+    var num = $('#bpmNum'); if (num) num.textContent = String(v);
+    var rng = $('#bpmRange'); if (rng) rng.value = String(v);
+    var trB = $('#trBpm'); if (trB) trB.textContent = String(v);
+    var tag = $('#bpmTag');
+    if (tag) tag.textContent = TAGS[v] || (v < 78 ? '아주 느리게 — 자리 확인' : (v < 105 ? '연습 템포' : (v < 115 ? '스윙 감각 올리기' : (v === 115 ? TAGS[115] : '목표보다 빠르게!'))));
+    var sub = $('#bpmSub');
+    if (sub) {
+      if (v === 115) sub.textContent = '목표 템포 달성! 🎉';
+      else if (v < 115) sub.textContent = '목표(♩=115)보다 ' + (115 - v) + ' 느림';
+      else sub.textContent = '목표(♩=115)보다 ' + (v - 115) + ' 빠름';
+    }
+    $$('#presets .preset').forEach(function (p) {
+      p.classList.toggle('on', parseInt(p.getAttribute('data-bpm'), 10) === v);
+    });
+    syncStairs();
+    if (save) store.set('blv_bpm', String(v));
+  }
+  $('#bpmRange').addEventListener('input', function (e) { setBpm(parseInt(e.target.value, 10), true); });
+  $$('#presets .preset').forEach(function (p) {
+    p.addEventListener('click', function () { setBpm(parseInt(p.getAttribute('data-bpm'), 10), true); });
+  });
+
+  /* ───────────── metronome (straight / swing) ───────────── */
+  var metro = { running: false, timer: null, raf: null, nextT: 0, beat: 0, queue: [] };
+  var beatDots = $$('#beatRow .beat-dot');
+  var subCells = [];
+
+  function buildSubCells() {
+    var row = $('#subRow');
+    if (!row) return;
+    var n = SWING ? 12 : 8;
+    row.style.gridTemplateColumns = 'repeat(' + n + ', minmax(0, 1fr))';
+    var h = '';
+    var b, i;
+    if (SWING) {
+      for (b = 0; b < 4; b++) {
+        i = b * 3;
+        h += '<span class="sub-cell hit' + (b === 0 ? ' down' : '') + '" data-i="' + i + '">' + (b + 1) + '</span>';
+        h += '<span class="sub-cell ghost" data-i="' + (i + 1) + '">·</span>';
+        h += '<span class="sub-cell hit" data-i="' + (i + 2) + '">♪</span>';
+      }
+    } else {
+      for (b = 0; b < 4; b++) {
+        i = b * 2;
+        h += '<span class="sub-cell hit' + (b === 0 ? ' down' : '') + '" data-i="' + i + '">' + (b + 1) + '</span>';
+        h += '<span class="sub-cell hit" data-i="' + (i + 1) + '">♪</span>';
+      }
+    }
+    row.innerHTML = h;
+    subCells = $$('.sub-cell', row);
+  }
+  function subIndex(ev) {
+    if (ev.sw) return ev.beat * 3 + (ev.kind === 'beat' ? 0 : 2);
+    return ev.beat * 2 + (ev.kind === 'beat' ? 0 : 1);
+  }
+  function paintMetro(ev) {
+    beatDots.forEach(function (d, i) { d.classList.toggle('on', i === ev.beat); });
+    var si = subIndex(ev);
+    subCells.forEach(function (c, i) { c.classList.toggle('on', i === si); });
+    var L = $('#swLong'), S = $('#swShort');
+    if (L && S) {
+      if (ev.kind === 'beat') { L.classList.add('on'); S.classList.remove('on'); }
+      else { L.classList.remove('on'); S.classList.add('on'); }
+    }
+  }
+  function clearMetroPaint() {
+    beatDots.forEach(function (d) { d.classList.remove('on'); });
+    subCells.forEach(function (c) { c.classList.remove('on'); });
+    var L = $('#swLong'), S = $('#swShort');
+    if (L) L.classList.remove('on');
+    if (S) S.classList.remove('on');
+  }
+  function metroUi() {
+    var btnS = $('#btnMetroStart'), btnX = $('#btnMetroStop');
+    if (metro.running) {
+      btnS.textContent = '▶ 진행 중…';
+      btnS.style.opacity = '.6';
+      btnX.disabled = false; btnX.style.opacity = '1';
+    } else {
+      btnS.textContent = '▶ 시작';
+      btnS.style.opacity = '1';
+      btnX.disabled = true; btnX.style.opacity = '.5';
+    }
+  }
+  function scheduleMetro() {
+    var now = mNow();
+    var sec = 60 / bpm;
+    if (metro.nextT < now - 0.5) metro.nextT = now + 0.05;
+    while (metro.nextT < now + 0.14) {
+      var t = Math.max(metro.nextT, now + 0.005);
+      var acc = ACCENT && metro.beat === 0;
+      clickTone(t, acc ? 1568 : (metro.beat === 0 ? 1175 : 988), acc ? 0.9 : (metro.beat === 0 ? 0.65 : 0.5), 0.06);
+      metro.queue.push({ beat: metro.beat, kind: 'beat', sw: SWING, t: t });
+      if (OFFBEAT) {
+        var offT = t + sec * (SWING ? 2 / 3 : 1 / 2);
+        clickTone(offT, SWING ? 880 : 784, 0.26, 0.038);
+        metro.queue.push({ beat: metro.beat, kind: 'off', sw: SWING, t: offT });
+      }
+      metro.beat = (metro.beat + 1) % 4;
+      metro.nextT += sec;
+    }
+  }
+  function startMetro() {
+    if (metro.running) return;
+    stopTrainer();
+    stopPattern();
+    ensureAudio();
+    if (!AUDIO.ok) $('#audioWarn').classList.add('show');
+    withAudio(function () {
+      if (metro.running) return;
+      metro.running = true;
+      metro.queue = []; metro.beat = 0;
+      metro.nextT = mNow() + 0.09;
+      scheduleMetro();
+      metro.timer = setInterval(scheduleMetro, 25);
+      var loop = function () {
+        if (!metro.running) return;
+        var now = mNow();
+        var last = null;
+        while (metro.queue.length && metro.queue[0].t <= now) last = metro.queue.shift();
+        if (last) paintMetro(last);
+        metro.raf = requestAnimationFrame(loop);
+      };
+      metro.raf = requestAnimationFrame(loop);
+      metroUi();
+    });
+  }
+  function stopMetro() {
+    metro.running = false;
+    clearInterval(metro.timer); metro.timer = null;
+    if (metro.raf) cancelAnimationFrame(metro.raf);
+    metro.raf = null; metro.queue = [];
+    clearMetroPaint();
+    metroUi();
+  }
+  $('#btnMetroStart').addEventListener('click', startMetro);
+  $('#btnMetroStop').addEventListener('click', stopMetro);
+
+  function setSwing(on, save) {
+    SWING = !!on;
+    if (save !== false) store.set('blv_swing', SWING ? '1' : '0');
+    $$('.seg-btn').forEach(function (b) {
+      var o = (b.getAttribute('data-mode') === 'swing') === SWING;
+      b.classList.toggle('on', o);
+      b.setAttribute('aria-pressed', o ? 'true' : 'false');
+    });
+    var L = $('#swLong'), S = $('#swShort');
+    if (L && S) { L.style.flexGrow = SWING ? '2' : '1'; S.style.flexGrow = '1'; }
+    var cap = $('#swingCap');
+    if (cap) cap.textContent = SWING ? '스윙 2:1 — 길게(2/3) → 짧게(1/3), ♪♪ = ♩³♪' : '직박 1:1 — 두 8분음표를 똑같이 반으로';
+    buildSubCells();
+    if (!metro.running) clearMetroPaint();
+  }
+  $$('.seg-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setSwing(b.getAttribute('data-mode') === 'swing');
+      toast(SWING ? '스윙(2:1) 모드 — 길게–짧게!' : '직박(1:1) 모드 — 반반 똑같이!');
+    });
+  });
+  $('#chkOffbeat').addEventListener('change', function (e) {
+    OFFBEAT = e.target.checked;
+    store.set('blv_offbeat', OFFBEAT ? '1' : '0');
+  });
+  $('#chkAccent').addEventListener('change', function (e) {
+    ACCENT = e.target.checked;
+    store.set('blv_accent', ACCENT ? '1' : '0');
+    beatDots[0].classList.toggle('accent', ACCENT);
+  });
+
+  /* ───────────── 3-2-1 trainer ───────────── */
+  var trainer = { running: false, timer: null, raf: null, nextT: 0, beat: 0, queue: [] };
+  function scheduleTrainer() {
+    var now = mNow();
+    var sec = 60 / bpm;
+    if (trainer.nextT < now - 0.5) trainer.nextT = now + 0.05;
+    while (trainer.nextT < now + 0.14) {
+      for (var k = 0; k < 3; k++) {
+        var t = Math.max(trainer.nextT + k * sec / 3, now + 0.005);
+        clickTone(t, k === 0 ? 1318 : 988, k === 0 ? 0.7 : 0.4, 0.055);
+        trainer.queue.push({ k: k, beat: trainer.beat, t: t });
+      }
+      trainer.beat = (trainer.beat + 1) % 4;
+      trainer.nextT += sec;
+    }
+  }
+  function paintTrainer(ev) {
+    $$('#fingRow .fing-big').forEach(function (d, i) { d.classList.toggle('on', i === ev.k); });
+  }
+  function clearTrainerPaint() {
+    $$('#fingRow .fing-big').forEach(function (d) { d.classList.remove('on'); });
+  }
+  function trainerUi() {
+    var btn = $('#btnTrainer');
+    btn.textContent = trainer.running ? '■ 3-2-1 연타 멈추기' : '▶ 3-2-1 연타 듣기';
+    var msg = $('#trainerMsg');
+    if (!trainer.running) { if (msg.textContent) msg.textContent = ''; }
+    else msg.textContent = '3 → 2 → 1 연타 중 ♩=' + bpm + ' — 손가락 3·2·1 순서로!';
+  }
+  function startTrainer() {
+    if (trainer.running) return;
+    stopMetro();
+    stopPattern();
+    ensureAudio();
+    if (!AUDIO.ok) $('#audioWarn').classList.add('show');
+    withAudio(function () {
+      if (trainer.running) return;
+      trainer.running = true;
+      trainer.queue = []; trainer.beat = 0;
+      trainer.nextT = mNow() + 0.09;
+      scheduleTrainer();
+      trainer.timer = setInterval(scheduleTrainer, 25);
+      var loop = function () {
+        if (!trainer.running) return;
+        var now = mNow();
+        var last = null;
+        while (trainer.queue.length && trainer.queue[0].t <= now) last = trainer.queue.shift();
+        if (last) paintTrainer(last);
+        trainer.raf = requestAnimationFrame(loop);
+      };
+      trainer.raf = requestAnimationFrame(loop);
+      trainerUi();
+    });
+  }
+  function stopTrainer() {
+    if (!trainer.running) { clearTrainerPaint(); trainerUi(); return; }
+    trainer.running = false;
+    clearInterval(trainer.timer); trainer.timer = null;
+    if (trainer.raf) cancelAnimationFrame(trainer.raf);
+    trainer.raf = null; trainer.queue = [];
+    clearTrainerPaint();
+    trainerUi();
+  }
+  $('#btnTrainer').addEventListener('click', function () {
+    if (trainer.running) stopTrainer(); else startTrainer();
+  });
+
+  /* ───────────── 158 pattern player ───────────── */
+  var P158_FREQ = [116.54, 174.61, 233.08];
+  var pattern = { running: false, timer: null, raf: null, nextT: 0, step: 0, queue: [] };
+  function schedulePattern() {
+    var now = mNow();
+    var sec = 60 / bpm;
+    if (pattern.nextT < now - 0.5) pattern.nextT = now + 0.05;
+    while (pattern.nextT < now + 0.14) {
+      var t = Math.max(pattern.nextT, now + 0.005);
+      noteTone(t, P158_FREQ[pattern.step], 0.5, 0.42);
+      pattern.queue.push({ step: pattern.step, t: t });
+      pattern.step = (pattern.step + 1) % 3;
+      pattern.nextT += sec;
+    }
+  }
+  function paintPattern(ev) {
+    $$('#p158Tiles .p158-tile').forEach(function (d, i) { d.classList.toggle('on', i === ev.step); });
+  }
+  function clearPatternPaint() {
+    $$('#p158Tiles .p158-tile').forEach(function (d) { d.classList.remove('on'); });
+  }
+  function patternUi() {
+    var btn = $('#btnP158');
+    btn.textContent = pattern.running ? '■ 158 패턴 멈추기' : '▶ 158 패턴 듣기';
+    var msg = $('#p158Msg');
+    if (!pattern.running) { if (msg.textContent) msg.textContent = ''; }
+    else msg.textContent = '근음(1) → 5도(5) → 옥타브(8) · ♩=' + bpm;
+  }
+  function startPattern() {
+    if (pattern.running) return;
+    stopMetro();
+    stopTrainer();
+    ensureAudio();
+    if (!AUDIO.ok) $('#audioWarn').classList.add('show');
+    withAudio(function () {
+      if (pattern.running) return;
+      pattern.running = true;
+      pattern.queue = []; pattern.step = 0;
+      pattern.nextT = mNow() + 0.09;
+      schedulePattern();
+      pattern.timer = setInterval(schedulePattern, 25);
+      var loop = function () {
+        if (!pattern.running) return;
+        var now = mNow();
+        var last = null;
+        while (pattern.queue.length && pattern.queue[0].t <= now) last = pattern.queue.shift();
+        if (last) paintPattern(last);
+        pattern.raf = requestAnimationFrame(loop);
+      };
+      pattern.raf = requestAnimationFrame(loop);
+      patternUi();
+    });
+  }
+  function stopPattern() {
+    if (!pattern.running) { clearPatternPaint(); patternUi(); return; }
+    pattern.running = false;
+    clearInterval(pattern.timer); pattern.timer = null;
+    if (pattern.raf) cancelAnimationFrame(pattern.raf);
+    pattern.raf = null; pattern.queue = [];
+    clearPatternPaint();
+    patternUi();
+  }
+  $('#btnP158').addEventListener('click', function () {
+    if (pattern.running) stopPattern(); else startPattern();
+  });
+
+  function initMetroPrefs() {
+    if (!AUDIO.ok) $('#audioWarn').classList.add('show');
+    var savedBpm = parseInt(store.get('blv_bpm', '92'), 10);
+    if (isNaN(savedBpm)) savedBpm = 92;
+    $('#chkOffbeat').checked = OFFBEAT;
+    $('#chkAccent').checked = ACCENT;
+    beatDots[0].classList.toggle('accent', ACCENT);
+    setSwing(SWING, false);
+    metroUi();
+    trainerUi();
+    patternUi();
+    setBpm(savedBpm, false);
+  }
+
+  /* ───────────── focus timer ───────────── */
+  var timer = { total: 180, remain: 180, running: false, endAt: 0, int: null };
+  var RING_C = 326.73;
+
+  function chime() {
+    var ac = ensureAudio();
+    if (!ac) return;
+    var play = function () {
+      var t0 = ac.currentTime + 0.02;
+      [659.3, 784, 1046.5].forEach(function (f, i) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sine'; o.frequency.setValueAtTime(f, t0 + i * 0.17);
+        g.gain.setValueAtTime(0.0001, t0 + i * 0.17);
+        g.gain.exponentialRampToValueAtTime(0.32, t0 + i * 0.17 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + i * 0.17 + 0.5);
+        o.connect(g); g.connect(ac.destination);
+        o.start(t0 + i * 0.17); o.stop(t0 + i * 0.17 + 0.55);
+      });
+    };
+    if (ac.state === 'suspended') { var p = ac.resume(); if (p && p.then) p.then(play, play); else play(); }
+    else play();
+  }
+
+  function renderTimer() {
+    var sec = Math.max(0, Math.ceil(timer.remain));
+    var mm = Math.floor(sec / 60), ss = sec % 60;
+    $('#timerTime').textContent = (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss;
+    var fg = $('#ringFg');
+    if (fg) fg.style.strokeDashoffset = String(RING_C * (1 - (timer.total ? timer.remain / timer.total : 0)));
+    $('#timerLbl').textContent = (timer.total / 60) + '분 집중' + (timer.running ? ' 중' : (timer.remain < timer.total ? ' 일시정지' : ''));
+    $('#btnTimerToggle').textContent = timer.running ? '일시정지' : (timer.remain < timer.total && timer.remain > 0 ? '이어서' : '시작');
+  }
+  function tickTimer() {
+    var left = (timer.endAt - Date.now()) / 1000;
+    if (left <= 0) {
+      timer.remain = 0; timer.running = false;
+      clearInterval(timer.int); timer.int = null;
+      renderTimer();
+      $('#timerMsg').textContent = (timer.total / 60) + '분 집중 완료! 물 한 모금 쉬고 다음 구간으로 🔥';
+      chime();
+      return;
+    }
+    timer.remain = left;
+    renderTimer();
+  }
+  function toggleTimer() {
+    if (timer.running) {
+      timer.running = false;
+      clearInterval(timer.int); timer.int = null;
+      timer.remain = Math.max(0, (timer.endAt - Date.now()) / 1000);
+    } else {
+      if (timer.remain <= 0.05) timer.remain = timer.total;
+      timer.running = true;
+      timer.endAt = Date.now() + timer.remain * 1000;
+      timer.int = setInterval(tickTimer, 250);
+      $('#timerMsg').textContent = '';
+    }
+    renderTimer();
+  }
+  function resetTimer() {
+    timer.running = false;
+    clearInterval(timer.int); timer.int = null;
+    timer.remain = timer.total;
+    $('#timerMsg').textContent = '';
+    renderTimer();
+  }
+  function setTimerMin(min) {
+    timer.total = min * 60; timer.remain = timer.total;
+    timer.running = false; clearInterval(timer.int); timer.int = null;
+    $$('.tchip').forEach(function (c) { c.classList.toggle('on', parseInt(c.getAttribute('data-min'), 10) === min); });
+    $('#timerMsg').textContent = '';
+    renderTimer();
+  }
+  $$('.tchip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      if (timer.running) toast('타이머를 멈추고 시간을 바꿨어요');
+      setTimerMin(parseInt(c.getAttribute('data-min'), 10));
+    });
+  });
+  $('#btnTimerToggle').addEventListener('click', toggleTimer);
+  $('#btnTimerReset').addEventListener('click', resetTimer);
+
+  /* ───────────── quiz ───────────── */
+  var QUIZ = [
+    { tag: '조성', q: '이 곡의 조표(♭ 5개)가 가리키는 조성은 무엇인가요?', opts: ['B♭ 장조', 'B♭ 단조 (내림나단조)', 'E♭ 단조', 'F 단조'], a: 1,
+      ex: '조표에 ♭이 5개(시♭·미♭·라♭·레♭·솔♭)면 B♭ 단조예요. 곡은 Bbm 코드로 시작하고 Bbm으로 돌아오며 B♭ 단조의 색을 냅니다.' },
+    { tag: '조표', q: 'B♭ 단조의 조표 ♭ 5개는 어느 음들인가요?', opts: ['시♭·미♭·라♭·레♭·솔♭', '시♭·미♭·라♭·레♭·도♭', '시♭·미♭·파♯·도♯·솔♯', '시♭·미♭·라♭·레♭·파♭'], a: 0,
+      ex: '♭이 붙는 순서는 시–미–라–레–솔! 그래서 시♭·미♭·라♭·레♭·솔♭ 5개예요. 이 다섯 음은 곡 내내 ♭으로 연주돼요.' },
+    { tag: '스윙', q: '악보 맨 위의 스윙 표시 (♪♪ = ♩³♪) 는 무엇을 뜻하나요?', opts: ['두 8분음표를 똑같이 반반(1:1)으로', '두 8분음표를 길게–짧게(2:1)로, 셋잇단 느낌으로', '두 8분음표를 짧게–길게(1:2)로', '셋잇단 세 음을 한꺼번에'], a: 1,
+      ex: '스윙(셋잇단 느낌)! 두 8분음표를 셋잇단으로 나눠 앞은 길게(2/3), 뒤는 짧게(1/3)로 굴려요. 메트로놈 탭의 직박 ↔ 스윙 토글로 귀에 익혀 보세요.' },
+    { tag: '템포', q: '이 곡의 목표 템포는 몇인가요?', opts: ['♩ = 92', '♩ = 105', '♩ = 115', '♩ = 130'], a: 2,
+      ex: '악보에 ♩ = 115로 적혀 있어요. 이 레슨에서는 65 → 78 → 92 → 105 → 115 다섯 계단으로 올라가요.' },
+    { tag: '템포', q: '이 레슨의 템포 계단에서 가장 처음 단계는?', opts: ['♩ = 50', '♩ = 65', '♩ = 78', '♩ = 92'], a: 1,
+      ex: '65에서 시작해요! 초견·정확도를 먼저 잡고, 손가락 자리(78) → 리듬(92) → 스윙 감각(105) → 목표 115 순서로 올라가요.' },
+    { tag: '코드', q: '이 곡의 기본 코드 진행은 무엇인가요?', opts: ['Bbm – Gb – F7/A – Bbm', 'Bbm – E♭ – A♭ – D♭', 'Bbm – Gb – A♭7 – F7', 'Gb – Bbm – F7 – Cm'], a: 0,
+      ex: 'Bbm – Gb – F7/A – Bbm! 이 네 코드가 곡 대부분을 순환해요. 브릿지 빌드업 m.87에서만 Ab7이 깜짝 등장합니다.' },
+    { tag: '코드', q: 'F7/A에서 왼손에 나오는 “제자리표” 음은 무엇인가요?', opts: ['A♭ (라♭)', 'A♮ (라)', 'B♭ (시♭)', 'G♭ (솔♭)'], a: 1,
+      ex: '조표의 ♭5개 때문에 원래 A는 A♭이지만, F7/A에서는 제자리표 A♮(라)를 쳐요! 왼손 3번 손가락으로 정확히 짚어요.' },
+    { tag: '코드', q: '“F7/A”라는 코드 표기는 무엇을 뜻하나요?', opts: ['F7 화음을 A(라)를 가장 낮은 음으로 두고 전위한 코드', 'F7과 A 코드를 반씩 나눠 치는 것', 'F♯7 화음', 'F7 화음을 한 옥타브 위로 올린 것'], a: 0,
+      ex: '“/A”는 베이스 음이 A라는 뜻(전위). F7 화음을 A(라)를 가장 낮은 음으로 두고 쳐요. 그래서 왼손에 A♮가 나옵니다.' },
+    { tag: '브릿지', q: '브릿지 빌드업 m.87에서 새로 등장하는 코드는?', opts: ['Gb7', 'Ab7', 'Db7', 'Cm7'], a: 1,
+      ex: 'Ab7! 원래 진행에 없던 Ab7이 m.87에서 솟아오르며 전조 같은 상승 긴장감을 만들어요.' },
+    { tag: '브릿지', q: 'Ab7 코드를 이루는 네 음은?', opts: ['A♭ – C – E♭ – G♭', 'A♭ – C – E♭ – G', 'A♭ – B♭ – D♭ – F', 'A – C♯ – E – G♭'], a: 0,
+      ex: 'Ab7 = A♭(근음) – C(3도) – E♭(5도) – G♭(♭7). ♭7의 G♭이 있어서 다음 F7로 강하게 끌려가는 소리가 나요.' },
+    { tag: '구조', q: '이 곡의 전체 마디 수와 페이지 수는?', opts: ['28마디 · 2쪽', '64마디 · 3쪽', '104마디 · 5쪽', '120마디 · 6쪽'], a: 2,
+      ex: '104마디, 5페이지예요. 8구간으로 나눠 연습하면 한 번에 전부 보지 않아도 돼요.' },
+    { tag: '158패턴', q: '선생님이 “158패턴”이라 적은 왼손 반주의 모양은?', opts: ['근음(1) – 5도(5) – 옥타브(8)로 도약하는 반주', '1번 손가락으로 5번, 8번 음을 치는 것', '8분음표 다섯 개를 한 박에 치는 것', '158 BPM에 맞춘 반주'], a: 0,
+      ex: '근음(1) → 5도(5) → 옥타브(8)! Bbm이면 시♭ → 파 → 시♭(옥타브) 순서로 펼쳐요. 손목을 낮게, 간격은 일정하게!' },
+    { tag: '필기', q: 'm.32 F7에 적힌 “자리” 필기는 무엇을 하라는 뜻일까요?', opts: ['박자를 세는 자리를 바꾸기', '왼손의 손 자리를 옮겨 새 위치를 잡기', '페달을 밟는 자리를 옮기기', '곡의 시작 자리로 돌아가기'], a: 1,
+      ex: 'm.32 F7에서 왼손(손 자리)이 이동해요! 다음 코드 Gb를 칠 자리를 미리 잡아 두라는 필기예요.' },
+    { tag: '필기', q: 'm.64 F7에 적힌 “미끄러지지 x” 필기는?', opts: ['검은건반을 칠 때 손가락이 건반 사이로 미끄러지지 않게 정확히 짚기', '페달을 미끄러지듯 길게 밟기', '손을 미끄러지듯 부드럽게 이동하기', '템포를 점점 빠르게 하지 않기'], a: 0,
+      ex: 'F7의 검은건반을 칠 때 손가락이 건반 사이로 미끄러지지 않게! 손가락 첫 마디를 세워 정확히 “콕” 짚어요.' },
+    { tag: '필기', q: 'm.37 Bbm에 적힌 “간격유지” 필기는 무엇을 지키라는 걸까요?', opts: ['셋잇단 세 음의 시간 간격', '왼손 도약(158패턴)의 옥타브 간격', '보표와 보표 사이의 간격', '페달을 바꾸는 간격'], a: 1,
+      ex: '158패턴으로 도약할 때 옥타브 간격을 끝까지 일정하게 유지하라는 필기예요. “끝까지 음 챙겨서”와 함께 기억해요!' },
+    { tag: '하이라이트', q: 'm.72 F7에서 벌어지는, 곡의 가장 큰 하이라이트는?', opts: ['양손이 같은 리듬으로 셋잇단을 쌓는 싱코페이션 유니즌 빌드업', '갑자기 멈췄다가 혼자 피아노 치기', '왼손만 쉬고 오른손만 치기', '템포가 절반으로 느려지기'], a: 0,
+      ex: 'm.72는 양손 싱코페이션 셋잇단 유니즌 빌드업! 분홍 큰 동그라미로 표시된 곡의 정점이에요. m.100에서 한 번 더 나옵니다.' },
+    { tag: '필기', q: 'm.1~4 연타에 3-2-1 손가락을 적은 이유는?', opts: ['손가락을 3-2-1로 바꿔 가며 손목 힘을 빼고 가볍게 연타하기 위해', '3번 손가락만 계속 쓰라는 뜻', '3박–2박–1박으로 세라는 뜻', '세 번 치고 두 번 쉬라는 뜻'], a: 0,
+      ex: '3-2-1 손가락 교체로 손목 힘을 빼고 가볍게 연타해요. 한 손가락만 반복하면 금방 뻣뻣해지고 빨라지지 않아요.' },
+    { tag: '필기', q: 'm.77 Bbm(12/15)에서 해야 하는 것은?', opts: ['앞의 폭발에서 확 내려놓고 조용한 펄스로 다이나믹을 리셋', '더 크게 폭발하기', '템포를 2배로 올리기', '페달을 계속 밟고 있기'], a: 0,
+      ex: '“12/15” 필기와 “조용히” — 브릿지에 들어서며 다시 조용한 펄스로 다이나믹을 리셋해요. 그리고 m.87 Ab7에서 다시 솟아올라요.' },
+    { tag: '구조', q: 'm.100 F7에서 다시 나오는 패턴은?', opts: ['m.72의 양손 셋잇단 빌드업', 'm.1의 오른손 단음 연타', 'm.60의 왼손 5/1 자리 바꾸기', 'm.15의 “길게” 멜로디'], a: 0,
+      ex: 'm.100은 m.72 패턴 복습! 두 번째 양손 셋잇단 빌드업으로 파이널 코러스의 에너지를 최대로 올립니다.' },
+    { tag: '이론', q: '악보에 A#과 Bb이 섞여 나와요. 피아노에서 이 두 음은?', opts: ['같은 검은 건반 (이명동음)', '서로 다른 두 개의 검은 건반', 'A#은 흰 건반, Bb은 검은 건반', 'Bb이 A#보다 반음 높다'], a: 0,
+      ex: 'A#과 Bb은 피아노에서 같은 검은 건반이에요(이명동음). B♭ 단조 조표 안에서 같은 음을 다르게 적은 것뿐이라 당황하지 않아도 돼요!' }
+  ];
+  var RANDOM_COUNT = 10;
+  var quizMode = store.get('blv_quiz_mode', 'random') === 'seq' ? 'seq' : 'random';
+  var quiz = { list: [], idx: 0, score: 0, answered: false, wrong: [], active: false };
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+  var FLAME_MINI = '<svg class="fish-big" viewBox="0 0 70 100" aria-hidden="true"><path d="M39 4c3 14 17 21 19 40 2 15-7 28-21 33-14 5-27-6-27-22 0-9 6-15 8-22 4 4 5 8 5 12 4-10 8-20 16-41z" fill="#D9482A"/><path d="M37 46c2 7 8 9 8 18 0 8-5 13-10 15-7 1-12-4-12-11 0-5 2-8 5-11 1 2 2 4 2 6 2-5 4-11 7-17z" fill="#F6B33E"/></svg>';
+
+  function renderQuizHome() {
+    var bestPct = parseInt(store.get('blv_best_score', '0'), 10) || 0;
+    var bestLbl = store.get('blv_best_label', '');
+    quiz.active = false;
+    $('#quizCard').innerHTML =
+      '<div class="quiz-home">' + FLAME_MINI +
+      '<h2 class="card-title" style="justify-content:center;">초견 &amp; 코드 퀴즈</h2>' +
+      '<p>Believer 악보의 <b>B♭ 단조(♭5개) · F7/A의 A♮ · Ab7 · 158패턴 · 스윙 리듬 · 선생님 필기</b>만 모았어요. 악보를 보기 전에 머리로 먼저 읽는 힘을 길러요.</p>' +
+      '<div class="best-box">🏆 최고 기록 <b>' + (bestPct > 0 ? (bestLbl ? bestLbl + ' · ' : '') + bestPct + '%' : '아직 없음 — 첫 도전!') + '</b></div>' +
+      '<div><div class="mode-row" role="group" aria-label="퀴즈 방식">' +
+      '<button class="mode-btn' + (quizMode === 'random' ? ' on' : '') + '" data-mode="random">랜덤 10문제</button>' +
+      '<button class="mode-btn' + (quizMode === 'seq' ? ' on' : '') + '" data-mode="seq">전체 ' + QUIZ.length + '문제 순차</button>' +
+      '</div></div>' +
+      '<div><button class="btn flame big" id="btnQuizStart">퀴즈 시작</button></div>' +
+      '</div>';
+    $$('.mode-btn', $('#quizCard')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        quizMode = b.getAttribute('data-mode');
+        store.set('blv_quiz_mode', quizMode);
+        renderQuizHome();
+      });
+    });
+    $('#btnQuizStart').addEventListener('click', function () { startQuiz(); });
+  }
+
+  function startQuiz() {
+    var pool = QUIZ.map(function (q, i) { return { id: i, tag: q.tag, q: q.q, opts: q.opts, a: q.a, ex: q.ex }; });
+    if (quizMode === 'random') pool = shuffle(pool).slice(0, Math.min(RANDOM_COUNT, pool.length));
+    quiz.list = pool.map(function (item) {
+      var o = item.opts.map(function (t, i) { return { t: t, ok: i === item.a }; });
+      shuffle(o);
+      return { id: item.id, tag: item.tag, q: item.q, ex: item.ex, opts: o };
+    });
+    quiz.idx = 0; quiz.score = 0; quiz.answered = false; quiz.wrong = []; quiz.active = true;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    var q = quiz.list[quiz.idx];
+    var n = quiz.list.length;
+    var letters = ['A', 'B', 'C', 'D'];
+    var h = '';
+    h += '<div class="quiz-top">';
+    h += '<span class="quiz-count">문제 ' + (quiz.idx + 1) + ' / ' + n + '</span>';
+    h += '<div class="pbar wide"><i style="width:' + Math.round(quiz.idx / n * 100) + '%"></i></div>';
+    h += '<span class="quiz-score">맞힌 수 ' + quiz.score + '</span>';
+    h += '</div>';
+    h += '<span class="q-tag">' + q.tag + '</span>';
+    h += '<p class="q-text">' + q.q + '</p>';
+    h += '<div class="opts" role="group" aria-label="선택지">';
+    q.opts.forEach(function (o, i) {
+      h += '<button class="opt" type="button" data-opt="' + i + '"><span class="ol">' + letters[i] + '</span><span>' + o.t + '</span></button>';
+    });
+    h += '</div>';
+    h += '<div class="explain" id="explain" hidden></div>';
+    $('#quizCard').innerHTML = h;
+    $$('.opt', $('#quizCard')).forEach(function (b) {
+      b.addEventListener('click', function () { answerQuestion(parseInt(b.getAttribute('data-opt'), 10)); });
+    });
+    quiz.answered = false;
+  }
+
+  function answerQuestion(choice) {
+    if (quiz.answered) return;
+    quiz.answered = true;
+    var q = quiz.list[quiz.idx];
+    var correctIdx = -1;
+    q.opts.forEach(function (o, i) { if (o.ok) correctIdx = i; });
+    var isRight = choice === correctIdx;
+    if (isRight) quiz.score++;
+    else quiz.wrong.push({ q: q.q, a: q.opts[correctIdx].t, ex: q.ex });
+    var sc = $('#quizCard .quiz-score');
+    if (sc) sc.textContent = '맞힌 수 ' + quiz.score;
+    $$('.opt', $('#quizCard')).forEach(function (b, i) {
+      b.disabled = true;
+      if (i === correctIdx) b.classList.add('correct');
+      else if (i === choice) b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    var ex = $('#explain');
+    var isLast = quiz.idx === quiz.list.length - 1;
+    ex.className = 'explain ' + (isRight ? 'ok' : 'no');
+    ex.innerHTML = '<div class="ex-h">' + (isRight ? '⭕ 정답!' : '❌ 아쉬워요 — 정답은 “' + q.opts[correctIdx].t + '”') + '</div>' +
+      '<div>' + q.ex + '</div>' +
+      '<div class="ex-next"><button class="btn ' + (isRight ? 'teal' : 'flame') + '" id="btnQuizNext" type="button">' + (isLast ? '결과 보기' : '다음 문제 →') + '</button></div>';
+    ex.hidden = false;
+    $('#btnQuizNext').addEventListener('click', function () {
+      if (isLast) finishQuiz();
+      else { quiz.idx++; renderQuestion(); }
+    });
+    var nextBtn = $('#btnQuizNext');
+    if (nextBtn && nextBtn.scrollIntoView) {
+      try { nextBtn.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
+    }
+  }
+
+  function finishQuiz() {
+    var n = quiz.list.length;
+    var pct = Math.round(quiz.score / n * 100);
+    var prevBest = parseInt(store.get('blv_best_score', '0'), 10) || 0;
+    var isRecord = false;
+    if (pct > prevBest) {
+      isRecord = true;
+      store.set('blv_best_score', String(pct));
+      store.set('blv_best_label', quiz.score + '/' + n);
+    }
+    var msg;
+    if (pct >= 90) msg = '불꽃처럼 타오르는 실력! 악보 읽기의 달인이에요. 이대로면 초견도 문제없어요.';
+    else if (pct >= 70) msg = '좋아요! 틀린 문제의 해설만 한 번 더 읽으면 완벽해요.';
+    else msg = '괜찮아요! 해설을 읽고 다시 도전하면 금방 올라가요.';
+    var h = '<div class="quiz-home">';
+    h += '<div class="result-score">' + quiz.score + ' / ' + n + '</div>';
+    h += '<div class="result-sub">' + pct + '%' + (isRecord ? '<span class="new-record">새 최고 기록!</span>' : '') + '</div>';
+    h += '<div class="result-msg">' + msg + '</div>';
+    if (quiz.wrong.length) {
+      h += '<div class="review"><div class="sub-h" style="margin:0;text-align:left;">다시 볼 문제 ' + quiz.wrong.length + '개</div>';
+      quiz.wrong.forEach(function (w) {
+        h += '<div class="review-item"><div class="rq">' + w.q + '</div><div class="ra">정답: ' + w.a + '</div><div class="re">' + w.ex + '</div></div>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="result-btns">';
+    h += '<button class="btn flame" id="btnQuizAgain" type="button">같은 방식으로 한 번 더</button>';
+    h += '<button class="btn soft" id="btnQuizHome" type="button">처음으로</button>';
+    h += '</div></div>';
+    $('#quizCard').innerHTML = h;
+    $('#btnQuizAgain').addEventListener('click', function () { startQuiz(); });
+    $('#btnQuizHome').addEventListener('click', function () { renderQuizHome(); });
+    if (isRecord) toast('새 최고 기록 ' + pct + '%! 🏆');
+  }
+
+  /* ───────────── journal ───────────── */
+  function dateKey(d) {
+    var f = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' });
+    return f.format(d);
+  }
+  function todayKey() { return dateKey(new Date()); }
+  function prettyDate(key) {
+    var p = key.split('-');
+    var wd = ['일', '월', '화', '수', '목', '금', '토'];
+    var d = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)));
+    return parseInt(p[1], 10) + '월 ' + parseInt(p[2], 10) + '일 (' + wd[d.getUTCDay()] + ')';
+  }
+  function loadLog(key) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== 'object') return null;
+      return {
+        secs: Array.isArray(o.secs) ? o.secs.filter(function (x) { return x >= 1 && x <= 8; }) : [],
+        bpm: typeof o.bpm === 'number' ? o.bpm : null,
+        memo: typeof o.memo === 'string' ? o.memo : '',
+        at: typeof o.at === 'string' ? o.at : ''
+      };
+    } catch (e) { return null; }
+  }
+
+  var jKey = todayKey();
+  var jState = { secs: [], bpm: 92, memo: '' };
+  var jLoaded = false;
+
+  function renderJournal() {
+    jKey = todayKey();
+    var rec = loadLog('blv_log_' + jKey);
+    jState = {
+      secs: rec ? rec.secs.slice() : [],
+      bpm: rec && rec.bpm ? rec.bpm : (parseInt(store.get('blv_bpm', '92'), 10) || 92),
+      memo: rec ? rec.memo : ''
+    };
+    jLoaded = true;
+    var parts = jKey.split('-');
+    $('#todayDate').firstChild.textContent = prettyDate(jKey) + ' ';
+    $('#todayDay').textContent = parts[0] + '년';
+    syncJournalUi();
+    $('#jSaved').textContent = rec ? '저장된 일지가 있어요' : '';
+    disarmClear();
+    renderHistory();
+  }
+  function syncJournalUi() {
+    $$('#jSecChips .jsec').forEach(function (b) {
+      b.classList.toggle('on', jState.secs.indexOf(parseInt(b.getAttribute('data-sec'), 10)) >= 0);
+    });
+    $('#jBpm').value = String(jState.bpm);
+    $('#jBpmVal').textContent = '♩' + jState.bpm;
+    $('#jMemo').value = jState.memo;
+  }
+  function saveJournal(manual) {
+    if (!jLoaded) return;
+    var rec = { secs: jState.secs.slice().sort(), bpm: jState.bpm, memo: jState.memo.trim(), at: new Date().toISOString() };
+    if (!rec.secs.length && !rec.memo && !manual) return;
+    store.set('blv_log_' + jKey, JSON.stringify(rec));
+    var t = new Date();
+    var hh = String(t.getHours()).padStart(2, '0'), mm = String(t.getMinutes()).padStart(2, '0');
+    var el = $('#jSaved');
+    if (el) el.textContent = '✓ ' + hh + ':' + mm + ' 저장됨';
+    renderHistory();
+    if (manual) toast('오늘의 연습 일지에 저장했어요 🔥');
+  }
+  $$('#jSecChips .jsec').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var n = parseInt(b.getAttribute('data-sec'), 10);
+      var i = jState.secs.indexOf(n);
+      if (i >= 0) jState.secs.splice(i, 1); else jState.secs.push(n);
+      b.classList.toggle('on', i < 0);
+      saveJournal(false);
+    });
+  });
+  $('#jBpm').addEventListener('input', function (e) {
+    jState.bpm = parseInt(e.target.value, 10);
+    $('#jBpmVal').textContent = '♩' + jState.bpm;
+    saveJournal(false);
+  });
+  $('#jMemo').addEventListener('input', function (e) { jState.memo = e.target.value; saveJournal(false); });
+  $('#btnJSave').addEventListener('click', function () { saveJournal(true); });
+
+  // two-step delete (no confirm() dialog in mini-app)
+  var clearArmed = false, clearTimer = null;
+  function disarmClear() {
+    clearArmed = false;
+    clearTimeout(clearTimer);
+    var b = $('#btnJClear');
+    if (b) { b.classList.remove('armed'); b.textContent = '오늘 일지 지우기'; }
+  }
+  $('#btnJClear').addEventListener('click', function () {
+    var b = $('#btnJClear');
+    if (!clearArmed) {
+      clearArmed = true;
+      b.classList.add('armed');
+      b.textContent = '정말 지울까요? 한 번 더 누르기';
+      clearTimeout(clearTimer);
+      clearTimer = setTimeout(disarmClear, 3000);
+      return;
+    }
+    store.del('blv_log_' + jKey);
+    disarmClear();
+    renderJournal();
+    toast('오늘 일지를 지웠어요');
+  });
+
+  function renderHistory() {
+    var keys = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('blv_log_') === 0) keys.push(k);
+      }
+    } catch (e) {}
+    keys.sort().reverse();
+    var todayK = todayKey();
+    var totalDays = 0, secCount = 0;
+    var inWeek = 0;
+    var nowD = new Date();
+    var weekStartK = dateKey(new Date(nowD.getTime() - 6 * 86400000));
+    keys.forEach(function (k) {
+      var r = loadLog(k);
+      if (!r) return;
+      if (r.secs.length || r.memo) totalDays++;
+      secCount += r.secs.length;
+      var dk = k.slice(8);
+      if (dk >= weekStartK && dk <= todayK) inWeek++;
+    });
+    $('#stDays').textContent = String(totalDays);
+    $('#stWeek').textContent = String(inWeek);
+    $('#stSecs').textContent = String(secCount);
+
+    var host = $('#jHist');
+    var shown = keys.filter(function (k) { var r = loadLog(k); return r && (r.secs.length || r.memo); }).slice(0, 14);
+    if (!shown.length) {
+      host.innerHTML = '<li class="jempty">아직 연습 일지가 없어요.<br>오늘 연습한 구간을 누르고 첫 기록을 남겨 봐요!</li>';
+      return;
+    }
+    var h = '';
+    shown.forEach(function (k) {
+      var r = loadLog(k);
+      var dk = k.slice(8);
+      var secsTxt = r.secs.length ? '구간 ' + r.secs.join('·') + ' 연습' : '구간 선택 없음';
+      h += '<li>';
+      h += '<div class="jd">' + prettyDate(dk) + (dk === todayK ? ' <span class="dyn-pill mp" style="padding:1px 7px;">오늘</span>' : '') + (r.bpm ? '<small>♩' + r.bpm + '</small>' : '') + '<button class="jdel" type="button" data-k="' + k + '" aria-label="' + prettyDate(dk) + ' 일지 삭제">삭제</button></div>';
+      h += '<div class="jn">' + secsTxt + '</div>';
+      if (r.memo) h += '<div class="jm">“' + escapeHtml(r.memo) + '”</div>';
+      h += '</li>';
+    });
+    host.innerHTML = h;
+  }
+  var histArmed = null, histTimer = null;
+  $('#jHist').addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.jdel') : null;
+    if (!btn) return;
+    var k = btn.getAttribute('data-k');
+    if (histArmed !== k) {
+      histArmed = k;
+      btn.classList.add('armed');
+      btn.textContent = '정말 삭제?';
+      clearTimeout(histTimer);
+      histTimer = setTimeout(function () {
+        histArmed = null;
+        var prev = $('.jdel.armed');
+        if (prev) { prev.classList.remove('armed'); prev.textContent = '삭제'; }
+      }, 3000);
+      return;
+    }
+    clearTimeout(histTimer);
+    histArmed = null;
+    store.del(k);
+    if (k === 'blv_log_' + todayKey()) { renderJournal(); } else { renderHistory(); }
+    toast('일지를 삭제했어요');
+  });
+
+  /* ───────────── init ───────────── */
+  buildSections();
+  renderQuizHome();
+  renderJournal();
+  renderTimer();
+  initMetroPrefs();
+
+  var startTab = sstore.get('blv_tab', 'lesson');
+  selectTab(TABS.indexOf(startTab) >= 0 ? startTab : 'lesson');
+
+})();
+</script>
+</body>
+</html>
